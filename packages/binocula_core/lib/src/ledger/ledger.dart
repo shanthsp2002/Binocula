@@ -136,8 +136,20 @@ final class VerifyReport {
   final int? firstBadSeq;
 }
 
+/// Where modules send events. The [Ledger] implements it directly; the
+/// kernel wraps it so subscribers are notified after the row is appended.
+abstract interface class EventSink {
+  /// Records an event and returns the ledger row.
+  LedgerEvent record(
+    EventType type,
+    Map<String, Object?> payload, {
+    String? sessionId,
+    String source = 'core',
+  });
+}
+
 /// The ledger service.
-final class Ledger {
+final class Ledger implements EventSink {
   /// Creates a ledger over [database] whose chain is bound to
   /// [installKeyFingerprint] and whose head is mirrored in [keyStore].
   Ledger(
@@ -207,6 +219,15 @@ final class Ledger {
       await keyStore.write(KeyStoreKeys.ledgerHead, dbHead.toString());
     }
   }
+
+  @override
+  LedgerEvent record(
+    EventType type,
+    Map<String, Object?> payload, {
+    String? sessionId,
+    String source = 'core',
+  }) =>
+      append(type, payload, sessionId: sessionId, source: source);
 
   /// Appends an event. Assigns `seq`, computes the hash and buffers the row.
   /// Returns the row so callers can log or publish it. Throws [StateError]
