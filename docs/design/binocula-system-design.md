@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.4, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference.
+Version 0.5, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified.
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -517,5 +517,5 @@ Built as a future Class II (US) and Class IIa (EU) software medical device (R1, 
 2. Phase 0: write `Specs/` (schemas, render spec with goldens and the Python CPU reference, ramp vectors, Kit v1.0, device tiers). Done; see `docs/gates/phase0.md`.
 3. Scaffold the monorepo in section 10 with empty packages, CI and the lint.
 4. **Week-one spike:** prove the zero-copy decode-to-shader-to-Flutter-texture path at 60 fps on a Pixel 6a and an iPhone 12 before building anything else on top. If it fails on Android, the fallback is a native full-screen view (Platform View) for playback with Flutter overlays, which the design accommodates without changing any contract.
-5. Build the Core in order: Store and Security, Ledger with kill test, Geometry, Therapy Engine with ramp tests, the two engines with golden tests, Session Shell, Kernel and Kit.
+5. Build the Core in order: Store and Security, Ledger with kill test, Geometry, Therapy Engine with ramp tests, the two engines with golden tests, Session Shell, Kernel and Kit. The Dart modules (all but the engines and the shell) are done; see `docs/gates/phase1-core.md`.
 6. Run the Core gate. Only then start F1.
