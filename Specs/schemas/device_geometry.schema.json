@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/device_geometry.schema.json",
+  "title": "Device geometry (runtime)",
+  "description": "The geometry the Core uses on this installation. Either copied from a known profile in Specs/devices/display_profiles.json or computed for an unknown device and confirmed by feature F1 (design D4).",
+  "type": "object",
+  "required": ["deviceId", "platform", "formFactor", "source", "pxPerCm", "landscapePx", "widthCm", "heightCm", "defaultDistanceCm", "allowedDistanceCm", "therapyAllowed", "confirmedByUser", "geometryVersion", "updatedAt"],
+  "properties": {
+    "deviceId": { "type": "string", "maxLength": 64, "description": "Local, random, per install. Not a hardware identifier." },
+    "platform": { "$ref": "common.schema.json#/$defs/platform" },
+    "formFactor": { "$ref": "common.schema.json#/$defs/formFactor" },
+    "modelIdentifier": { "type": "string", "maxLength": 64, "description": "Platform model string, e.g. iPhone13,2 or Pixel 6a. Used for profile lookup only." },
+    "profileId": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Matching profile id when known." },
+    "source": { "enum": ["knownProfile", "computedUnconfirmed", "computedConfirmed"] },
+    "pxPerCm": { "type": "number", "exclusiveMinimum": 0 },
+    "platformReportedPxPerCm": { "type": "number", "exclusiveMinimum": 0 },
+    "landscapePx": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1 } },
+    "widthCm": { "$ref": "common.schema.json#/$defs/centimetres" },
+    "heightCm": { "$ref": "common.schema.json#/$defs/centimetres" },
+    "refreshHz": { "type": "integer", "minimum": 30 },
+    "tier": { "enum": [1, 2] },
+    "defaultDistanceCm": { "$ref": "common.schema.json#/$defs/centimetres" },
+    "allowedDistanceCm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+    "therapyAllowed": { "type": "boolean" },
+    "therapyBlockedReasons": { "type": "array", "items": { "type": "string" } },
+    "maxNits": { "type": "number", "exclusiveMinimum": 0 },
+    "brightnessTargetFraction": { "$ref": "common.schema.json#/$defs/fraction" },
+    "confirmedByUser": { "type": "boolean" },
+    "geometryVersion": { "$ref": "common.schema.json#/$defs/semver", "description": "Version of therapy_geometry.json the numbers were derived from." },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "additionalProperties": false
+}

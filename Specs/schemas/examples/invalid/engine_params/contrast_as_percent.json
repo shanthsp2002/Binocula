@@ -1,0 +1,42 @@
+{
+  "amblyopicEye": "left",
+  "fellowContrast": 20,
+  "meanLuminanceWindowFrames": 30,
+  "mask": {
+    "textureId": 7,
+    "previousTextureId": 6,
+    "widthPx": 2400,
+    "heightPx": 1080,
+    "crossFade": 1.0
+  },
+  "encoder": {
+    "type": "anaglyph",
+    "amblyopicChannel": "red",
+    "calibrationMatrix": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "stages": {
+    "fixationBlur": {
+      "enabled": false,
+      "center": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "radiusPx": 259.4,
+      "sigmaPx": 124.5,
+      "featherPx": 51.9,
+      "budgetMs": 2.0
+    }
+  },
+  "targetFps": 60,
+  "brightnessFraction": 0.3
+}

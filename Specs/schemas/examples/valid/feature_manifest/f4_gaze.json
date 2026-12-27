@@ -1,0 +1,40 @@
+{
+  "id": "f4_gaze",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Attention and Gaze",
+  "description": "Counts attentive seconds and drives the fixation blur stage.",
+  "extensionPoints": [
+    "eventSubscribe",
+    "eventPublish",
+    "stageHandle",
+    "dosePolicyHook",
+    "geometryProvider",
+    "uiSlotInSession"
+  ],
+  "publishes": [
+    "AttentionSample"
+  ],
+  "subscribes": [
+    "SessionStarted",
+    "SessionTick",
+    "SessionEnded"
+  ],
+  "stages": [
+    "fixationBlur"
+  ],
+  "capabilitiesProvided": [
+    "presence",
+    "gaze",
+    "distance"
+  ],
+  "capabilitiesRequired": [
+    "calibrationMatrix"
+  ],
+  "declaresNetwork": false,
+  "declaresCamera": true,
+  "storesPersonalData": false,
+  "childFacing": true,
+  "storageNamespace": "f_f4_gaze",
+  "schemaVersion": 1
+}

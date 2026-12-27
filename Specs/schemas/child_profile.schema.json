@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/child_profile.schema.json",
+  "title": "Child profile",
+  "description": "The minimum the Core needs to run therapy. Deliberately contains no surname, photo, address, school or exact birth date (requirement R3, principle 6). Identity lives with the clinician and is linked by an opaque pairing code held by feature F5.",
+  "type": "object",
+  "required": ["id", "nickname", "avatar", "birthMonth", "birthYear", "amblyopicEye", "createdAt"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "nickname": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "Shown to the child. Parents are told not to use a full name."
+    },
+    "avatar": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,32}$",
+      "description": "Identifier of a bundled avatar illustration. Never a photo."
+    },
+    "birthMonth": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "birthYear": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+    "amblyopicEye": { "$ref": "common.schema.json#/$defs/eye" },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/safety_pause.schema.json",
+  "title": "Safety pause",
+  "description": "A hold on therapy raised by a parent report, a clinician, or the system (S2, S7, C6). While any pause for the child is uncleared, the Therapy Engine refuses to start a session.",
+  "type": "object",
+  "required": ["id", "childId", "raisedBy", "reason", "raisedAt"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "childId": { "$ref": "common.schema.json#/$defs/uuid" },
+    "raisedBy": { "enum": ["parent", "clinician", "system"] },
+    "reason": { "$ref": "events.schema.json#/$defs/SafetyPauseRaised/properties/reason" },
+    "note": { "type": "string", "maxLength": 500 },
+    "raisedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "clearedBy": { "enum": ["parent", "clinician"] },
+    "clearedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "clearNote": { "type": "string", "maxLength": 500 },
+    "requiresClinician": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true only a clinician (F5) may clear it. Set by system for acuityDrop and by clinicians at their discretion."
+    }
+  },
+  "additionalProperties": false,
+  "dependentRequired": { "clearedAt": ["clearedBy"], "clearedBy": ["clearedAt"] }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "7a2d1d3e-0000-4000-8000-00000000abcd",
+  "childId": "c0ffee00-0000-4000-8000-000000000001",
+  "prescriptionId": "7a2d1d3e-0000-4000-8000-00000000aaaa",
+  "deviceId": "dev_3f9a1c",
+  "contentId": "local:3b1f",
+  "displayMode": "anaglyph",
+  "plannedMinutes": 20,
+  "fellowContrastPercent": 20,
+  "startedAt": "2027-01-12T16:00:00.000+01:00",
+  "startedAtMono": 120000,
+  "state": "playing",
+  "appVersion": "0.1.0",
+  "geometryVersion": "1.0.0"
+}

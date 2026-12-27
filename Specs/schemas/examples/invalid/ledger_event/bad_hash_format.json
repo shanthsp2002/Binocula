@@ -1,0 +1,23 @@
+{
+  "seq": 15,
+  "sessionId": "7a2d1d3e-0000-4000-8000-00000000abcd",
+  "tsWall": "2027-01-12T16:00:15.004+01:00",
+  "tsMono": 135004,
+  "type": "SessionTick",
+  "payload": {
+    "seq": 14,
+    "playbackPositionMs": 14990,
+    "contrastPercent": 20,
+    "maskSeed": 918273645,
+    "attentive": null,
+    "facePresent": null,
+    "gazeOnScreen": null,
+    "distanceCm": null,
+    "distanceInRange": null,
+    "frameTimeP95Ms": 12.4,
+    "droppedFrames": 0
+  },
+  "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "xyz",
+  "source": "core"
+}

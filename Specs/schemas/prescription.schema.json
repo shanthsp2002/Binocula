@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/prescription.schema.json",
+  "title": "Prescription",
+  "description": "What the clinician (feature F5) or, as a fallback, the parent behind the parent gate prescribes. Requirements C5, D3, A3, C6. Angles are degrees of visual angle; the Core converts to pixels per device (Specs/devices).",
+  "type": "object",
+  "required": ["id", "childId", "source", "validFrom", "dailyMinutes", "daysPerWeek", "courseWeeks", "minBlockMinutes", "maxBlockMinutes", "contrastPolicy", "maskPolicy", "clinicianLocked", "followUps"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "childId": { "$ref": "common.schema.json#/$defs/uuid" },
+    "source": {
+      "enum": ["local", "clinician"],
+      "description": "local: entered by the parent behind the gate when no clinician feature is paired. clinician: signed by F5."
+    },
+    "signedBy": {
+      "type": "string",
+      "description": "Opaque clinician key identifier from F5. Required when source is clinician.",
+      "maxLength": 128
+    },
+    "signature": {
+      "type": "string",
+      "description": "Detached signature over the canonical JSON of this object minus signature. Required when source is clinician.",
+      "maxLength": 512
+    },
+    "validFrom": { "$ref": "common.schema.json#/$defs/date" },
+    "validTo": { "$ref": "common.schema.json#/$defs/date" },
+    "dailyMinutes": { "type": "integer", "minimum": 15, "maximum": 180 },
+    "daysPerWeek": { "type": "integer", "minimum": 1, "maximum": 7 },
+    "courseWeeks": { "type": "integer", "minimum": 1, "maximum": 52 },
+    "minBlockMinutes": { "type": "integer", "minimum": 5, "maximum": 60 },
+    "maxBlockMinutes": { "type": "integer", "minimum": 5, "maximum": 60 },
+    "contrastPolicy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "startPercent", "stepUpPercent", "stepDownPercent", "qualifyingMinutes", "minPercent", "maxPercent"],
+          "properties": {
+            "type": { "const": "ramp" },
+            "startPercent": { "$ref": "common.schema.json#/$defs/percent" },
+            "stepUpPercent": { "type": "number", "minimum": 0, "maximum": 50 },
+            "stepDownPercent": { "type": "number", "minimum": 0, "maximum": 50 },
+            "qualifyingMinutes": { "type": "integer", "minimum": 1, "maximum": 180 },
+            "minPercent": { "$ref": "common.schema.json#/$defs/percent" },
+            "maxPercent": { "$ref": "common.schema.json#/$defs/percent" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "percent"],
+          "properties": {
+            "type": { "const": "fixed" },
+            "percent": { "$ref": "common.schema.json#/$defs/percent" }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "description": "Fellow-eye contrast policy. See Specs/contrast/RAMP.md."
+    },
+    "maskPolicy": {
+      "type": "object",
+      "required": ["coverageFraction", "featureSizeDeg", "softEdgeDeg", "rotationSeconds", "crossFadeSeconds", "styles"],
+      "properties": {
+        "coverageFraction": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "featureSizeDeg": { "type": "number", "minimum": 0.5, "maximum": 10 },
+        "softEdgeDeg": { "type": "number", "minimum": 0, "maximum": 2 },
+        "rotationSeconds": { "type": "number", "minimum": 5, "maximum": 300 },
+        "crossFadeSeconds": { "type": "number", "minimum": 0, "maximum": 5 },
+        "styles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["blobs", "bars", "patches"] }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fixationBlur": {
+      "type": "object",
+      "description": "Used only when feature F4 is active.",
+      "required": ["radiusDeg", "sigmaDeg", "edgeFeatherDeg"],
+      "properties": {
+        "radiusDeg": { "type": "number", "minimum": 0.5, "maximum": 10 },
+        "sigmaDeg": { "type": "number", "minimum": 0.1, "maximum": 5 },
+        "edgeFeatherDeg": { "type": "number", "minimum": 0, "maximum": 2 }
+      },
+      "additionalProperties": false
+    },
+    "clinicianLocked": {
+      "type": "boolean",
+      "description": "When true the parent cannot change any field; only a signed prescription from F5 can."
+    },
+    "followUps": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/date" },
+      "description": "Scheduled clinic visits. The Core pauses therapy when one is overdue by the grace period (C6)."
+    },
+    "followUpGraceDays": { "type": "integer", "minimum": 0, "maximum": 60, "default": 14 },
+    "notes": { "type": "string", "maxLength": 1000 }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "source": { "const": "clinician" } } },
+      "then": { "required": ["signedBy", "signature"] }
+    }
+  ]
+}

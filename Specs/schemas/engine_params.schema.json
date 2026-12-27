@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/engine_params.schema.json",
+  "title": "Dichoptic engine parameters",
+  "description": "The complete per-frame parameter set the Dart Core hands to a native Dichoptic Engine (design 5.4, D3). The mask itself is generated in Dart (Specs/render/RENDER.md section 3) and uploaded as a single-channel texture; the engine never generates masks. All pixel values are already converted from degrees by the Core.",
+  "type": "object",
+  "required": ["amblyopicEye", "fellowContrast", "meanLuminanceWindowFrames", "mask", "encoder", "stages", "targetFps"],
+  "properties": {
+    "amblyopicEye": { "$ref": "common.schema.json#/$defs/eye" },
+    "fellowContrast": { "$ref": "common.schema.json#/$defs/fraction", "description": "Fellow-eye contrast as a fraction (percent / 100)." },
+    "meanLuminanceWindowFrames": { "type": "integer", "minimum": 1, "maximum": 120, "description": "Frames in the running mean used as the grey level for contrast reduction. Golden tests use 1." },
+    "mask": {
+      "type": "object",
+      "required": ["textureId", "widthPx", "heightPx", "crossFade"],
+      "properties": {
+        "textureId": { "type": "integer", "minimum": 0, "description": "Handle of the uploaded R8 mask texture, sized to the viewport." },
+        "previousTextureId": { "type": ["integer", "null"], "minimum": 0 },
+        "widthPx": { "type": "integer", "minimum": 1 },
+        "heightPx": { "type": "integer", "minimum": 1 },
+        "crossFade": { "$ref": "common.schema.json#/$defs/fraction", "description": "0 shows previousTexture fully, 1 shows texture fully. Driven per frame by the Core during rotation." }
+      },
+      "additionalProperties": false
+    },
+    "encoder": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "amblyopicChannel", "calibrationMatrix"],
+          "properties": {
+            "type": { "const": "anaglyph" },
+            "amblyopicChannel": { "enum": ["red", "cyan"], "description": "Which filter the amblyopic eye looks through." },
+            "calibrationMatrix": { "$ref": "common.schema.json#/$defs/matrix3" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "ipdPx", "lensDistortion"],
+          "properties": {
+            "type": { "const": "splitStereo" },
+            "ipdPx": { "type": "number", "exclusiveMinimum": 0 },
+            "lensDistortion": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "Brown-Conrady k1, k2." }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "stages": {
+      "type": "object",
+      "properties": {
+        "fixationBlur": {
+          "type": "object",
+          "required": ["enabled", "center", "radiusPx", "sigmaPx", "featherPx", "budgetMs"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "center": { "$ref": "common.schema.json#/$defs/normalizedPoint" },
+            "radiusPx": { "type": "number", "minimum": 0 },
+            "sigmaPx": { "type": "number", "exclusiveMinimum": 0 },
+            "featherPx": { "type": "number", "minimum": 0 },
+            "budgetMs": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "vignette": {
+          "type": "object",
+          "required": ["enabled", "strength", "budgetMs"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "strength": { "$ref": "common.schema.json#/$defs/fraction" },
+            "budgetMs": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "colorMatrix": {
+          "type": "object",
+          "required": ["enabled", "matrix", "budgetMs"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "matrix": { "$ref": "common.schema.json#/$defs/matrix3" },
+            "budgetMs": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "targetFps": { "enum": [30, 60] },
+    "brightnessFraction": { "$ref": "common.schema.json#/$defs/fraction" }
+  },
+  "additionalProperties": false
+}

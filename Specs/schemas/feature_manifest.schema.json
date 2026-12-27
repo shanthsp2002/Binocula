@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/feature_manifest.schema.json",
+  "title": "Feature manifest",
+  "description": "Declared by every plug-in (Specs/kit/KIT-1.0.md). The Kernel refuses to register a feature whose manifest is invalid, whose kitRange excludes the running Kit, or which uses an extension point it did not declare.",
+  "type": "object",
+  "required": ["id", "version", "kitRange", "displayName", "extensionPoints", "publishes", "subscribes", "capabilitiesProvided", "capabilitiesRequired", "declaresNetwork", "declaresCamera", "storesPersonalData", "childFacing"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/featureId" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "kitRange": { "$ref": "common.schema.json#/$defs/semverRange" },
+    "displayName": { "type": "string", "maxLength": 64 },
+    "description": { "type": "string", "maxLength": 500 },
+    "extensionPoints": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["uiSlotHome", "uiSlotParentSettings", "uiSlotInSession", "uiSlotSessionEnd", "uiFlow", "eventSubscribe", "eventPublish", "stageHandle", "dosePolicyHook", "geometryProvider", "contentProvider", "displayMode", "scheduler", "capabilityProvider", "dataExport"]
+      }
+    },
+    "publishes": { "type": "array", "uniqueItems": true, "items": { "$ref": "events.schema.json#/$defs/eventType" } },
+    "subscribes": { "type": "array", "uniqueItems": true, "items": { "$ref": "events.schema.json#/$defs/eventType" } },
+    "stages": { "type": "array", "uniqueItems": true, "items": { "enum": ["fixationBlur", "vignette", "colorMatrix"] } },
+    "capabilitiesProvided": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/capability" } },
+    "capabilitiesRequired": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/capability" } },
+    "declaresNetwork": { "type": "boolean", "description": "Required true for any network use. The dependency lint fails a feature that imports networking without it." },
+    "declaresCamera": { "type": "boolean" },
+    "storesPersonalData": { "type": "boolean", "description": "True if the feature stores anything beyond the Core profile fields. Triggers a privacy review at its gate." },
+    "childFacing": { "type": "boolean", "description": "True if any UI is shown to the child. Triggers a usability round at its gate." },
+    "storageNamespace": { "type": "string", "pattern": "^f_[a-z0-9_]+$", "description": "Prefix for the feature's tables and settings. Defaults to f_<id>." },
+    "schemaVersion": { "type": "integer", "minimum": 0, "description": "Version of the feature's own storage schema for migrations." }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "capability": {
+      "enum": ["prescription", "presence", "gaze", "distance", "calibrationMatrix", "contentLibrary", "sync", "safetyPauseSource", "acuityCheck", "splitStereoEncoder"]
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/events.schema.json",
+  "title": "Kit v1 event payloads",
+  "description": "Every event that may travel on the Kit event bus and be persisted in the ledger. The ledger envelope is ledger_event.schema.json; the type field there selects a payload here. Adding an event is a minor Kit version; changing or removing one is a major version.",
+  "$defs": {
+    "eventType": {
+      "enum": [
+        "SessionStarted", "SessionTick", "SessionPaused", "SessionResumed", "SessionEnded",
+        "ContrastChanged", "MaskRotated", "GeometryChanged", "StageDropped", "EngineError",
+        "SafetyPauseRaised", "SafetyPauseCleared", "AdverseEventReported", "AttentionSample",
+        "CalibrationUpdated", "PrescriptionUpdated", "AppForegrounded", "AppBackgrounded"
+      ]
+    },
+    "SessionStarted": {
+      "type": "object",
+      "required": ["childId", "prescriptionId", "deviceId", "displayMode", "plannedMinutes", "fellowContrastPercent", "pxPerDeg", "distanceCm", "distanceSource"],
+      "properties": {
+        "childId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "prescriptionId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "deviceId": { "type": "string", "maxLength": 64 },
+        "contentId": { "type": "string", "maxLength": 128 },
+        "displayMode": { "$ref": "common.schema.json#/$defs/displayMode" },
+        "plannedMinutes": { "type": "integer", "minimum": 1 },
+        "fellowContrastPercent": { "$ref": "common.schema.json#/$defs/percent" },
+        "pxPerDeg": { "type": "number", "exclusiveMinimum": 0 },
+        "distanceCm": { "$ref": "common.schema.json#/$defs/centimetres" },
+        "distanceSource": { "enum": ["profileDefault", "measured"] },
+        "resumedFromCrash": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "SessionTick": {
+      "type": "object",
+      "description": "Emitted once per second while playing. The ledger's unit of dose (A1, A2). attentive null means no attention sensor; the ledger counts it as attentive.",
+      "required": ["seq", "playbackPositionMs", "contrastPercent", "maskSeed"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 0, "description": "Tick index within the session, starting at 0." },
+        "playbackPositionMs": { "type": "integer", "minimum": 0 },
+        "contrastPercent": { "$ref": "common.schema.json#/$defs/percent" },
+        "maskSeed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "attentive": { "type": ["boolean", "null"] },
+        "facePresent": { "type": ["boolean", "null"] },
+        "gazeOnScreen": { "type": ["boolean", "null"] },
+        "distanceCm": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "distanceInRange": { "type": ["boolean", "null"] },
+        "frameTimeP95Ms": { "type": ["number", "null"], "minimum": 0, "description": "Engine-reported render frame time over the last second." },
+        "droppedFrames": { "type": ["integer", "null"], "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "SessionPaused": {
+      "type": "object",
+      "required": ["cause"],
+      "properties": {
+        "cause": { "enum": ["child", "parent", "background", "call", "lowPower", "safetyPause", "distanceOutOfRange", "attentionLost", "engine"] },
+        "playbackPositionMs": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "SessionResumed": {
+      "type": "object",
+      "required": ["pausedForMs"],
+      "properties": {
+        "pausedForMs": { "type": "integer", "minimum": 0 },
+        "playbackPositionMs": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "SessionEnded": {
+      "type": "object",
+      "required": ["endReason", "elapsedSeconds", "attentiveSeconds", "pausedSeconds", "pauseCount"],
+      "properties": {
+        "endReason": { "$ref": "session.schema.json#/properties/endReason" },
+        "elapsedSeconds": { "type": "integer", "minimum": 0 },
+        "attentiveSeconds": { "type": "integer", "minimum": 0 },
+        "pausedSeconds": { "type": "integer", "minimum": 0 },
+        "pauseCount": { "type": "integer", "minimum": 0 },
+        "contrastMinPercent": { "$ref": "common.schema.json#/$defs/percent" },
+        "contrastMaxPercent": { "$ref": "common.schema.json#/$defs/percent" }
+      },
+      "additionalProperties": false
+    },
+    "ContrastChanged": {
+      "type": "object",
+      "required": ["fromPercent", "toPercent", "reason"],
+      "properties": {
+        "fromPercent": { "$ref": "common.schema.json#/$defs/percent" },
+        "toPercent": { "$ref": "common.schema.json#/$defs/percent" },
+        "reason": { "$ref": "contrast_state.schema.json#/properties/reason" }
+      },
+      "additionalProperties": false
+    },
+    "MaskRotated": {
+      "type": "object",
+      "required": ["fromSeed", "toSeed", "style"],
+      "properties": {
+        "fromSeed": { "type": "integer", "minimum": 0 },
+        "toSeed": { "type": "integer", "minimum": 0 },
+        "style": { "enum": ["blobs", "bars", "patches"] }
+      },
+      "additionalProperties": false
+    },
+    "GeometryChanged": {
+      "type": "object",
+      "required": ["pxPerDeg", "distanceCm", "distanceSource", "maskFeaturePx"],
+      "properties": {
+        "pxPerDeg": { "type": "number", "exclusiveMinimum": 0 },
+        "distanceCm": { "$ref": "common.schema.json#/$defs/centimetres" },
+        "distanceSource": { "enum": ["profileDefault", "measured", "userConfirmed"] },
+        "maskFeaturePx": { "type": "number", "exclusiveMinimum": 0 },
+        "blurRadiusPx": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "StageDropped": {
+      "type": "object",
+      "required": ["stageId", "reason", "measuredMs", "budgetMs"],
+      "properties": {
+        "stageId": { "enum": ["fixationBlur", "vignette", "colorMatrix"] },
+        "reason": { "enum": ["overBudget", "unsupported", "error"] },
+        "measuredMs": { "type": "number", "minimum": 0 },
+        "budgetMs": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "EngineError": {
+      "type": "object",
+      "required": ["code", "fatal"],
+      "properties": {
+        "code": { "type": "string", "maxLength": 64 },
+        "message": { "type": "string", "maxLength": 500 },
+        "fatal": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "SafetyPauseRaised": {
+      "type": "object",
+      "required": ["pauseId", "raisedBy", "reason"],
+      "properties": {
+        "pauseId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "raisedBy": { "enum": ["parent", "clinician", "system"] },
+        "reason": { "enum": ["doubleVision", "newEyeTurn", "headache", "eyeStrain", "acuityDrop", "followUpOverdue", "other"] },
+        "note": { "type": "string", "maxLength": 500 }
+      },
+      "additionalProperties": false
+    },
+    "SafetyPauseCleared": {
+      "type": "object",
+      "required": ["pauseId", "clearedBy"],
+      "properties": {
+        "pauseId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "clearedBy": { "enum": ["parent", "clinician"] },
+        "note": { "type": "string", "maxLength": 500 }
+      },
+      "additionalProperties": false
+    },
+    "AdverseEventReported": {
+      "type": "object",
+      "required": ["reportId", "kind", "severity", "reportedBy"],
+      "properties": {
+        "reportId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "kind": { "enum": ["doubleVision", "newEyeTurn", "headache", "eyeStrain", "nausea", "acuityChange", "other"] },
+        "severity": { "enum": ["mild", "moderate", "severe"] },
+        "reportedBy": { "enum": ["parent", "clinician"] },
+        "duringSession": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 1000 }
+      },
+      "additionalProperties": false
+    },
+    "AttentionSample": {
+      "type": "object",
+      "description": "Published by feature F4 at up to 30 Hz; the Core aggregates per tick. Never contains image data.",
+      "required": ["facePresent", "confidence"],
+      "properties": {
+        "facePresent": { "type": "boolean" },
+        "gazePoint": { "$ref": "common.schema.json#/$defs/normalizedPoint" },
+        "gazeOnScreen": { "type": "boolean" },
+        "distanceCm": { "type": "number", "exclusiveMinimum": 0 },
+        "confidence": { "$ref": "common.schema.json#/$defs/fraction" }
+      },
+      "additionalProperties": false
+    },
+    "CalibrationUpdated": {
+      "type": "object",
+      "required": ["deviceId", "glassesModel", "crosstalkMatrix", "measuredCrosstalk"],
+      "properties": {
+        "deviceId": { "type": "string", "maxLength": 64 },
+        "glassesModel": { "type": "string", "maxLength": 64 },
+        "crosstalkMatrix": { "$ref": "common.schema.json#/$defs/matrix3" },
+        "measuredCrosstalk": { "$ref": "common.schema.json#/$defs/fraction" },
+        "brightnessFraction": { "$ref": "common.schema.json#/$defs/fraction" },
+        "screenSizeConfirmed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "PrescriptionUpdated": {
+      "type": "object",
+      "required": ["prescriptionId", "source"],
+      "properties": {
+        "prescriptionId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "previousPrescriptionId": { "$ref": "common.schema.json#/$defs/uuid" },
+        "source": { "enum": ["local", "clinician"] }
+      },
+      "additionalProperties": false
+    },
+    "AppForegrounded": { "type": "object", "properties": {}, "additionalProperties": false },
+    "AppBackgrounded": { "type": "object", "properties": {}, "additionalProperties": false }
+  }
+}

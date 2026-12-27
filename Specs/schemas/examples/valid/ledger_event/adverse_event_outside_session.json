@@ -1,0 +1,18 @@
+{
+  "seq": 900,
+  "sessionId": null,
+  "tsWall": "2027-01-13T08:10:00.000+01:00",
+  "tsMono": 5000,
+  "type": "AdverseEventReported",
+  "payload": {
+    "reportId": "9e1d2c3b-0000-4000-8000-0000000000ee",
+    "kind": "headache",
+    "severity": "mild",
+    "reportedBy": "parent",
+    "duringSession": false,
+    "note": "after 20 minutes"
+  },
+  "prevHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source": "f2_parent_home"
+}

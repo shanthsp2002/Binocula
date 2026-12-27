@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/daily_summary.schema.json",
+  "title": "Daily summary",
+  "description": "Materialised view over ledger events for one child and one local calendar day. Recomputed from events, never written by features (A2). Both percent-of-prescribed and total seconds are reported, as the 2025 Cochrane adherence review recommends.",
+  "type": "object",
+  "required": ["childId", "date", "prescribedSeconds", "attentiveSeconds", "elapsedSeconds", "pausedSeconds", "blocks", "pauseCount", "computedAt", "lastLedgerSeq"],
+  "properties": {
+    "childId": { "$ref": "common.schema.json#/$defs/uuid" },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "prescribedSeconds": { "type": "integer", "minimum": 0, "description": "dailyMinutes * 60 if the day is a prescribed day, else 0." },
+    "attentiveSeconds": { "type": "integer", "minimum": 0 },
+    "elapsedSeconds": { "type": "integer", "minimum": 0, "description": "Seconds in playing state, attentive or not." },
+    "pausedSeconds": { "type": "integer", "minimum": 0 },
+    "blocks": { "type": "integer", "minimum": 0 },
+    "pauseCount": { "type": "integer", "minimum": 0 },
+    "contrastMinPercent": { "$ref": "common.schema.json#/$defs/percent" },
+    "contrastMaxPercent": { "$ref": "common.schema.json#/$defs/percent" },
+    "distanceInRangeFraction": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "adverseEvents": { "type": "integer", "minimum": 0 },
+    "computedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "lastLedgerSeq": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

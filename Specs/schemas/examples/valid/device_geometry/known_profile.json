@@ -1,0 +1,30 @@
+{
+  "deviceId": "dev_3f9a1c",
+  "platform": "android",
+  "formFactor": "phone",
+  "modelIdentifier": "Pixel 6a",
+  "profileId": "pixel_6a",
+  "source": "knownProfile",
+  "pxPerCm": 169.72,
+  "platformReportedPxPerCm": 169.3,
+  "landscapePx": [
+    2400,
+    1080
+  ],
+  "widthCm": 14.14,
+  "heightCm": 6.36,
+  "refreshHz": 60,
+  "tier": 1,
+  "defaultDistanceCm": 35.0,
+  "allowedDistanceCm": [
+    17.1,
+    44.6
+  ],
+  "therapyAllowed": true,
+  "therapyBlockedReasons": [],
+  "maxNits": 500,
+  "brightnessTargetFraction": 0.3,
+  "confirmedByUser": false,
+  "geometryVersion": "1.0.0",
+  "updatedAt": "2027-01-10T09:00:00.000+01:00"
+}

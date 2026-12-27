@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/session.schema.json",
+  "title": "Session",
+  "description": "One therapy block. Durations are derived from ledger events, never stored here; this row is an index.",
+  "type": "object",
+  "required": ["id", "childId", "prescriptionId", "deviceId", "displayMode", "plannedMinutes", "startedAt", "startedAtMono", "state"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "childId": { "$ref": "common.schema.json#/$defs/uuid" },
+    "prescriptionId": { "$ref": "common.schema.json#/$defs/uuid" },
+    "deviceId": { "type": "string", "maxLength": 64, "description": "Local device identifier matching device_geometry.deviceId." },
+    "contentId": { "type": "string", "maxLength": 128 },
+    "displayMode": { "$ref": "common.schema.json#/$defs/displayMode" },
+    "plannedMinutes": { "type": "integer", "minimum": 1, "maximum": 60 },
+    "fellowContrastPercent": { "$ref": "common.schema.json#/$defs/percent" },
+    "startedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "startedAtMono": { "$ref": "common.schema.json#/$defs/monotonicMs" },
+    "endedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "state": {
+      "enum": ["preparing", "playing", "paused", "interrupted", "ending", "ended"],
+      "description": "Mirrors the Therapy Engine state machine. idle is not persisted."
+    },
+    "endReason": {
+      "enum": ["completed", "parentStopped", "childStopped", "interruptedTimeout", "safetyPause", "followUpOverdue", "engineError", "crashRecovered", "distanceOutOfRange"]
+    },
+    "appVersion": { "$ref": "common.schema.json#/$defs/semver" },
+    "geometryVersion": { "$ref": "common.schema.json#/$defs/semver" }
+  },
+  "additionalProperties": false
+}

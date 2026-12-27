@@ -1,0 +1,40 @@
+{
+  "id": "7a2d1d3e-0000-4000-8000-00000000aaab",
+  "childId": "c0ffee00-0000-4000-8000-000000000001",
+  "source": "clinician",
+  "validFrom": "2027-01-10",
+  "dailyMinutes": 60,
+  "daysPerWeek": 6,
+  "courseWeeks": 12,
+  "minBlockMinutes": 15,
+  "maxBlockMinutes": 30,
+  "contrastPolicy": {
+    "type": "fixed",
+    "percent": 15
+  },
+  "maskPolicy": {
+    "coverageFraction": 0.25,
+    "featureSizeDeg": 3.0,
+    "softEdgeDeg": 0.3,
+    "rotationSeconds": 30,
+    "crossFadeSeconds": 0.5,
+    "styles": [
+      "blobs",
+      "bars",
+      "patches"
+    ]
+  },
+  "fixationBlur": {
+    "radiusDeg": 2.5,
+    "sigmaDeg": 1.2,
+    "edgeFeatherDeg": 0.5
+  },
+  "clinicianLocked": true,
+  "followUps": [
+    "2027-02-07",
+    "2027-04-04"
+  ],
+  "followUpGraceDays": 14,
+  "signedBy": "clin_key_01",
+  "signature": "MEUCIQDexampleSignature"
+}

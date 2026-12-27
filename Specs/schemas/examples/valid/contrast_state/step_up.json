@@ -1,0 +1,10 @@
+{
+  "childId": "c0ffee00-0000-4000-8000-000000000001",
+  "date": "2027-01-12",
+  "fellowContrastPercent": 25,
+  "previousPercent": 20,
+  "policyType": "ramp",
+  "reason": "stepUpQualified",
+  "qualifyingMinutesObserved": 48,
+  "evaluatedAt": "2027-01-12T16:02:11.120+01:00"
+}

@@ -1,0 +1,59 @@
+{
+  "$comment": "Three-row ledger chain for LEDGER_HASHING.md. Hashes are rewritten by check_schemas.py --write-chain.",
+  "installKeyFingerprint": "3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855e",
+  "genesisHash": "a9df497f9c112d31b9e10aef6fb6abb4f980422d2d8efa5f6cc85f8d74bdb649",
+  "rows": [
+    {
+      "seq": 1,
+      "sessionId": "7a2d1d3e-0000-4000-8000-00000000abcd",
+      "tsWall": "2027-01-12T16:00:00.000+01:00",
+      "tsMono": 120000,
+      "type": "SessionStarted",
+      "payload": {
+        "childId": "c0ffee00-0000-4000-8000-000000000001",
+        "prescriptionId": "7a2d1d3e-0000-4000-8000-00000000aaaa",
+        "deviceId": "dev_3f9a1c",
+        "contentId": "local:3b1f",
+        "displayMode": "anaglyph",
+        "plannedMinutes": 20,
+        "fellowContrastPercent": 20,
+        "pxPerDeg": 103.76,
+        "distanceCm": 35.0,
+        "distanceSource": "profileDefault"
+      },
+      "prevHash": "a9df497f9c112d31b9e10aef6fb6abb4f980422d2d8efa5f6cc85f8d74bdb649",
+      "hash": "3ba953b03399238448d06a1b6e41d128746cccb39c9f09f87387bca15083f643",
+      "source": "core"
+    },
+    {
+      "seq": 2,
+      "sessionId": "7a2d1d3e-0000-4000-8000-00000000abcd",
+      "tsWall": "2027-01-12T16:00:01.000+01:00",
+      "tsMono": 121000,
+      "type": "SessionTick",
+      "payload": {
+        "seq": 0,
+        "playbackPositionMs": 1000,
+        "contrastPercent": 20,
+        "maskSeed": 918273645
+      },
+      "prevHash": "3ba953b03399238448d06a1b6e41d128746cccb39c9f09f87387bca15083f643",
+      "hash": "6f4bdcdc80c7adfc26d4f0caf6587855d5722b4999054175cda919f1c72ad579",
+      "source": "core"
+    },
+    {
+      "seq": 3,
+      "sessionId": "7a2d1d3e-0000-4000-8000-00000000abcd",
+      "tsWall": "2027-01-12T16:00:02.000+01:00",
+      "tsMono": 122000,
+      "type": "SessionPaused",
+      "payload": {
+        "cause": "child",
+        "playbackPositionMs": 2000
+      },
+      "prevHash": "6f4bdcdc80c7adfc26d4f0caf6587855d5722b4999054175cda919f1c72ad579",
+      "hash": "434a4b73bf86d40182098306cc0c42ce469b8ca188d0eb29560d5b932be74dd2",
+      "source": "core"
+    }
+  ]
+}

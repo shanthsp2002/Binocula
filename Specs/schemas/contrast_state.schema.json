@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/contrast_state.schema.json",
+  "title": "Contrast state",
+  "description": "The fellow-eye contrast in force for one child on one calendar day, and why. Produced once per day by the ramp function in Specs/contrast/RAMP.md.",
+  "type": "object",
+  "required": ["childId", "date", "fellowContrastPercent", "reason", "policyType"],
+  "properties": {
+    "childId": { "$ref": "common.schema.json#/$defs/uuid" },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "fellowContrastPercent": { "$ref": "common.schema.json#/$defs/percent" },
+    "previousPercent": { "$ref": "common.schema.json#/$defs/percent" },
+    "policyType": { "enum": ["ramp", "fixed"] },
+    "reason": {
+      "enum": [
+        "initial",
+        "fixed",
+        "noChangeNotQualified",
+        "noChangeAtMax",
+        "noChangeAtMin",
+        "noChangeNoPriorDay",
+        "stepUpQualified",
+        "stepDownDifficulty",
+        "clinicianOverride",
+        "policyChanged"
+      ]
+    },
+    "qualifyingMinutesObserved": { "type": "number", "minimum": 0 },
+    "evaluatedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "additionalProperties": false
+}

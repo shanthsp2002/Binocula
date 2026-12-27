@@ -1,0 +1,16 @@
+{
+  "childId": "c0ffee00-0000-4000-8000-000000000001",
+  "date": "2027-01-12",
+  "prescribedSeconds": 3600,
+  "attentiveSeconds": 2880,
+  "elapsedSeconds": 3010,
+  "pausedSeconds": 240,
+  "blocks": 2,
+  "pauseCount": 5,
+  "contrastMinPercent": 20,
+  "contrastMaxPercent": 20,
+  "distanceInRangeFraction": null,
+  "adverseEvents": 0,
+  "computedAt": "2027-01-12T20:00:00.000+01:00",
+  "lastLedgerSeq": 3419
+}

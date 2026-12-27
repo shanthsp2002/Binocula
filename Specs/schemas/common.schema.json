@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/schemas/common.schema.json",
+  "title": "Binocula common definitions",
+  "description": "Shared primitive types referenced by every other schema. Changing a definition here is a Kit-level change.",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "RFC 4122 UUID, lower case."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Wall-clock time, RFC 3339 with offset, millisecond precision."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Calendar date in the device's local time zone, YYYY-MM-DD."
+    },
+    "monotonicMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Milliseconds on the device's monotonic clock since boot. Not comparable across devices or reboots."
+    },
+    "eye": { "enum": ["left", "right"] },
+    "percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+    "degrees": { "type": "number", "minimum": 0, "maximum": 180 },
+    "centimetres": { "type": "number", "exclusiveMinimum": 0 },
+    "semver": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "semverRange": {
+      "type": "string",
+      "pattern": "^\\^?\\d+\\.\\d+\\.\\d+$|^>=\\d+\\.\\d+\\.\\d+ <\\d+\\.\\d+\\.\\d+$",
+      "description": "Either a caret range (^1.2.0) or an explicit half-open range (>=1.2.0 <2.0.0)."
+    },
+    "sha256Hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "featureId": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,40}$" },
+    "formFactor": { "enum": ["phone", "smallTablet", "tablet"] },
+    "platform": { "enum": ["ios", "android"] },
+    "displayMode": {
+      "enum": ["anaglyph", "splitStereo"],
+      "description": "anaglyph is in Core; splitStereo is provided by feature F8."
+    },
+    "matrix3": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": { "type": "number" },
+      "description": "Row-major 3x3 matrix."
+    },
+    "point2": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "normalizedPoint": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "$ref": "#/$defs/fraction" },
+        "y": { "$ref": "#/$defs/fraction" }
+      },
+      "additionalProperties": false,
+      "description": "Screen position with (0,0) top-left and (1,1) bottom-right of the therapy viewport."
+    }
+  }
+}
