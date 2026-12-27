@@ -273,3 +273,50 @@ final class SafetyPauseClearedEvent extends KitEvent {
         if (note != null) 'note': note,
       };
 }
+
+/// `AttentionSample`: what the camera pipeline saw, numbers only. Published
+/// at most once a second to the bus (the full-rate stream goes to the dose
+/// hook); never persisted.
+final class AttentionSampleEvent extends KitEvent {
+  /// Creates the event. [gazeX] and [gazeY] are clamped to 0 to 1 in JSON,
+  /// since the schema's point lies on the viewport.
+  const AttentionSampleEvent({
+    required this.facePresent,
+    required this.confidence,
+    this.gazeX,
+    this.gazeY,
+    this.gazeOnScreen,
+    this.distanceCm,
+  }) : super(EventType.attentionSample);
+
+  /// A face is in view.
+  final bool facePresent;
+
+  /// 0 to 1.
+  final double confidence;
+
+  /// Normalised gaze x, if a gaze model is in force.
+  final double? gazeX;
+
+  /// Normalised gaze y.
+  final double? gazeY;
+
+  /// Gaze judged on the viewport.
+  final bool? gazeOnScreen;
+
+  /// Viewing distance.
+  final double? distanceCm;
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+        'facePresent': facePresent,
+        if (gazeX != null && gazeY != null)
+          'gazePoint': <String, Object?>{
+            'x': gazeX!.clamp(0.0, 1.0),
+            'y': gazeY!.clamp(0.0, 1.0),
+          },
+        if (gazeOnScreen != null) 'gazeOnScreen': gazeOnScreen,
+        if (distanceCm != null) 'distanceCm': distanceCm,
+        'confidence': confidence.clamp(0.0, 1.0),
+      };
+}

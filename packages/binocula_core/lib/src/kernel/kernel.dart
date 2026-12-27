@@ -38,6 +38,7 @@ import 'event_validator.dart';
 import 'feature_state.dart';
 import 'scheduler.dart';
 import 'semver.dart';
+import 'sensor_hub.dart';
 import 'stage_controller.dart';
 
 /// Thrown into a feature when it uses something its manifest does not
@@ -222,6 +223,10 @@ final class Kernel implements EventSink {
 
   /// Notifications with quiet hours and caps.
   final CoreScheduler scheduler;
+
+  /// Attention and distance streams from features, routed into the session
+  /// the shell attaches; also `context.geometry`.
+  final SensorHub sensors = SensorHub();
 
   final List<void Function(BusEvent event)> _coreListeners =
       <void Function(BusEvent event)>[];
@@ -423,6 +428,7 @@ final class Kernel implements EventSink {
       }
     }
     await bus.drain();
+    await sensors.dispose();
     await ledger.flush();
   }
 
@@ -474,6 +480,7 @@ final class Kernel implements EventSink {
     bus.unsubscribeAll(lf.id);
     capabilities.revokeAll(lf.id, _coreDefaults);
     unawaited(scheduler.cancelAll(lf.id));
+    unawaited(sensors.removeFeature(lf.id));
     _log.warn('feature disabled', fields: <String, Object?>{
       'feature': lf.id,
       'reason': reason.name,
@@ -565,6 +572,19 @@ final class _KernelRegistry implements FeatureRegistry {
       throw _DuplicateCapability(e.message);
     }
   }
+
+  @override
+  void provideAttention(Stream<AttentionSampleEvent> samples) {
+    _require(ExtensionPoint.dosePolicyHook, 'extensionPoint dosePolicyHook');
+    kernel.sensors.addAttention(m.id, samples);
+  }
+
+  @override
+  void provideDistance(Stream<DistanceSample> samples) {
+    _require(
+        ExtensionPoint.geometryProvider, 'extensionPoint geometryProvider');
+    kernel.sensors.addDistance(m.id, samples);
+  }
 }
 
 /// The context handed to [Feature.register].
@@ -582,6 +602,9 @@ final class _KernelContext implements FeatureContext {
 
   @override
   KitClock get clock => kernel.clock;
+
+  @override
+  KitGeometry get geometry => kernel.sensors;
 
   @override
   KitScheduler get scheduler {

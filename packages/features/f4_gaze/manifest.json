@@ -30,5 +30,5 @@
   "storesPersonalData": false,
   "childFacing": false,
   "storageNamespace": "f_f4_gaze",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }

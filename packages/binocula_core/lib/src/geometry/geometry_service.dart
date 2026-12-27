@@ -90,6 +90,7 @@ final class GeometryService {
   static const Duration pauseAfter = Duration(seconds: 30);
 
   double _distanceCm;
+  double? _publishedCm;
   DistanceSource _source = DistanceSource.profileDefault;
   int? _lastSampleMono;
   int? _outOfRangeSinceMono;
@@ -130,8 +131,11 @@ final class GeometryService {
 
   /// Feeds one live distance sample at monotonic time [monoMs]. Samples with
   /// [confidence] below 0.5 are ignored. Returns true if the smoothed value
-  /// moved by more than 1 percent, which is when the caller should publish
-  /// `GeometryChanged` and update the engine.
+  /// has drifted more than 1 percent from the last value the caller
+  /// published (see [geometryChangedPayload]), which is when the caller
+  /// should publish `GeometryChanged` and update the engine. A slow lean-in
+  /// therefore reaches the ledger in steps of about 1 percent, not only on a
+  /// sudden jump.
   bool addDistanceSample(double distanceCm, double confidence, int monoMs) {
     if (confidence < 0.5 || distanceCm <= 0) return false;
     final before = _distanceCm;
@@ -149,7 +153,8 @@ final class GeometryService {
     } else {
       _outOfRangeSinceMono ??= monoMs;
     }
-    return (_distanceCm - before).abs() > 0.01 * before;
+    final reference = _publishedCm ?? before;
+    return (_distanceCm - reference).abs() > 0.01 * reference;
   }
 
   /// Reverts to the profile default (F4 stopped or lost the face).
@@ -158,6 +163,7 @@ final class GeometryService {
     _source = DistanceSource.profileDefault;
     _lastSampleMono = null;
     _outOfRangeSinceMono = null;
+    _publishedCm = null;
   }
 
   /// What to do at monotonic time [monoMs] given how long the child has been
@@ -171,8 +177,11 @@ final class GeometryService {
     return DistanceAdvice.ok;
   }
 
-  /// Payload for a `GeometryChanged` event at the current state.
+  /// Payload for a `GeometryChanged` event at the current state. Calling it
+  /// marks the current distance as published for [addDistanceSample]'s
+  /// drift rule.
   Map<String, Object?> geometryChangedPayload() {
+    _publishedCm = _distanceCm;
     final px = renderPx;
     return <String, Object?>{
       'pxPerDeg': roundTo(px.pxPerDeg, 2),

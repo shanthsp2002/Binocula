@@ -50,6 +50,32 @@ void main() {
         closeTo(pxPerDegAt(service.device.pxPerCm, service.distanceCm), 1e-9));
   });
 
+  test('a slow drift is published in steps of about 1 percent', () {
+    // The first sample equals the profile default: nothing to publish.
+    expect(service.addDistanceSample(35, 0.9, 0), isFalse);
+    service.geometryChangedPayload();
+    // Lean in to 25 cm at 30 Hz: each sample moves the smoothed value by
+    // well under 1 percent, yet the drift must still reach the ledger.
+    var publishes = 0;
+    var t = 0;
+    for (var i = 0; i < 120; i++) {
+      t += 33;
+      if (service.addDistanceSample(25, 0.9, t)) {
+        publishes++;
+        service.geometryChangedPayload();
+      }
+    }
+    expect(service.distanceCm, closeTo(26.4, 0.2));
+    expect(publishes, inInclusiveRange(10, 40));
+    final payload = service.geometryChangedPayload();
+    expect(payload['distanceCm'], closeTo(26.4, 0.2));
+    // Holding still publishes nothing more.
+    for (var i = 0; i < 30; i++) {
+      t += 33;
+      expect(service.addDistanceSample(26.4, 0.9, t), isFalse);
+    }
+  });
+
   test('low-confidence and nonsense samples are ignored', () {
     expect(service.addDistanceSample(20, 0.2, 0), isFalse);
     expect(service.addDistanceSample(-5, 0.9, 0), isFalse);

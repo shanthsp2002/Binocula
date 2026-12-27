@@ -98,6 +98,12 @@ final class FakeRegistry implements FeatureRegistry {
   @override
   void provide(Capability capability, Object implementation) =>
       provided[capability] = implementation;
+  @override
+  void provideAttention(Stream<AttentionSampleEvent> samples) =>
+      throw UnsupportedError('not declared');
+  @override
+  void provideDistance(Stream<DistanceSample> samples) =>
+      throw UnsupportedError('not declared');
 
   /// Delivers [event] to every handler of its type.
   void deliver(KitEvent event) {
@@ -144,6 +150,8 @@ final class FakeContext implements FeatureContext {
   void publish(KitEvent event) => published.add(event);
   @override
   KitScheduler get scheduler => fakeScheduler;
+  @override
+  KitGeometry get geometry => throw UnsupportedError('no session');
   @override
   T? capability<T>(Capability capability) =>
       capability == Capability.prescription ? prescriptions as T : null;

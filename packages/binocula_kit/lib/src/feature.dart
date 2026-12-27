@@ -8,6 +8,7 @@ library;
 import 'capabilities.dart';
 import 'events.dart';
 import 'scheduler.dart';
+import 'sensors.dart';
 import 'stages.dart';
 
 /// A plug-in. Exactly one class per feature package implements this.
@@ -221,6 +222,10 @@ abstract interface class FeatureContext {
   /// using it undeclared disables the feature.
   KitScheduler get scheduler;
 
+  /// Degrees-to-pixels conversion for the session on screen. Available to
+  /// every feature; null values while no session is playing.
+  KitGeometry get geometry;
+
   /// The active implementation of [capability], cast to [T], or null when
   /// nobody provides it. [capability] must be listed in the manifest's
   /// `capabilitiesRequired`; asking for an undeclared one disables the
@@ -266,4 +271,14 @@ abstract interface class FeatureRegistry {
   /// Register an implementation of [capability]. Requires
   /// [ExtensionPoint.capabilityProvider].
   void provide(Capability capability, Object implementation);
+
+  /// Feed attention samples into the dose: the Core folds them into each
+  /// `SessionTick.attentive`. Requires [ExtensionPoint.dosePolicyHook]. The
+  /// stream may run at camera rate; nothing is persisted per sample.
+  void provideAttention(Stream<AttentionSampleEvent> samples);
+
+  /// Feed measured viewing distance: the Core smooths it over two seconds,
+  /// applies it to pixels per degree and publishes `GeometryChanged` when it
+  /// moves. Requires [ExtensionPoint.geometryProvider].
+  void provideDistance(Stream<DistanceSample> samples);
 }

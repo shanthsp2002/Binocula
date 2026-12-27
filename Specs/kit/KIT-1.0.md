@@ -80,8 +80,8 @@ A feature may use only the extension points named in `manifest.extensionPoints`.
 | `eventSubscribe` | `registry.on(type, handler)` | Receive events of a type listed in `manifest.subscribes`. The delivered event also implements `EventEnvelope` (ledger `seq`, `tsWall`, `sessionId`, `source`, `payload`). |
 | `eventPublish` | `context.publish(event)` | Publish an event listed in `manifest.publishes`. Core validates the payload against the schema before it reaches the bus or ledger. |
 | `stageHandle` | `registry.stage(StageId.fixationBlur)` | A handle to enable, disable and parameterise a catalogue stage listed in `manifest.stages`. |
-| `dosePolicyHook` | `registry.provideAttention(stream)` | A stream of `AttentionSample`; the Core folds it into each `SessionTick.attentive`. |
-| `geometryProvider` | `registry.provideDistance(stream)` | A stream of measured viewing distance in centimetres with confidence; the Core smooths and applies it. |
+| `dosePolicyHook` | `registry.provideAttention(stream)` | A stream of `AttentionSampleEvent` at camera rate; the Core folds it into each `SessionTick.attentive`, `facePresent`, `gazeOnScreen` and `distanceCm`. Nothing is persisted per sample. |
+| `geometryProvider` | `registry.provideDistance(stream)` | A stream of `DistanceSample` (centimetres, confidence, monotonic time); the Core smooths it over two seconds, applies it to pixels per degree and publishes `GeometryChanged` when it moves. Samples under 0.5 confidence are ignored. |
 | `contentProvider` | `registry.addContentSource(source)` | Playable items for the picker. |
 | `displayMode` | `registry.addDisplayMode(mode, encoder)` | A new encoder (section 7.2 of RENDER.md). |
 | `scheduler` | `context.scheduler.scheduleDaily(request)`, `cancel(id)` | Daily reminders by local time. The Core refuses times inside quiet hours and requests over the daily cap (`ScheduleResult`). |
@@ -114,9 +114,9 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 | Capability | Interface (summary) | Core default |
 |---|---|---|
 | `prescription` | `PrescriptionSummary? current; Stream<PrescriptionSummary> changes; Future<void> acknowledge(id)` (Dart: `PrescriptionProvider`; the summary carries dose and follow-up fields only) | Local prescription entered behind the parent gate |
-| `presence` | `Stream<bool> facePresent` | none: ticks have `attentive = null` |
-| `gaze` | `Stream<GazeSample>` | none |
-| `distance` | `Stream<DistanceSample>` | profile default distance |
+| `presence` | `Stream<bool> facePresent` (Dart: `PresenceProvider`) | none: ticks have `attentive = null` |
+| `gaze` | `Stream<GazeSample> gazeSamples; double? accuracyDeg` (Dart: `GazeProvider`) | none |
+| `distance` | `Stream<DistanceSample> distanceSamples` (Dart: `DistanceProvider`) | profile default distance |
 | `calibrationMatrix` | `Matrix3 current; Stream<Matrix3> changes; DisplayCalibration calibration` (Dart: `CalibrationMatrixProvider`) | identity |
 | `contentLibrary` | `ContentSource` | local file import |
 | `sync` | `Future<SyncResult> syncNow()` | none |
@@ -125,6 +125,8 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 | `splitStereoEncoder` | display mode registration | none |
 
 Exactly one provider per capability may be active; a second registration is an error that disables the later feature.
+
+Every feature may read `context.geometry` (`KitGeometry`: `pxPerDeg`, `pxFromDeg`, `changes`) to convert degrees of visual angle to pixels for the session on screen; the values are null between sessions.
 
 A consumer resolves a capability with `context.capability<T>(Capability.x)`, which returns null when nobody provides it. The capability must be listed in the manifest's `capabilitiesRequired`; resolution of an undeclared one disables the feature.
 

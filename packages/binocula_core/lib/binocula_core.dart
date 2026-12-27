@@ -30,6 +30,7 @@ export 'src/kernel/feature_state.dart';
 export 'src/kernel/kernel.dart';
 export 'src/kernel/scheduler.dart';
 export 'src/kernel/semver.dart';
+export 'src/kernel/sensor_hub.dart';
 export 'src/kernel/stage_controller.dart';
 export 'src/ledger/canonical_json.dart';
 export 'src/ledger/daily_summary.dart';

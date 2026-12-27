@@ -414,6 +414,20 @@ final class SessionEngine {
     }
   }
 
+  /// Feeds a measured viewing distance (feature F4's `distance` provider)
+  /// without touching attention. Smoothed by the geometry service; publishes
+  /// `GeometryChanged` when pixels per degree move by over one percent.
+  void distanceSample(double distanceCm, double confidence) {
+    _lastDistanceCm = distanceCm;
+    final moved = config.geometry
+        .addDistanceSample(distanceCm, confidence, clock.monotonicMs());
+    if (moved) {
+      sink.record(
+          EventType.geometryChanged, config.geometry.geometryChangedPayload(),
+          sessionId: config.sessionId);
+    }
+  }
+
   /// Applies the distance watchdog: pauses the block if the child has been
   /// out of range for 30 seconds. Call once per second from the shell.
   Future<void> checkDistance() async {

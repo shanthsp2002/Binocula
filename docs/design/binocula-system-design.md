@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1, F2 and F3 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary).
+Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1 to F4 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary, sensor streams and context geometry).
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -327,6 +327,7 @@ Each feature inherits the generic gate (11.5) and lists its own additions.
 - **Method:** camera plugin numbers only; 20-second follow-the-butterfly calibration per session; expected accuracy 2 to 4 degrees, enough for a central blur of about 5 degrees. On phones, distance measurement is the first job: it corrects pxPerDeg live and nudges the child back to target distance.
 - **Degradation:** low confidence for 5 seconds disables the blur stage and falls back to presence-only attentiveness.
 - **Gate additions:** accuracy study on 20 children with ground-truth targets; camera pipeline under 15 percent of one CPU core; no measurable frame drops in playback; battery within budget.
+- **Status:** Dart logic built and tested; see `docs/gates/F4.md`.
 
 ### F5 Clinician Portal and Sync
 - **Anchors:** C1, C5, C6, S1, S3, S7, R4.
