@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.2, 27 December 2026. Status: proposal for review. Supersedes v0.1 (which assumed iPad only).
+Version 0.3, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 adds stored per-device display profiles.
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -101,13 +101,13 @@ Why Flutter cannot do the shader itself: Flutter's fragment shaders cannot sampl
 
 ### 3.3 Decision
 
-**D1. One Flutter app, Dart Core, two thin native Dichoptic Engines behind one Dart interface.** Flutter 3.x stable with Impeller, Dart 3, pub workspaces for the monorepo. Minimum targets: iOS 16 (iPhone 8 and later, iPad 6th generation and later); Android 10 (API 29) with OpenGL ES 3.0, 3 GB RAM, 64-bit. Minimum physical screen 5.5 inches diagonal for therapy (parent and clinician screens work on anything).
+**D1. One Flutter app, Dart Core, two thin native Dichoptic Engines behind one Dart interface.** Flutter 3.x stable with Impeller, Dart 3, pub workspaces for the monorepo. Minimum targets: iOS 16 (iPhone 8 Plus and later for therapy, iPad 6th generation and later); Android 10 (API 29) with OpenGL ES 3.0, 3 GB RAM, 64-bit. Minimum physical screen 5.5 inches diagonal for therapy, so the iPhone 8, iPhone SE and iPhone 13 mini run the parent and clinician screens but not therapy mode.
 
 **D2. Every contract is platform-neutral.** JSON Schema for every persisted or exchanged type; the render algorithm as a documented CPU reference with golden images that both engines must match; the contrast ramp as a pure function with test vectors. The two engines are two implementations of one spec, not two designs.
 
 **D3. GPU stages are an engine concern with a versioned stage catalogue.** Features cannot ship their own shaders (a Dart package cannot inject GPU code). Instead the engines ship a catalogue of optional stages (today: `fixationBlur`, `vignette`, `colorMatrix`) that features enable and parameterise through the Kit. Adding a new stage is a Core release with golden tests on both engines; wiring it to behaviour is a feature. This keeps features decoupled while keeping GPU code specified and tested in one place.
 
-**D4. Viewing geometry is a first-class Core concept.** The Core converts therapy parameters in degrees of visual angle to pixels using the device's physical pixel density (from the platform) and the current viewing distance (a fixed per-form-factor default in Core: 40 cm phone, 50 cm tablet; measured live by F4 when present). Below 5.5 inches or above a maximum angular size for the mask shapes, therapy mode refuses to start and explains why.
+**D4. Viewing geometry is stored data, not runtime guesswork.** Every therapy parameter is specified in degrees of visual angle in `Specs/devices/therapy_geometry.json`, and every known device has a generated profile in `Specs/devices/display_profiles.json` holding its physical size, pixels per centimetre, default and allowed viewing distances, pixels per degree, and the resulting mask and blur sizes in pixels (defaults: 35 cm phone, 45 cm small tablet, 50 cm tablet; measured live by F4 when present). The profiles are produced by `tools/devices/generate_profiles.py` from `devices.csv`, and CI fails if the output is stale. Unknown devices get a computed profile that F1 must confirm. A device whose profile says `therapyAllowed = false` (under 5.5 inches, or no distance satisfies the field and feature-size limits) refuses therapy mode and says why. See `Specs/devices/README.md` for the formulas and a worked example.
 
 ---
 
@@ -221,7 +221,7 @@ Turns a prescription and contrast state into a session plan, drives the native e
 
 ### 5.3 Geometry (Dart)
 
-Converts degrees to pixels: `pxPerDeg = 2 * distanceCm * tan(0.5 deg) * pixelsPerCm`. Pixels per centimetre comes from the platform (iOS by device model table, Android from `DisplayMetrics` with a per-model override list because reported densities are unreliable). Viewing distance is the Core default per form factor or the live F4 value, smoothed. Publishes `GeometryChanged` so the engine updates mask feature size and blur radius. Refuses therapy below 5.5 inches or if the mask feature size would exceed a sane pixel range.
+Loads the device's profile from `Specs/devices/display_profiles.json` (bundled with the app) by model identifier, or computes one for an unknown device from platform-reported pixels per centimetre pending F1 confirmation. Converts degrees to pixels with `pxPerDeg = pixelsPerCm * 2 * distanceCm * tan(0.5 deg)`. Viewing distance is the profile default or the live F4 value, smoothed over 2 seconds. Publishes `GeometryChanged` so the engine updates mask feature size and blur radius. Refuses therapy when the profile says so, and pauses (counting nothing) when the live distance stays outside the allowed range for 30 seconds. The constants and formulas are documented in `Specs/devices/README.md`; the Dart implementation must reproduce the generator's numbers for every profile in a unit test.
 
 ### 5.4 Dichoptic Engine (native, one spec, two implementations)
 
@@ -284,7 +284,7 @@ Wraps `flutter_local_notifications` and `workmanager`. Features request template
 ### 5.10 Session Shell (Flutter, Core)
 
 - **Start:** big Play character, avatar, today's ring. No required reading; icons plus spoken prompts.
-- **Pre-flight (parent):** glasses on, red/blue glasses on, distance illustration sized for this device, brightness check, rotate to landscape. One tap each.
+- **Pre-flight (parent):** glasses on, red/blue glasses on, distance illustration showing this device's default distance from its profile, brightness set to the profile's target fraction, rotate to landscape. One tap each.
 - **In session:** full-screen texture, thin progress ring, large pause button, nothing else. Volume and brightness held in a calibrated band. Notifications suppressed (Do Not Disturb hint on Android, Focus hint on iOS).
 - **Phone specifics:** landscape locked; system gestures edge-protected; incoming call pauses and closes the block cleanly; a `distance` nudge (gentle icon) when F4 reports the child closer than target.
 - **End:** cheerful finish, back to the parent. F3 extends with stickers and streaks.
@@ -388,7 +388,7 @@ Schemas in `Specs/schemas/*.json`, validated on encode and decode in tests.
 | Tier | Devices | Expectation |
 |---|---|---|
 | 1 | iPhone 12, iPad (9th gen), Pixel 6a, Samsung Galaxy Tab S6 Lite (2022) | 60 fps, all stages |
-| 2 | iPhone 8, Samsung Galaxy A14 (4 GB), Redmi Note 10 | locked 30 fps, F4 blur may be dropped automatically |
+| 2 | iPhone 8 Plus, Samsung Galaxy A14 (4 GB), Redmi Note 10 | locked 30 fps, F4 blur may be dropped automatically |
 | Reject | below Android 10, below 3 GB RAM, no GLES 3.0, screen under 5.5 inches | therapy mode disabled with explanation; parent screens still work |
 
 ### 9.2 Budgets
@@ -421,7 +421,7 @@ Binocula/
     render/                  algorithm spec, Dart CPU reference, golden images
     contrast/                ramp spec and test vectors
     kit/                     Kit contract versions and change log
-    devices/                 tier list, px-per-cm override table
+    devices/                 therapy_geometry.json, devices.csv, generated display_profiles.json, schema, README
   packages/
     binocula_core/           kernel, therapy engine, geometry, ledger, store, security, scheduler, session shell
     binocula_kit/            plug-in SDK
@@ -434,6 +434,7 @@ Binocula/
   app/
     binocula/                Flutter app: composition root, feature list, flavors (dev, pilot, release)
   tools/
+    devices/                 generate_profiles.py (display profiles; --check in CI)
     golden/                  golden generation and diff
     killtest/                ledger durability harness (adb and xcrun scripts, smart-plug power cut)
     lint_deps/               dependency and network-import rule checker
@@ -498,7 +499,7 @@ Built as a future Class II (US) and Class IIa (EU) software medical device (R1, 
 | Item | Risk or question | Plan |
 |---|---|---|
 | Two native engines | Drift between Metal and GLES behaviour | One spec, CPU reference, goldens on device, 3,000-line cap, shared test harness |
-| Android variety | Density reports and codec behaviour differ by model | Device tier list, px-per-cm override table, F1 physical size check, tier-2 30 fps lock |
+| Android variety | Density reports and codec behaviour differ by model | Stored per-device profiles in `Specs/devices`, F1 physical size check for unknown devices, tier-2 30 fps lock |
 | Phone screen size | Small screens shrink mask features and tempt children to hold the phone close | Degrees-based geometry, 5.5-inch floor, distance defaults, F4 live distance, propping guidance |
 | Contrast policy | Ramp vs fixed unsettled | Clinician setting; conservative ramp default; log everything |
 | Mask parameters | Coverage and rotation are informed guesses from secondary sources | Tune with an orthoptist; prescription parameters |

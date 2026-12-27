@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binocula.app/specs/devices/display_profiles.schema.json",
+  "title": "Binocula display profiles",
+  "type": "object",
+  "required": ["generatedBy", "geometryVersion", "formulas", "profiles"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "generatedBy": { "type": "string" },
+    "geometryVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "formulas": { "type": "object", "additionalProperties": { "type": "string" } },
+    "profiles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/profile" }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": ["id", "platform", "formFactor", "marketingName", "tier", "therapyAllowed", "therapyBlockedReasons", "physical", "viewing", "renderPxAtDefault"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "platform": { "enum": ["ios", "android"] },
+        "formFactor": { "enum": ["phone", "smallTablet", "tablet"] },
+        "marketingName": { "type": "string" },
+        "tier": { "enum": [1, 2] },
+        "therapyAllowed": { "type": "boolean" },
+        "therapyBlockedReasons": { "type": "array", "items": { "type": "string" } },
+        "physical": {
+          "type": "object",
+          "required": ["diagonalInches", "widthCm", "heightCm", "landscapePx", "ppi", "pxPerCm", "refreshHz"],
+          "properties": {
+            "diagonalInches": { "type": "number", "exclusiveMinimum": 0 },
+            "widthCm": { "type": "number", "exclusiveMinimum": 0 },
+            "heightCm": { "type": "number", "exclusiveMinimum": 0 },
+            "landscapePx": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+            "ppi": { "type": "number", "exclusiveMinimum": 0 },
+            "ppiListed": { "type": ["number", "null"] },
+            "ppiMismatchOver3pct": { "type": "boolean" },
+            "pxPerCm": { "type": "number", "exclusiveMinimum": 0 },
+            "refreshHz": { "type": "integer", "minimum": 30 }
+          }
+        },
+        "viewing": {
+          "type": "object",
+          "required": ["defaultDistanceCm", "toleranceDistanceCm", "allowedDistanceCm", "pxPerDegAtDefault", "horizontalFieldDegAtDefault", "verticalFieldDegAtDefault"],
+          "properties": {
+            "defaultDistanceCm": { "type": "number", "exclusiveMinimum": 0 },
+            "toleranceDistanceCm": { "$ref": "#/$defs/range" },
+            "allowedDistanceCm": { "$ref": "#/$defs/range" },
+            "pxPerDegAtDefault": { "type": "number", "exclusiveMinimum": 0 },
+            "horizontalFieldDegAtDefault": { "type": "number", "exclusiveMinimum": 0 },
+            "verticalFieldDegAtDefault": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "renderPxAtDefault": {
+          "type": "object",
+          "required": ["maskFeaturePx", "maskSoftEdgePx", "maskFeatureCountEstimate", "blurRadiusPx", "blurSigmaPx", "targetFps"],
+          "properties": {
+            "maskFeaturePx": { "type": "number", "exclusiveMinimum": 0 },
+            "maskSoftEdgePx": { "type": "number", "minimum": 0 },
+            "maskFeatureCountEstimate": { "type": "integer", "minimum": 0 },
+            "blurRadiusPx": { "type": "number", "exclusiveMinimum": 0 },
+            "blurSigmaPx": { "type": "number", "exclusiveMinimum": 0 },
+            "targetFps": { "enum": [30, 60] }
+          }
+        },
+        "brightness": {
+          "type": ["object", "null"],
+          "properties": {
+            "deviceMaxNits": { "type": "number", "exclusiveMinimum": 0 },
+            "targetFraction": { "type": "number", "minimum": 0, "maximum": 1 },
+            "minFraction": { "type": "number", "minimum": 0, "maximum": 1 },
+            "maxFraction": { "type": "number", "minimum": 0, "maximum": 1 },
+            "note": { "type": "string" }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "range": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}
