@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.5, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified.
+Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1 and F2 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary).
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -313,6 +313,7 @@ Each feature inherits the generic gate (11.5) and lists its own additions.
 - **Anchors:** A4, A5, S2, C6.
 - **Behaviour:** weekly attentive minutes vs target; next follow-up; one-tap report of double vision, new eye turn or headache raising a `SafetyPause` honoured until cleared by parent or clinician; reminders within Core caps.
 - **Gate additions:** every dashboard figure reproduced from ledger events by an independent test.
+- **Status:** Dart logic built and tested; see `docs/gates/F2.md`.
 
 ### F3 Fun Layer
 - **Anchors:** A6, principle 7.

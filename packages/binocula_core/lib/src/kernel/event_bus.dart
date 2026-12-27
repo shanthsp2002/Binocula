@@ -13,20 +13,33 @@ import 'dart:async';
 
 import 'package:binocula_kit/binocula_kit.dart';
 
-/// A delivered event: the envelope the bus hands to handlers.
-final class BusEvent extends KitEvent {
+/// A delivered event: the envelope the bus hands to handlers. Implements the
+/// Kit's [EventEnvelope] so features can read the ledger position and time.
+final class BusEvent extends KitEvent implements EventEnvelope {
   /// Creates an event of [type] with a schema-shaped [payload].
-  BusEvent(super.type, this.payload, {required this.seq, required this.source});
+  BusEvent(
+    super.type,
+    this.payload, {
+    required this.seq,
+    required this.source,
+    required this.tsWall,
+    this.sessionId,
+  });
 
-  /// Ledger sequence number (or -1 for `AttentionSample`, which is not
-  /// persisted).
+  @override
   final int seq;
 
-  /// Payload.
+  @override
   final Map<String, Object?> payload;
 
-  /// `core` or the publishing feature id.
+  @override
   final String source;
+
+  @override
+  final String tsWall;
+
+  @override
+  final String? sessionId;
 
   @override
   Map<String, Object?> toJson() => payload;

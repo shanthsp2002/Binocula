@@ -77,14 +77,14 @@ A feature may use only the extension points named in `manifest.extensionPoints`.
 | `uiSlotInSession` | `registry.addSessionOverlay(builder)` | A non-interactive overlay above the video. Must not intercept touches except in a declared corner. Budget: no frame may cost more than 2 ms of UI thread. |
 | `uiSlotSessionEnd` | `registry.addSessionEndPanel(builder, priority)` | A panel on the end-of-block screen shown to the child. |
 | `uiFlow` | `registry.addFlow(routeName, builder)` | A full-screen flow reachable only from one of this feature's own slots. |
-| `eventSubscribe` | `registry.on<E>(handler)` | Receive events of type `E` listed in `manifest.subscribes`. |
+| `eventSubscribe` | `registry.on(type, handler)` | Receive events of a type listed in `manifest.subscribes`. The delivered event also implements `EventEnvelope` (ledger `seq`, `tsWall`, `sessionId`, `source`, `payload`). |
 | `eventPublish` | `context.publish(event)` | Publish an event listed in `manifest.publishes`. Core validates the payload against the schema before it reaches the bus or ledger. |
 | `stageHandle` | `registry.stage(StageId.fixationBlur)` | A handle to enable, disable and parameterise a catalogue stage listed in `manifest.stages`. |
 | `dosePolicyHook` | `registry.provideAttention(stream)` | A stream of `AttentionSample`; the Core folds it into each `SessionTick.attentive`. |
 | `geometryProvider` | `registry.provideDistance(stream)` | A stream of measured viewing distance in centimetres with confidence; the Core smooths and applies it. |
 | `contentProvider` | `registry.addContentSource(source)` | Playable items for the picker. |
 | `displayMode` | `registry.addDisplayMode(mode, encoder)` | A new encoder (section 7.2 of RENDER.md). |
-| `scheduler` | `context.scheduler.*` | Notifications and background tasks. |
+| `scheduler` | `context.scheduler.scheduleDaily(request)`, `cancel(id)` | Daily reminders by local time. The Core refuses times inside quiet hours and requests over the daily cap (`ScheduleResult`). |
 | `capabilityProvider` | `registry.provide<Capability>(impl)` | Register an implementation of a capability. |
 | `dataExport` | `registry.addExporter(exporter)` | Contribute to the encrypted export bundle. |
 
@@ -113,18 +113,20 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 
 | Capability | Interface (summary) | Core default |
 |---|---|---|
-| `prescription` | `Stream<Prescription> current; Future<void> acknowledge(id)` | Local prescription entered behind the parent gate |
+| `prescription` | `PrescriptionSummary? current; Stream<PrescriptionSummary> changes; Future<void> acknowledge(id)` (Dart: `PrescriptionProvider`; the summary carries dose and follow-up fields only) | Local prescription entered behind the parent gate |
 | `presence` | `Stream<bool> facePresent` | none: ticks have `attentive = null` |
 | `gaze` | `Stream<GazeSample>` | none |
 | `distance` | `Stream<DistanceSample>` | profile default distance |
 | `calibrationMatrix` | `Matrix3 current; Stream<Matrix3> changes; DisplayCalibration calibration` (Dart: `CalibrationMatrixProvider`) | identity |
 | `contentLibrary` | `ContentSource` | local file import |
 | `sync` | `Future<SyncResult> syncNow()` | none |
-| `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` | parent reports via Core UI |
+| `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` (Dart marker: `SafetyPauseSource`) | parent reports via Core UI |
 | `acuityCheck` | `Future<AcuityResult> run()` | none |
 | `splitStereoEncoder` | display mode registration | none |
 
 Exactly one provider per capability may be active; a second registration is an error that disables the later feature.
+
+A consumer resolves a capability with `context.capability<T>(Capability.x)`, which returns null when nobody provides it. The capability must be listed in the manifest's `capabilitiesRequired`; resolution of an undeclared one disables the feature.
 
 ## 7. Stage catalogue (Kit 1.0)
 

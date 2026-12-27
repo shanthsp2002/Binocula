@@ -36,6 +36,7 @@ import 'capabilities.dart';
 import 'event_bus.dart';
 import 'event_validator.dart';
 import 'feature_state.dart';
+import 'scheduler.dart';
 import 'semver.dart';
 import 'stage_controller.dart';
 
@@ -174,6 +175,7 @@ final class Kernel implements EventSink {
     this.validator = const PermissiveValidator(),
     Map<Capability, Object> coreDefaults = const <Capability, Object>{},
     StageController? stageController,
+    CoreScheduler? scheduler,
     this.logSink = silentLogSink,
     this.maxHandlerCancellations = 3,
     this.maxHandlerThrows = 20,
@@ -182,6 +184,7 @@ final class Kernel implements EventSink {
   })  : _coreDefaults = Map.unmodifiable(coreDefaults),
         capabilities = CapabilityRegistry(coreDefaults),
         stageController = stageController ?? RecordingStageController(),
+        scheduler = scheduler ?? CoreScheduler(RecordingNotificationBackend()),
         featureStates = FeatureStateStore(database) {
     bus = EventBus(
         clock: clock,
@@ -216,6 +219,18 @@ final class Kernel implements EventSink {
 
   /// Where stage handles route to.
   StageController stageController;
+
+  /// Notifications with quiet hours and caps.
+  final CoreScheduler scheduler;
+
+  final List<void Function(BusEvent event)> _coreListeners =
+      <void Function(BusEvent event)>[];
+
+  /// Registers a Core-internal listener called synchronously for every
+  /// event right after it is ledgered and before features see it. Core
+  /// modules (safety pauses, crash recovery) use this; features use the bus.
+  void addCoreListener(void Function(BusEvent event) listener) =>
+      _coreListeners.add(listener);
 
   /// Persisted feature state.
   final FeatureStateStore featureStates;
@@ -378,20 +393,23 @@ final class Kernel implements EventSink {
   LedgerEvent record(EventType type, Map<String, Object?> payload,
       {String? sessionId, String source = 'core'}) {
     final errors = validator.validateEvent(type, payload);
-    if (errors.isNotEmpty) {
-      throw InvalidEventError(type, errors);
-    }
+    if (errors.isNotEmpty) throw InvalidEventError(type, errors);
+    final LedgerEvent row;
     if (type == EventType.attentionSample) {
-      bus.publish(BusEvent(type, payload, seq: -1, source: source));
-      return LedgerEvent.unpersisted(type, payload,
+      row = LedgerEvent.unpersisted(type, payload,
           sessionId: sessionId,
           source: source,
           tsWall: formatTimestamp(clock.now()),
           tsMono: clock.monotonicMs());
+    } else {
+      row = ledger.append(type, payload, sessionId: sessionId, source: source);
     }
-    final row =
-        ledger.append(type, payload, sessionId: sessionId, source: source);
-    bus.publish(BusEvent(type, payload, seq: row.seq, source: source));
+    final event = BusEvent(type, payload,
+        seq: row.seq, source: source, tsWall: row.tsWall, sessionId: sessionId);
+    for (final l in List<void Function(BusEvent)>.of(_coreListeners)) {
+      l(event);
+    }
+    bus.publish(event);
     return row;
   }
 
@@ -455,6 +473,7 @@ final class Kernel implements EventSink {
       ..detail = detail;
     bus.unsubscribeAll(lf.id);
     capabilities.revokeAll(lf.id, _coreDefaults);
+    unawaited(scheduler.cancelAll(lf.id));
     _log.warn('feature disabled', fields: <String, Object?>{
       'feature': lf.id,
       'reason': reason.name,
@@ -563,6 +582,31 @@ final class _KernelContext implements FeatureContext {
 
   @override
   KitClock get clock => kernel.clock;
+
+  @override
+  KitScheduler get scheduler {
+    final m = lf.manifest!;
+    if (!m.extensionPoints.contains(ExtensionPoint.scheduler)) {
+      final err = UndeclaredExtensionError(m.id, 'extensionPoint scheduler');
+      kernel._disable(lf, DisableReason.undeclaredExtension, err.what,
+          error: err);
+      throw err;
+    }
+    return kernel.scheduler.forFeature(m.id);
+  }
+
+  @override
+  T? capability<T>(Capability capability) {
+    final m = lf.manifest!;
+    if (!m.capabilitiesRequired.contains(capability)) {
+      final err =
+          UndeclaredExtensionError(m.id, 'capability ${capability.name}');
+      kernel._disable(lf, DisableReason.undeclaredExtension, err.what,
+          error: err);
+      throw err;
+    }
+    return kernel.capabilities.resolve<T>(capability);
+  }
 
   @override
   void publish(KitEvent event) {

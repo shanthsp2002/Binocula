@@ -90,6 +90,13 @@ final class FakeContext implements FeatureContext {
 
   @override
   void publish(KitEvent event) => published.add(event);
+
+  @override
+  KitScheduler get scheduler => throw UnsupportedError('not declared');
+
+  @override
+  T? capability<T>(Capability capability) =>
+      throw UnsupportedError('not declared');
 }
 
 /// Validates a payload against `events.schema.json#/$defs/<name>`.

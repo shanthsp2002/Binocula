@@ -28,11 +28,13 @@
   "capabilitiesProvided": [
     "safetyPauseSource"
   ],
-  "capabilitiesRequired": [],
+  "capabilitiesRequired": [
+    "prescription"
+  ],
   "declaresNetwork": false,
   "declaresCamera": false,
   "storesPersonalData": true,
   "childFacing": false,
   "storageNamespace": "f_f2_parent_home",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }

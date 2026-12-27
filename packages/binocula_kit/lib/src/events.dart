@@ -82,8 +82,9 @@ extension EventTypeName on EventType {
 /// Concrete subclasses are immutable value types whose [toJson] output
 /// validates against `events.schema.json#/$defs/<SchemaName>`. Typed classes
 /// are added as the features that publish them are built;
-/// [CalibrationUpdatedEvent] arrived with F1. Core-only events are built by
-/// the Core directly from maps.
+/// [CalibrationUpdatedEvent] arrived with F1, the adverse-event and safety
+/// pause events with F2. Core-only events are built by the Core directly
+/// from maps.
 abstract base class KitEvent {
   /// Creates an event of [type].
   const KitEvent(this.type);
@@ -149,5 +150,126 @@ final class CalibrationUpdatedEvent extends KitEvent {
           'brightnessFraction': brightnessFraction,
         if (screenSizeConfirmed != null)
           'screenSizeConfirmed': screenSizeConfirmed,
+      };
+}
+
+/// What a subscriber receives: the event the Kernel delivers implements
+/// this as well as [KitEvent], so handlers can read the ledger position and
+/// time of the event. `seq` is -1 for `AttentionSample`, which is not
+/// persisted.
+abstract interface class EventEnvelope {
+  /// Ledger sequence number, or -1.
+  int get seq;
+
+  /// Wall-clock time of the event (ISO 8601 with offset).
+  String get tsWall;
+
+  /// The session it belongs to, if any.
+  String? get sessionId;
+
+  /// `core` or the publishing feature id.
+  String get source;
+
+  /// The payload in schema form.
+  Map<String, Object?> get payload;
+}
+
+/// `AdverseEventReported`: a parent or clinician reported a symptom.
+final class AdverseEventReportedEvent extends KitEvent {
+  /// Creates the event.
+  const AdverseEventReportedEvent({
+    required this.reportId,
+    required this.kind,
+    required this.severity,
+    required this.reportedBy,
+    this.duringSession,
+    this.note,
+  }) : super(EventType.adverseEventReported);
+
+  /// UUID of the report.
+  final String reportId;
+
+  /// `doubleVision`, `newEyeTurn`, `headache`, `eyeStrain`, `nausea`,
+  /// `acuityChange` or `other`.
+  final String kind;
+
+  /// `mild`, `moderate` or `severe`.
+  final String severity;
+
+  /// `parent` or `clinician`.
+  final String reportedBy;
+
+  /// True if it happened during a session.
+  final bool? duringSession;
+
+  /// Free text, at most 1000 characters.
+  final String? note;
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+        'reportId': reportId,
+        'kind': kind,
+        'severity': severity,
+        'reportedBy': reportedBy,
+        if (duringSession != null) 'duringSession': duringSession,
+        if (note != null) 'note': note,
+      };
+}
+
+/// `SafetyPauseRaised`: a hold on therapy was raised.
+final class SafetyPauseRaisedEvent extends KitEvent {
+  /// Creates the event.
+  const SafetyPauseRaisedEvent({
+    required this.pauseId,
+    required this.raisedBy,
+    required this.reason,
+    this.note,
+  }) : super(EventType.safetyPauseRaised);
+
+  /// UUID of the pause.
+  final String pauseId;
+
+  /// `parent`, `clinician` or `system`.
+  final String raisedBy;
+
+  /// `doubleVision`, `newEyeTurn`, `headache`, `eyeStrain`, `acuityDrop`,
+  /// `followUpOverdue` or `other`.
+  final String reason;
+
+  /// Free text, at most 500 characters.
+  final String? note;
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+        'pauseId': pauseId,
+        'raisedBy': raisedBy,
+        'reason': reason,
+        if (note != null) 'note': note,
+      };
+}
+
+/// `SafetyPauseCleared`: a hold on therapy was cleared.
+final class SafetyPauseClearedEvent extends KitEvent {
+  /// Creates the event.
+  const SafetyPauseClearedEvent({
+    required this.pauseId,
+    required this.clearedBy,
+    this.note,
+  }) : super(EventType.safetyPauseCleared);
+
+  /// UUID of the pause.
+  final String pauseId;
+
+  /// `parent` or `clinician`.
+  final String clearedBy;
+
+  /// Free text, at most 500 characters.
+  final String? note;
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+        'pauseId': pauseId,
+        'clearedBy': clearedBy,
+        if (note != null) 'note': note,
       };
 }

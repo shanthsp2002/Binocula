@@ -5,7 +5,8 @@
 /// object implementing the matching interface through
 /// `FeatureRegistry.provide`; a consumer resolves it from the Kernel and
 /// casts to the interface. Interfaces are added here as the features that
-/// provide them are built; `calibrationMatrix` arrived with F1.
+/// provide them are built; `calibrationMatrix` arrived with F1,
+/// `prescription` and `safetyPauseSource` with F2.
 library;
 
 /// A row-major 3x3 matrix as nine numbers (`common.schema.json#/$defs/matrix3`).
@@ -141,4 +142,111 @@ abstract interface class CalibrationMatrixProvider {
 
   /// The full record behind [current].
   DisplayCalibration get calibration;
+}
+
+/// What features may know about the prescription in force: the dose target
+/// and follow-up plan, never the clinical parameters (contrast, masks),
+/// which stay in the Core.
+final class PrescriptionSummary {
+  /// Creates a summary.
+  const PrescriptionSummary({
+    required this.id,
+    required this.childId,
+    required this.source,
+    required this.validFrom,
+    required this.validTo,
+    required this.dailyMinutes,
+    required this.daysPerWeek,
+    required this.courseWeeks,
+    required this.followUps,
+    required this.followUpGraceDays,
+    required this.clinicianLocked,
+  });
+
+  /// Parses the JSON form written by [toJson].
+  factory PrescriptionSummary.fromJson(Map<String, Object?> j) =>
+      PrescriptionSummary(
+        id: j['id']! as String,
+        childId: j['childId']! as String,
+        source: j['source']! as String,
+        validFrom: j['validFrom']! as String,
+        validTo: j['validTo'] as String?,
+        dailyMinutes: j['dailyMinutes']! as int,
+        daysPerWeek: j['daysPerWeek']! as int,
+        courseWeeks: j['courseWeeks']! as int,
+        followUps: (j['followUps']! as List<Object?>).cast<String>(),
+        followUpGraceDays: j['followUpGraceDays']! as int,
+        clinicianLocked: j['clinicianLocked']! as bool,
+      );
+
+  /// Prescription id.
+  final String id;
+
+  /// The child.
+  final String childId;
+
+  /// `local` or `clinician`.
+  final String source;
+
+  /// First day in force (`YYYY-MM-DD`).
+  final String validFrom;
+
+  /// Last day in force, or null.
+  final String? validTo;
+
+  /// Prescribed minutes per day.
+  final int dailyMinutes;
+
+  /// Prescribed days per week.
+  final int daysPerWeek;
+
+  /// Course length in weeks.
+  final int courseWeeks;
+
+  /// Follow-up visit dates (`YYYY-MM-DD`).
+  final List<String> followUps;
+
+  /// Days after a missed follow-up before therapy pauses.
+  final int followUpGraceDays;
+
+  /// True if only the clinician may change it.
+  final bool clinicianLocked;
+
+  /// Weekly target in minutes.
+  int get weeklyMinutes => dailyMinutes * daysPerWeek;
+
+  /// JSON form.
+  Map<String, Object?> toJson() => <String, Object?>{
+        'id': id,
+        'childId': childId,
+        'source': source,
+        'validFrom': validFrom,
+        'validTo': validTo,
+        'dailyMinutes': dailyMinutes,
+        'daysPerWeek': daysPerWeek,
+        'courseWeeks': courseWeeks,
+        'followUps': followUps,
+        'followUpGraceDays': followUpGraceDays,
+        'clinicianLocked': clinicianLocked,
+      };
+}
+
+/// The `prescription` capability: the prescription in force and its changes.
+abstract interface class PrescriptionProvider {
+  /// The current prescription summary, or null when none is set.
+  PrescriptionSummary? get current;
+
+  /// Emits after every change of the prescription in force.
+  Stream<PrescriptionSummary> get changes;
+
+  /// Records that the parent has seen prescription [id].
+  Future<void> acknowledge(String id);
+}
+
+/// The `safetyPauseSource` capability: a marker that the providing feature
+/// may publish `SafetyPauseRaised` and `SafetyPauseCleared`. The Core keeps
+/// the pauses themselves; the feature only names itself.
+abstract interface class SafetyPauseSource {
+  /// Human-readable name of the source, for the ledger and Parent Settings.
+  String get sourceName;
 }

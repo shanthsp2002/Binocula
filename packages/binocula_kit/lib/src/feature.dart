@@ -7,6 +7,7 @@ library;
 
 import 'capabilities.dart';
 import 'events.dart';
+import 'scheduler.dart';
 import 'stages.dart';
 
 /// A plug-in. Exactly one class per feature package implements this.
@@ -215,6 +216,16 @@ abstract interface class FeatureContext {
   /// Publish an event declared in the manifest's `publishes`. The Core
   /// validates the payload against the schema; invalid payloads throw.
   void publish(KitEvent event);
+
+  /// Notifications and background slots. Requires [ExtensionPoint.scheduler];
+  /// using it undeclared disables the feature.
+  KitScheduler get scheduler;
+
+  /// The active implementation of [capability], cast to [T], or null when
+  /// nobody provides it. [capability] must be listed in the manifest's
+  /// `capabilitiesRequired`; asking for an undeclared one disables the
+  /// feature.
+  T? capability<T>(Capability capability);
 }
 
 /// Minimal logger surface. Output stays on the device.

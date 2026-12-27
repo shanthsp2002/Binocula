@@ -14,4 +14,5 @@ export 'src/capability_interfaces.dart';
 export 'src/events.dart';
 export 'src/feature.dart';
 export 'src/kit_version.dart';
+export 'src/scheduler.dart';
 export 'src/stages.dart';

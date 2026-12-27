@@ -72,4 +72,10 @@ final class SpecSchemaValidator implements SchemaValidator {
   @override
   List<String> validateManifest(Map<String, Object?> manifest) =>
       _errors(_schema('feature_manifest.schema.json').validate(manifest));
+
+  /// Validates [document] against the whole schema in [fileName] (for
+  /// stored rows such as `safety_pause.schema.json`).
+  List<String> validateDocument(
+          String fileName, Map<String, Object?> document) =>
+      _errors(_schema(fileName).validate(document));
 }

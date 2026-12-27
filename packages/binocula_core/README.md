@@ -14,12 +14,12 @@ with a header saying what it is for and where it sits. Start with
 | Folder | What it does | Tested against |
 |---|---|---|
 | `src/common` | `SystemClock`, `FakeClock`, timestamp formatting | unit tests |
-| `src/store` | `CoreDatabase` (SQLite, WAL, `synchronous=FULL`, migrations per namespace), the Core schema v1, `NamespacedStore` for feature settings | unit tests, open-with-wrong-key test |
+| `src/store` | `CoreDatabase` (SQLite, WAL, `synchronous=FULL`, migrations per namespace), the Core schema v1, `NamespacedStore` for feature settings, `ChildProfileStore` | unit tests, open-with-wrong-key test |
 | `src/security` | `KeyStore` interface and in-memory implementation, install key and fingerprint, `ParentGate` (PBKDF2 PIN, lockout) | unit tests |
 | `src/ledger` | canonical JSON, hash chain, the append-only `Ledger` with batched flush and head mirror, `computeDailySummary` | `Specs/schemas/examples/ledger_chain.json` reproduced byte for byte; kill test (SIGKILL mid-write, at most one second lost) |
 | `src/geometry` | `TherapyGeometry` constants, `DisplayProfiles`, `computeDeviceNumbers` for unknown devices, `GeometryService` (live distance, pixels per degree, nudge and pause advice) | all 30 profiles in `Specs/devices/display_profiles.json` reproduced to the stored digits |
-| `src/therapy` | `Prescription` and policies, `nextContrast` ramp, `generateMask` (float32-exact), `EngineParams` builder, `planBlockMinutes`, `SessionEngine` state machine | all 25 ramp vectors and the 30-day scenario; every golden mask bit-exact; every event, session row and parameter set validated against the schemas |
-| `src/kernel` | `Kernel` (feature loading, isolation, capabilities), `EventBus` with watchdog, `SpecSchemaValidator`, `FeatureStateStore`, stage handles, semver ranges | lifecycle, isolation and watchdog tests |
+| `src/therapy` | `Prescription` and policies, `nextContrast` ramp, `generateMask` (float32-exact), `EngineParams` builder, `planBlockMinutes`, `SessionEngine` state machine, `PrescriptionStore` and the default `LocalPrescriptionProvider`, `SafetyPauseRegistry`, `checkTherapyGate` | all 25 ramp vectors and the 30-day scenario; every golden mask bit-exact; every event, session row and parameter set validated against the schemas |
+| `src/kernel` | `Kernel` (feature loading, isolation, capabilities, Core listeners), `EventBus` with watchdog, `CoreScheduler` (quiet hours, caps), `SpecSchemaValidator`, `FeatureStateStore`, stage handles, semver ranges | lifecycle, isolation, watchdog and scheduler tests |
 
 ## Running the tests
 
