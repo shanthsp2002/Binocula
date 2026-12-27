@@ -1,0 +1,1374 @@
+{
+  "specVersion": "1.0.0",
+  "generatedBy": "Specs/contrast/ramp_reference.py",
+  "cases": [
+    {
+      "name": "rule1_same_day_is_idempotent",
+      "rule": 1,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-12",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 3600
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 35,
+        "previousPercent": null,
+        "policyType": "ramp",
+        "reason": "stepUpQualified",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule1_same_day_ignores_difficulty",
+      "rule": 1,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-12",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": true,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 35,
+        "previousPercent": null,
+        "policyType": "ramp",
+        "reason": "stepUpQualified",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule2_fixed_policy",
+      "rule": 2,
+      "input": {
+        "policy": {
+          "type": "fixed",
+          "percent": 15
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 15,
+        "previousPercent": 35,
+        "policyType": "fixed",
+        "reason": "fixed",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule2_fixed_policy_first_day",
+      "rule": 2,
+      "input": {
+        "policy": {
+          "type": "fixed",
+          "percent": 15
+        },
+        "today": "2027-01-12",
+        "state": null,
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 15,
+        "previousPercent": null,
+        "policyType": "fixed",
+        "reason": "fixed",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule3_override_within_bounds",
+      "rule": 3,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": 50,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 50,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "clinicianOverride",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule3_override_clamped_high",
+      "rule": 3,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": 150,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 100,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "clinicianOverride",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule3_override_clamped_low",
+      "rule": 3,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": 0,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 10,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "clinicianOverride",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule3_override_beats_difficulty",
+      "rule": 3,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": true,
+        "clinicianOverridePercent": 60,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 60,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "clinicianOverride",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule3_override_on_first_day",
+      "rule": 3,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": null,
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": 30,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 30,
+        "previousPercent": null,
+        "policyType": "ramp",
+        "reason": "clinicianOverride",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule4_initial",
+      "rule": 4,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": null,
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 20,
+        "previousPercent": null,
+        "policyType": "ramp",
+        "reason": "initial",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule4_initial_start_below_min_is_clamped",
+      "rule": 4,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 5,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": null,
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 10,
+        "previousPercent": null,
+        "policyType": "ramp",
+        "reason": "initial",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule4_initial_start_above_max_is_clamped",
+      "rule": 4,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 120,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": null,
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 100,
+        "previousPercent": null,
+        "policyType": "ramp",
+        "reason": "initial",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule5_policy_changed_keeps_current",
+      "rule": 5,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 3600
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": true
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 35,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "policyChanged",
+        "qualifyingMinutesObserved": 60.0
+      }
+    },
+    {
+      "name": "rule5_policy_changed_clamps_to_new_bounds",
+      "rule": 5,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 30
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": true
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 30,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "policyChanged",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule6_difficulty_steps_down",
+      "rule": 6,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 3600
+        },
+        "difficultyReported": true,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 30,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "stepDownDifficulty",
+        "qualifyingMinutesObserved": 60.0
+      }
+    },
+    {
+      "name": "rule6_difficulty_clamps_at_min",
+      "rule": 6,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 12,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": true,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 10,
+        "previousPercent": 12,
+        "policyType": "ramp",
+        "reason": "stepDownDifficulty",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule6_difficulty_at_min_no_change",
+      "rule": 6,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 10,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": true,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 10,
+        "previousPercent": 10,
+        "policyType": "ramp",
+        "reason": "noChangeAtMin",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule7_no_previous_day",
+      "rule": 7,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": null,
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 35,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "noChangeNoPriorDay",
+        "qualifyingMinutesObserved": null
+      }
+    },
+    {
+      "name": "rule8_not_qualified_zero",
+      "rule": 8,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 0
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 35,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "noChangeNotQualified",
+        "qualifyingMinutesObserved": 0.0
+      }
+    },
+    {
+      "name": "rule8_not_qualified_one_second_short",
+      "rule": 8,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 899
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 35,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "noChangeNotQualified",
+        "qualifyingMinutesObserved": 14.983333333333333
+      }
+    },
+    {
+      "name": "rule9_at_max_stays",
+      "rule": 9,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 100,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 3600
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 100,
+        "previousPercent": 100,
+        "policyType": "ramp",
+        "reason": "noChangeAtMax",
+        "qualifyingMinutesObserved": 60.0
+      }
+    },
+    {
+      "name": "rule10_step_up_exact_threshold",
+      "rule": 10,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 900
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 40,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "stepUpQualified",
+        "qualifyingMinutesObserved": 15.0
+      }
+    },
+    {
+      "name": "rule10_step_up_clamps_at_max",
+      "rule": 10,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 98,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 3600
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 100,
+        "previousPercent": 98,
+        "policyType": "ramp",
+        "reason": "stepUpQualified",
+        "qualifyingMinutesObserved": 60.0
+      }
+    },
+    {
+      "name": "rule10_step_up_fractional_values",
+      "rule": 10,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 2.5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-11",
+          "fellowContrastPercent": 20,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 1000
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 22.5,
+        "previousPercent": 20,
+        "policyType": "ramp",
+        "reason": "stepUpQualified",
+        "qualifyingMinutesObserved": 16.666666666666668
+      }
+    },
+    {
+      "name": "rule10_step_up_after_gap_day_counts_only_previous_calendar_day",
+      "rule": 10,
+      "input": {
+        "policy": {
+          "type": "ramp",
+          "startPercent": 20,
+          "stepUpPercent": 5,
+          "stepDownPercent": 5,
+          "qualifyingMinutes": 15,
+          "minPercent": 10,
+          "maxPercent": 100
+        },
+        "today": "2027-01-12",
+        "state": {
+          "date": "2027-01-09",
+          "fellowContrastPercent": 35,
+          "previousPercent": null,
+          "policyType": "ramp",
+          "reason": "stepUpQualified",
+          "qualifyingMinutesObserved": null
+        },
+        "previousDay": {
+          "attentiveSeconds": 3600
+        },
+        "difficultyReported": false,
+        "clinicianOverridePercent": null,
+        "policyChanged": false
+      },
+      "expected": {
+        "date": "2027-01-12",
+        "fellowContrastPercent": 40,
+        "previousPercent": 35,
+        "policyType": "ramp",
+        "reason": "stepUpQualified",
+        "qualifyingMinutesObserved": 60.0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "scenario_30_days",
+      "rule": 0,
+      "policy": {
+        "type": "ramp",
+        "startPercent": 20,
+        "stepUpPercent": 5,
+        "stepDownPercent": 5,
+        "qualifyingMinutes": 15,
+        "minPercent": 10,
+        "maxPercent": 100
+      },
+      "steps": [
+        {
+          "today": "2027-01-10",
+          "previousDay": null,
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-10",
+            "fellowContrastPercent": 20,
+            "previousPercent": null,
+            "policyType": "ramp",
+            "reason": "initial",
+            "qualifyingMinutesObserved": null
+          }
+        },
+        {
+          "today": "2027-01-11",
+          "previousDay": {
+            "attentiveSeconds": 3000
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-11",
+            "fellowContrastPercent": 25,
+            "previousPercent": 20,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 50.0
+          }
+        },
+        {
+          "today": "2027-01-12",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-12",
+            "fellowContrastPercent": 30,
+            "previousPercent": 25,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-13",
+          "previousDay": {
+            "attentiveSeconds": 500
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-13",
+            "fellowContrastPercent": 30,
+            "previousPercent": 30,
+            "policyType": "ramp",
+            "reason": "noChangeNotQualified",
+            "qualifyingMinutesObserved": 8.333333333333334
+          }
+        },
+        {
+          "today": "2027-01-14",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-14",
+            "fellowContrastPercent": 35,
+            "previousPercent": 30,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-15",
+          "previousDay": null,
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-15",
+            "fellowContrastPercent": 35,
+            "previousPercent": 35,
+            "policyType": "ramp",
+            "reason": "noChangeNoPriorDay",
+            "qualifyingMinutesObserved": null
+          }
+        },
+        {
+          "today": "2027-01-16",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-16",
+            "fellowContrastPercent": 40,
+            "previousPercent": 35,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-17",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": true,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-17",
+            "fellowContrastPercent": 35,
+            "previousPercent": 40,
+            "policyType": "ramp",
+            "reason": "stepDownDifficulty",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-18",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-18",
+            "fellowContrastPercent": 40,
+            "previousPercent": 35,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-19",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-19",
+            "fellowContrastPercent": 45,
+            "previousPercent": 40,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-20",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-20",
+            "fellowContrastPercent": 50,
+            "previousPercent": 45,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-21",
+          "previousDay": {
+            "attentiveSeconds": 1200
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-21",
+            "fellowContrastPercent": 55,
+            "previousPercent": 50,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 20.0
+          }
+        },
+        {
+          "today": "2027-01-22",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-22",
+            "fellowContrastPercent": 60,
+            "previousPercent": 55,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-23",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-23",
+            "fellowContrastPercent": 65,
+            "previousPercent": 60,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-24",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-24",
+            "fellowContrastPercent": 70,
+            "previousPercent": 65,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-25",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-25",
+            "fellowContrastPercent": 75,
+            "previousPercent": 70,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-26",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-26",
+            "fellowContrastPercent": 80,
+            "previousPercent": 75,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-27",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-27",
+            "fellowContrastPercent": 85,
+            "previousPercent": 80,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-28",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-28",
+            "fellowContrastPercent": 90,
+            "previousPercent": 85,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-29",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-29",
+            "fellowContrastPercent": 95,
+            "previousPercent": 90,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-30",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": 40.0,
+          "expected": {
+            "date": "2027-01-30",
+            "fellowContrastPercent": 40.0,
+            "previousPercent": 95,
+            "policyType": "ramp",
+            "reason": "clinicianOverride",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-01-31",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-01-31",
+            "fellowContrastPercent": 45.0,
+            "previousPercent": 40.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-01",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-01",
+            "fellowContrastPercent": 50.0,
+            "previousPercent": 45.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-02",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-02",
+            "fellowContrastPercent": 55.0,
+            "previousPercent": 50.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-03",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-03",
+            "fellowContrastPercent": 60.0,
+            "previousPercent": 55.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-04",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-04",
+            "fellowContrastPercent": 65.0,
+            "previousPercent": 60.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-05",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-05",
+            "fellowContrastPercent": 70.0,
+            "previousPercent": 65.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-06",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-06",
+            "fellowContrastPercent": 75.0,
+            "previousPercent": 70.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-07",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-07",
+            "fellowContrastPercent": 80.0,
+            "previousPercent": 75.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        },
+        {
+          "today": "2027-02-08",
+          "previousDay": {
+            "attentiveSeconds": 3600
+          },
+          "difficultyReported": false,
+          "clinicianOverridePercent": null,
+          "expected": {
+            "date": "2027-02-08",
+            "fellowContrastPercent": 85.0,
+            "previousPercent": 80.0,
+            "policyType": "ramp",
+            "reason": "stepUpQualified",
+            "qualifyingMinutesObserved": 60.0
+          }
+        }
+      ]
+    }
+  ]
+}
