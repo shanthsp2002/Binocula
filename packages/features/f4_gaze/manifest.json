@@ -1,0 +1,34 @@
+{
+  "id": "f4_gaze",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Gaze and Presence",
+  "description": "Uses the front camera to detect presence, estimate viewing distance and track gaze, feeding attention into dose and driving the fixation blur stage.",
+  "extensionPoints": [
+    "dosePolicyHook",
+    "geometryProvider",
+    "stageHandle",
+    "capabilityProvider",
+    "eventPublish",
+    "uiFlow"
+  ],
+  "publishes": [
+    "AttentionSample"
+  ],
+  "subscribes": [],
+  "stages": [
+    "fixationBlur"
+  ],
+  "capabilitiesProvided": [
+    "presence",
+    "gaze",
+    "distance"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": true,
+  "storesPersonalData": false,
+  "childFacing": false,
+  "storageNamespace": "f_f4_gaze",
+  "schemaVersion": 0
+}

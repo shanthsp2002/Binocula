@@ -1,0 +1,26 @@
+{
+  "id": "f7_content",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Content Library",
+  "description": "Licensed and curated children's video with age filters, downloads for offline play and parental selection.",
+  "extensionPoints": [
+    "contentProvider",
+    "uiFlow",
+    "uiSlotParentSettings",
+    "capabilityProvider"
+  ],
+  "publishes": [],
+  "subscribes": [],
+  "stages": [],
+  "capabilitiesProvided": [
+    "contentLibrary"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": true,
+  "declaresCamera": false,
+  "storesPersonalData": false,
+  "childFacing": false,
+  "storageNamespace": "f_f7_content",
+  "schemaVersion": 0
+}

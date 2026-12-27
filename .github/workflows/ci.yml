@@ -1,0 +1,61 @@
+# Continuous integration for Binocula.
+#
+# Two jobs:
+#   specs-and-dart  - pure Python and Dart: specification checks (schemas,
+#                     vectors, goldens, device profiles, dependency rules),
+#                     then analysis and tests of the pub workspace (kit, core,
+#                     features). Runs on every push and pull request.
+#   flutter         - resolves and analyses the Flutter app and plugins. In
+#                     Phase 0 these are skeletons; from Phase 1 this job also
+#                     builds the app. Device golden and performance suites run
+#                     nightly on real devices (separate workflow, Phase 1).
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  specs-and-dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install spec tool dependencies
+        run: pip install numpy pillow jsonschema
+      - name: Specification checks
+        run: python3 tools/check_all.py
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Resolve workspace
+        run: dart pub get
+      - name: Analyze
+        run: dart analyze --fatal-infos packages/binocula_kit packages/binocula_core packages/features
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed packages
+      - name: Test
+        run: |
+          for p in packages/binocula_kit packages/binocula_core packages/features/*; do
+            echo "== $p"
+            (cd "$p" && dart test --reporter expanded)
+          done
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Resolve and analyze plugins and app
+        run: |
+          for d in packages/binocula_engine packages/binocula_engine/engine_ios packages/binocula_engine/engine_android packages/binocula_camera app/binocula; do
+            echo "== $d"
+            (cd "$d" && flutter pub get && flutter analyze --no-fatal-infos)
+          done

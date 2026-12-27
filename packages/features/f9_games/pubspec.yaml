@@ -1,0 +1,20 @@
+# f9_games: Games.
+#
+# A Binocula feature package. Depends on binocula_kit only (enforced by
+# tools/lint_deps). See README.md for purpose and gate, and
+# Specs/kit/KIT-1.0.md for the contract this package follows.
+name: f9_games
+description: Games feature for Binocula.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  binocula_kit: ^1.0.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

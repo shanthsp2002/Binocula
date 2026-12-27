@@ -1,0 +1,28 @@
+{
+  "id": "f6_acuity",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Home Acuity Check",
+  "description": "A supervised at-home visual acuity screen for each eye between clinic visits, flagging drops for the clinician.",
+  "extensionPoints": [
+    "uiFlow",
+    "uiSlotParentSettings",
+    "capabilityProvider",
+    "eventSubscribe"
+  ],
+  "publishes": [],
+  "subscribes": [
+    "PrescriptionUpdated"
+  ],
+  "stages": [],
+  "capabilitiesProvided": [
+    "acuityCheck"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": false,
+  "storesPersonalData": false,
+  "childFacing": true,
+  "storageNamespace": "f_f6_acuity",
+  "schemaVersion": 0
+}

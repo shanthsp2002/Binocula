@@ -1,0 +1,27 @@
+{
+  "id": "f3_fun",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Fun",
+  "description": "Stickers, streak-free rewards and end-of-block celebrations that keep sessions pleasant without pressure or loss-aversion mechanics.",
+  "extensionPoints": [
+    "uiSlotSessionEnd",
+    "uiSlotInSession",
+    "eventSubscribe"
+  ],
+  "publishes": [],
+  "subscribes": [
+    "SessionStarted",
+    "SessionTick",
+    "SessionEnded"
+  ],
+  "stages": [],
+  "capabilitiesProvided": [],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": false,
+  "storesPersonalData": false,
+  "childFacing": true,
+  "storageNamespace": "f_f3_fun",
+  "schemaVersion": 0
+}

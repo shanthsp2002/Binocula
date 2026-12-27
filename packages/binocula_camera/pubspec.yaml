@@ -1,0 +1,24 @@
+# binocula_camera: the thin native camera plugin (design section 5.5).
+#
+# Exposes to Dart only numbers: face present, distance estimate, gaze point
+# with confidence, and frame timing. Never a pixel. Implemented in Phase 5
+# (feature F4) on ML Kit Face Detection and MediaPipe Face Landmarker, with
+# ARKit on TrueDepth devices. Resolve with `flutter pub get`.
+name: binocula_camera
+description: Face presence, distance and gaze signals for Binocula; numbers only, never frames.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.1.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0

@@ -1,0 +1,38 @@
+{
+  "id": "f2_parent_home",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Parent Home",
+  "description": "The parent's dashboard: adherence at a glance, prescription behind the gate, adverse-event reporting, safety pauses and reminders.",
+  "extensionPoints": [
+    "uiSlotHome",
+    "uiSlotParentSettings",
+    "uiFlow",
+    "eventSubscribe",
+    "eventPublish",
+    "scheduler",
+    "capabilityProvider"
+  ],
+  "publishes": [
+    "AdverseEventReported",
+    "SafetyPauseRaised",
+    "SafetyPauseCleared"
+  ],
+  "subscribes": [
+    "SessionEnded",
+    "SafetyPauseRaised",
+    "SafetyPauseCleared",
+    "PrescriptionUpdated"
+  ],
+  "stages": [],
+  "capabilitiesProvided": [
+    "safetyPauseSource"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": false,
+  "storesPersonalData": true,
+  "childFacing": false,
+  "storageNamespace": "f_f2_parent_home",
+  "schemaVersion": 0
+}

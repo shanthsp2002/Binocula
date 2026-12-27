@@ -1,0 +1,1613 @@
+{
+  "$schema": "./display_profiles.schema.json",
+  "generatedBy": "tools/devices/generate_profiles.py",
+  "geometryVersion": "1.0.0",
+  "formulas": {
+    "ppi": "sqrt(widthPx^2 + heightPx^2) / diagonalInches",
+    "pxPerCm": "ppi / 2.54",
+    "pxPerDeg": "pxPerCm * 2 * distanceCm * tan(0.5 deg)",
+    "fieldDeg": "2 * atan(lengthCm / (2 * distanceCm))",
+    "featurePx": "featureDeg * pxPerDeg",
+    "allowedDistanceCm": "closest = max(widthCm / (2 tan(maxHorizontalFieldDeg / 2)), minFeaturePx / (pxPerCm * 2 tan(0.5 deg) * featureSizeDeg)); farthest = min(widthCm / (2 tan(minHorizontalFieldDeg / 2)), maxFeaturePx / (pxPerCm * 2 tan(0.5 deg) * featureSizeDeg))",
+    "brightnessFraction": "targetNits / deviceMaxNits, clamped to 1",
+    "unknownDevice": "compute the same values at runtime from platform-reported pxPerCm and the form-factor default distance; mark confirmedByUser=false and have F1 confirm the physical size before the first session"
+  },
+  "profiles": [
+    {
+      "id": "iphone_8_plus",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 8 Plus",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 5.5,
+        "widthCm": 12.18,
+        "heightCm": 6.85,
+        "landscapePx": [
+          1920,
+          1080
+        ],
+        "ppi": 400.5,
+        "ppiListed": 401.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 157.69,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          14.7,
+          38.4
+        ],
+        "pxPerDegAtDefault": 96.33,
+        "horizontalFieldDegAtDefault": 19.7,
+        "verticalFieldDegAtDefault": 11.2
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 289.0,
+        "maskSoftEdgePx": 28.9,
+        "maskFeatureCountEstimate": 7,
+        "blurRadiusPx": 240.8,
+        "blurSigmaPx": 115.6,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 625.0,
+        "targetFraction": 0.24,
+        "minFraction": 0.16,
+        "maxFraction": 0.4,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "smallest supported iPhone for therapy"
+    },
+    {
+      "id": "iphone_11",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 11",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.07,
+        "heightCm": 6.5,
+        "landscapePx": [
+          1792,
+          828
+        ],
+        "ppi": 323.6,
+        "ppiListed": 326.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 127.41,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.0,
+          44.4
+        ],
+        "pxPerDegAtDefault": 77.83,
+        "horizontalFieldDegAtDefault": 22.7,
+        "verticalFieldDegAtDefault": 10.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 233.5,
+        "maskSoftEdgePx": 23.3,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 194.6,
+        "blurSigmaPx": 93.4,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 625.0,
+        "targetFraction": 0.24,
+        "minFraction": 0.16,
+        "maxFraction": 0.4,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "iphone_12",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 12 / 12 Pro",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.06,
+        "heightCm": 6.5,
+        "landscapePx": [
+          2532,
+          1170
+        ],
+        "ppi": 457.3,
+        "ppiListed": 460.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 180.02,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.0,
+          44.4
+        ],
+        "pxPerDegAtDefault": 109.97,
+        "horizontalFieldDegAtDefault": 22.7,
+        "verticalFieldDegAtDefault": 10.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 329.9,
+        "maskSoftEdgePx": 33.0,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 274.9,
+        "blurSigmaPx": 132.0,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 625.0,
+        "targetFraction": 0.24,
+        "minFraction": 0.16,
+        "maxFraction": 0.4,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "reference device tier 1"
+    },
+    {
+      "id": "iphone_13_mini",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 13 mini",
+      "tier": 2,
+      "therapyAllowed": false,
+      "therapyBlockedReasons": [
+        "diagonal 5.4 in below 5.5 in floor"
+      ],
+      "physical": {
+        "diagonalInches": 5.4,
+        "widthCm": 12.45,
+        "heightCm": 5.75,
+        "landscapePx": [
+          2340,
+          1080
+        ],
+        "ppi": 477.3,
+        "ppiListed": 476.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 187.9,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          15.0,
+          39.3
+        ],
+        "pxPerDegAtDefault": 114.78,
+        "horizontalFieldDegAtDefault": 20.2,
+        "verticalFieldDegAtDefault": 9.4
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 344.3,
+        "maskSoftEdgePx": 34.4,
+        "maskFeatureCountEstimate": 6,
+        "blurRadiusPx": 287.0,
+        "blurSigmaPx": 137.7,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 800.0,
+        "targetFraction": 0.188,
+        "minFraction": 0.125,
+        "maxFraction": 0.312,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "below 5.5 inch floor; therapy disabled"
+    },
+    {
+      "id": "iphone_14",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 14",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.06,
+        "heightCm": 6.5,
+        "landscapePx": [
+          2532,
+          1170
+        ],
+        "ppi": 457.3,
+        "ppiListed": 460.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 180.02,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.0,
+          44.4
+        ],
+        "pxPerDegAtDefault": 109.97,
+        "horizontalFieldDegAtDefault": 22.7,
+        "verticalFieldDegAtDefault": 10.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 329.9,
+        "maskSoftEdgePx": 33.0,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 274.9,
+        "blurSigmaPx": 132.0,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 800.0,
+        "targetFraction": 0.188,
+        "minFraction": 0.125,
+        "maxFraction": 0.312,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "iphone_15",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 15",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.07,
+        "heightCm": 6.49,
+        "landscapePx": [
+          2556,
+          1179
+        ],
+        "ppi": 461.4,
+        "ppiListed": 460.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 181.67,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.0,
+          44.4
+        ],
+        "pxPerDegAtDefault": 110.98,
+        "horizontalFieldDegAtDefault": 22.7,
+        "verticalFieldDegAtDefault": 10.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 332.9,
+        "maskSoftEdgePx": 33.3,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 277.4,
+        "blurSigmaPx": 133.2,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 1000.0,
+        "targetFraction": 0.15,
+        "minFraction": 0.1,
+        "maxFraction": 0.25,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "iphone_15_pro_max",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 15 Pro Max",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.7,
+        "widthCm": 15.45,
+        "heightCm": 7.13,
+        "landscapePx": [
+          2796,
+          1290
+        ],
+        "ppi": 459.6,
+        "ppiListed": 460.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 180.94,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          18.7,
+          48.8
+        ],
+        "pxPerDegAtDefault": 110.53,
+        "horizontalFieldDegAtDefault": 24.9,
+        "verticalFieldDegAtDefault": 11.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 331.6,
+        "maskSoftEdgePx": 33.2,
+        "maskFeatureCountEstimate": 10,
+        "blurRadiusPx": 276.3,
+        "blurSigmaPx": 132.6,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 1000.0,
+        "targetFraction": 0.15,
+        "minFraction": 0.1,
+        "maxFraction": 0.25,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "iphone_16",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone 16",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.07,
+        "heightCm": 6.49,
+        "landscapePx": [
+          2556,
+          1179
+        ],
+        "ppi": 461.4,
+        "ppiListed": 460.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 181.67,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.0,
+          44.4
+        ],
+        "pxPerDegAtDefault": 110.98,
+        "horizontalFieldDegAtDefault": 22.7,
+        "verticalFieldDegAtDefault": 10.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 332.9,
+        "maskSoftEdgePx": 33.3,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 277.4,
+        "blurSigmaPx": 133.2,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 1000.0,
+        "targetFraction": 0.15,
+        "minFraction": 0.1,
+        "maxFraction": 0.25,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "iphone_se_3",
+      "platform": "ios",
+      "formFactor": "phone",
+      "marketingName": "iPhone SE (3rd gen)",
+      "tier": 2,
+      "therapyAllowed": false,
+      "therapyBlockedReasons": [
+        "diagonal 4.7 in below 5.5 in floor",
+        "horizontal field 16.9 deg below 18.0 deg at 35.0 cm",
+        "default distance 35.0 cm outside allowed range [12.6, 32.9]"
+      ],
+      "physical": {
+        "diagonalInches": 4.7,
+        "widthCm": 10.41,
+        "heightCm": 5.85,
+        "landscapePx": [
+          1334,
+          750
+        ],
+        "ppi": 325.6,
+        "ppiListed": 326.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 128.19,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          12.6,
+          32.9
+        ],
+        "pxPerDegAtDefault": 78.31,
+        "horizontalFieldDegAtDefault": 16.9,
+        "verticalFieldDegAtDefault": 9.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 234.9,
+        "maskSoftEdgePx": 23.5,
+        "maskFeatureCountEstimate": 5,
+        "blurRadiusPx": 195.8,
+        "blurSigmaPx": 94.0,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 625.0,
+        "targetFraction": 0.24,
+        "minFraction": 0.16,
+        "maxFraction": 0.4,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "below 5.5 inch floor; therapy disabled"
+    },
+    {
+      "id": "ipad_6",
+      "platform": "ios",
+      "formFactor": "tablet",
+      "marketingName": "iPad (6th gen)",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 9.7,
+        "widthCm": 19.71,
+        "heightCm": 14.78,
+        "landscapePx": [
+          2048,
+          1536
+        ],
+        "ppi": 263.9,
+        "ppiListed": 264.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 103.9,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          23.8,
+          62.2
+        ],
+        "pxPerDegAtDefault": 90.68,
+        "horizontalFieldDegAtDefault": 22.3,
+        "verticalFieldDegAtDefault": 16.8
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 272.0,
+        "maskSoftEdgePx": 27.2,
+        "maskFeatureCountEstimate": 13,
+        "blurRadiusPx": 226.7,
+        "blurSigmaPx": 108.8,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "ipad_9",
+      "platform": "ios",
+      "formFactor": "tablet",
+      "marketingName": "iPad (9th gen)",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 10.2,
+        "widthCm": 20.73,
+        "heightCm": 15.54,
+        "landscapePx": [
+          2160,
+          1620
+        ],
+        "ppi": 264.7,
+        "ppiListed": 264.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 104.21,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          25.0,
+          65.4
+        ],
+        "pxPerDegAtDefault": 90.95,
+        "horizontalFieldDegAtDefault": 23.4,
+        "verticalFieldDegAtDefault": 17.7
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 272.8,
+        "maskSoftEdgePx": 27.3,
+        "maskFeatureCountEstimate": 14,
+        "blurRadiusPx": 227.4,
+        "blurSigmaPx": 109.1,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "reference device tier 1"
+    },
+    {
+      "id": "ipad_10",
+      "platform": "ios",
+      "formFactor": "tablet",
+      "marketingName": "iPad (10th gen)",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 10.9,
+        "widthCm": 22.74,
+        "heightCm": 15.8,
+        "landscapePx": [
+          2360,
+          1640
+        ],
+        "ppi": 263.7,
+        "ppiListed": 264.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 103.8,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          27.4,
+          71.8
+        ],
+        "pxPerDegAtDefault": 90.59,
+        "horizontalFieldDegAtDefault": 25.6,
+        "verticalFieldDegAtDefault": 18.0
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 271.8,
+        "maskSoftEdgePx": 27.2,
+        "maskFeatureCountEstimate": 16,
+        "blurRadiusPx": 226.5,
+        "blurSigmaPx": 108.7,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "ipad_mini_6",
+      "platform": "ios",
+      "formFactor": "smallTablet",
+      "marketingName": "iPad mini (6th gen)",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 8.3,
+        "widthCm": 17.62,
+        "heightCm": 11.57,
+        "landscapePx": [
+          2266,
+          1488
+        ],
+        "ppi": 326.6,
+        "ppiListed": 326.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 128.59,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 45.0,
+        "toleranceDistanceCm": [
+          38.2,
+          51.7
+        ],
+        "allowedDistanceCm": [
+          21.3,
+          55.6
+        ],
+        "pxPerDegAtDefault": 101.0,
+        "horizontalFieldDegAtDefault": 22.2,
+        "verticalFieldDegAtDefault": 14.7
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 303.0,
+        "maskSoftEdgePx": 30.3,
+        "maskFeatureCountEstimate": 11,
+        "blurRadiusPx": 252.5,
+        "blurSigmaPx": 121.2,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "ipad_air_m2_11",
+      "platform": "ios",
+      "formFactor": "tablet",
+      "marketingName": "iPad Air 11-inch (M2)",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 11.0,
+        "widthCm": 22.94,
+        "heightCm": 15.94,
+        "landscapePx": [
+          2360,
+          1640
+        ],
+        "ppi": 261.3,
+        "ppiListed": 264.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 102.86,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          27.7,
+          72.4
+        ],
+        "pxPerDegAtDefault": 89.76,
+        "horizontalFieldDegAtDefault": 25.8,
+        "verticalFieldDegAtDefault": 18.1
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 269.3,
+        "maskSoftEdgePx": 26.9,
+        "maskFeatureCountEstimate": 16,
+        "blurRadiusPx": 224.4,
+        "blurSigmaPx": 107.7,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "ipad_pro_12_9",
+      "platform": "ios",
+      "formFactor": "tablet",
+      "marketingName": "iPad Pro 12.9-inch",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 12.9,
+        "widthCm": 26.22,
+        "heightCm": 19.65,
+        "landscapePx": [
+          2732,
+          2048
+        ],
+        "ppi": 264.7,
+        "ppiListed": 264.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 104.21,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          31.6,
+          82.8
+        ],
+        "pxPerDegAtDefault": 90.94,
+        "horizontalFieldDegAtDefault": 29.4,
+        "verticalFieldDegAtDefault": 22.2
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 272.8,
+        "maskSoftEdgePx": 27.3,
+        "maskFeatureCountEstimate": 23,
+        "blurRadiusPx": 227.3,
+        "blurSigmaPx": 109.1,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 600.0,
+        "targetFraction": 0.25,
+        "minFraction": 0.167,
+        "maxFraction": 0.417,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "pixel_6a",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Google Pixel 6a",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.13,
+        "heightCm": 6.36,
+        "landscapePx": [
+          2400,
+          1080
+        ],
+        "ppi": 431.4,
+        "ppiListed": 429.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 169.86,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.1,
+          44.6
+        ],
+        "pxPerDegAtDefault": 103.76,
+        "horizontalFieldDegAtDefault": 22.8,
+        "verticalFieldDegAtDefault": 10.4
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 311.3,
+        "maskSoftEdgePx": 31.1,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 259.4,
+        "blurSigmaPx": 124.5,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "reference device tier 1"
+    },
+    {
+      "id": "pixel_7a",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Google Pixel 7a",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.13,
+        "heightCm": 6.36,
+        "landscapePx": [
+          2400,
+          1080
+        ],
+        "ppi": 431.4,
+        "ppiListed": 429.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 169.86,
+        "refreshHz": 90
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.1,
+          44.6
+        ],
+        "pxPerDegAtDefault": 103.76,
+        "horizontalFieldDegAtDefault": 22.8,
+        "verticalFieldDegAtDefault": 10.4
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 311.3,
+        "maskSoftEdgePx": 31.1,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 259.4,
+        "blurSigmaPx": 124.5,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 500.0,
+        "targetFraction": 0.3,
+        "minFraction": 0.2,
+        "maxFraction": 0.5,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "pixel_8",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Google Pixel 8",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.2,
+        "widthCm": 14.36,
+        "heightCm": 6.46,
+        "landscapePx": [
+          2400,
+          1080
+        ],
+        "ppi": 424.5,
+        "ppiListed": 428.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 167.12,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.3,
+          45.3
+        ],
+        "pxPerDegAtDefault": 102.09,
+        "horizontalFieldDegAtDefault": 23.2,
+        "verticalFieldDegAtDefault": 10.5
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 306.3,
+        "maskSoftEdgePx": 30.6,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 255.2,
+        "blurSigmaPx": 122.5,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 1400.0,
+        "targetFraction": 0.107,
+        "minFraction": 0.071,
+        "maxFraction": 0.179,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "samsung_a14",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Samsung Galaxy A14",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.6,
+        "widthCm": 15.3,
+        "heightCm": 6.86,
+        "landscapePx": [
+          2408,
+          1080
+        ],
+        "ppi": 399.9,
+        "ppiListed": 400.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 157.43,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          18.5,
+          48.3
+        ],
+        "pxPerDegAtDefault": 96.17,
+        "horizontalFieldDegAtDefault": 24.7,
+        "verticalFieldDegAtDefault": 11.2
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 288.5,
+        "maskSoftEdgePx": 28.9,
+        "maskFeatureCountEstimate": 9,
+        "blurRadiusPx": 240.4,
+        "blurSigmaPx": 115.4,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 400.0,
+        "targetFraction": 0.375,
+        "minFraction": 0.25,
+        "maxFraction": 0.625,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "reference device tier 2"
+    },
+    {
+      "id": "samsung_a54",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Samsung Galaxy A54",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.4,
+        "widthCm": 14.76,
+        "heightCm": 6.81,
+        "landscapePx": [
+          2340,
+          1080
+        ],
+        "ppi": 402.7,
+        "ppiListed": 403.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 158.54,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.8,
+          46.6
+        ],
+        "pxPerDegAtDefault": 96.85,
+        "horizontalFieldDegAtDefault": 23.8,
+        "verticalFieldDegAtDefault": 11.1
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 290.5,
+        "maskSoftEdgePx": 29.1,
+        "maskFeatureCountEstimate": 9,
+        "blurRadiusPx": 242.1,
+        "blurSigmaPx": 116.2,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 1000.0,
+        "targetFraction": 0.15,
+        "minFraction": 0.1,
+        "maxFraction": 0.25,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "samsung_s23",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Samsung Galaxy S23",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.1,
+        "widthCm": 14.07,
+        "heightCm": 6.49,
+        "landscapePx": [
+          2340,
+          1080
+        ],
+        "ppi": 422.5,
+        "ppiListed": 425.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 166.34,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          17.0,
+          44.4
+        ],
+        "pxPerDegAtDefault": 101.61,
+        "horizontalFieldDegAtDefault": 22.7,
+        "verticalFieldDegAtDefault": 10.6
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 304.8,
+        "maskSoftEdgePx": 30.5,
+        "maskFeatureCountEstimate": 8,
+        "blurRadiusPx": 254.0,
+        "blurSigmaPx": 121.9,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 1750.0,
+        "targetFraction": 0.086,
+        "minFraction": 0.057,
+        "maxFraction": 0.143,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "redmi_note_10",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Xiaomi Redmi Note 10",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.43,
+        "widthCm": 14.89,
+        "heightCm": 6.7,
+        "landscapePx": [
+          2400,
+          1080
+        ],
+        "ppi": 409.3,
+        "ppiListed": 409.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 161.14,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          18.0,
+          47.0
+        ],
+        "pxPerDegAtDefault": 98.44,
+        "horizontalFieldDegAtDefault": 24.0,
+        "verticalFieldDegAtDefault": 10.9
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 295.3,
+        "maskSoftEdgePx": 29.5,
+        "maskFeatureCountEstimate": 9,
+        "blurRadiusPx": 246.1,
+        "blurSigmaPx": 118.1,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 450.0,
+        "targetFraction": 0.333,
+        "minFraction": 0.222,
+        "maxFraction": 0.556,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "reference device tier 2"
+    },
+    {
+      "id": "redmi_note_12",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "Xiaomi Redmi Note 12",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.67,
+        "widthCm": 15.45,
+        "heightCm": 6.95,
+        "landscapePx": [
+          2400,
+          1080
+        ],
+        "ppi": 394.6,
+        "ppiListed": 395.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 155.34,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          18.6,
+          48.8
+        ],
+        "pxPerDegAtDefault": 94.9,
+        "horizontalFieldDegAtDefault": 24.9,
+        "verticalFieldDegAtDefault": 11.3
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 284.7,
+        "maskSoftEdgePx": 28.5,
+        "maskFeatureCountEstimate": 10,
+        "blurRadiusPx": 237.2,
+        "blurSigmaPx": 113.9,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 1200.0,
+        "targetFraction": 0.125,
+        "minFraction": 0.083,
+        "maxFraction": 0.208,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "oneplus_nord_ce3",
+      "platform": "android",
+      "formFactor": "phone",
+      "marketingName": "OnePlus Nord CE 3",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 6.7,
+        "widthCm": 15.53,
+        "heightCm": 6.95,
+        "landscapePx": [
+          2412,
+          1080
+        ],
+        "ppi": 394.4,
+        "ppiListed": 394.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 155.29,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 35.0,
+        "toleranceDistanceCm": [
+          29.8,
+          40.2
+        ],
+        "allowedDistanceCm": [
+          18.7,
+          49.0
+        ],
+        "pxPerDegAtDefault": 94.86,
+        "horizontalFieldDegAtDefault": 25.0,
+        "verticalFieldDegAtDefault": 11.3
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 284.6,
+        "maskSoftEdgePx": 28.5,
+        "maskFeatureCountEstimate": 10,
+        "blurRadiusPx": 237.2,
+        "blurSigmaPx": 113.8,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 950.0,
+        "targetFraction": 0.158,
+        "minFraction": 0.105,
+        "maxFraction": 0.263,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "tab_s6_lite_2022",
+      "platform": "android",
+      "formFactor": "tablet",
+      "marketingName": "Samsung Galaxy Tab S6 Lite (2022)",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 10.4,
+        "widthCm": 22.65,
+        "heightCm": 13.59,
+        "landscapePx": [
+          2000,
+          1200
+        ],
+        "ppi": 224.3,
+        "ppiListed": 224.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 88.29,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          27.3,
+          71.5
+        ],
+        "pxPerDegAtDefault": 77.05,
+        "horizontalFieldDegAtDefault": 25.5,
+        "verticalFieldDegAtDefault": 15.5
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 231.2,
+        "maskSoftEdgePx": 23.1,
+        "maskFeatureCountEstimate": 14,
+        "blurRadiusPx": 192.6,
+        "blurSigmaPx": 92.5,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 400.0,
+        "targetFraction": 0.375,
+        "minFraction": 0.25,
+        "maxFraction": 0.625,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": "reference device tier 1"
+    },
+    {
+      "id": "tab_a8",
+      "platform": "android",
+      "formFactor": "tablet",
+      "marketingName": "Samsung Galaxy Tab A8",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 10.5,
+        "widthCm": 22.62,
+        "heightCm": 14.14,
+        "landscapePx": [
+          1920,
+          1200
+        ],
+        "ppi": 215.6,
+        "ppiListed": 216.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 84.9,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          27.3,
+          71.4
+        ],
+        "pxPerDegAtDefault": 74.09,
+        "horizontalFieldDegAtDefault": 25.5,
+        "verticalFieldDegAtDefault": 16.1
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 222.3,
+        "maskSoftEdgePx": 22.2,
+        "maskFeatureCountEstimate": 14,
+        "blurRadiusPx": 185.2,
+        "blurSigmaPx": 88.9,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 350.0,
+        "targetFraction": 0.429,
+        "minFraction": 0.286,
+        "maxFraction": 0.714,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "tab_a9_plus",
+      "platform": "android",
+      "formFactor": "tablet",
+      "marketingName": "Samsung Galaxy Tab A9+",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 11.0,
+        "widthCm": 23.69,
+        "heightCm": 14.81,
+        "landscapePx": [
+          1920,
+          1200
+        ],
+        "ppi": 205.8,
+        "ppiListed": 206.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 81.04,
+        "refreshHz": 90
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          28.6,
+          74.8
+        ],
+        "pxPerDegAtDefault": 70.72,
+        "horizontalFieldDegAtDefault": 26.7,
+        "verticalFieldDegAtDefault": 16.8
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 212.2,
+        "maskSoftEdgePx": 21.2,
+        "maskFeatureCountEstimate": 16,
+        "blurRadiusPx": 176.8,
+        "blurSigmaPx": 84.9,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 400.0,
+        "targetFraction": 0.375,
+        "minFraction": 0.25,
+        "maxFraction": 0.625,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "tab_s9",
+      "platform": "android",
+      "formFactor": "tablet",
+      "marketingName": "Samsung Galaxy Tab S9",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 11.0,
+        "widthCm": 23.69,
+        "heightCm": 14.81,
+        "landscapePx": [
+          2560,
+          1600
+        ],
+        "ppi": 274.4,
+        "ppiListed": 274.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 108.05,
+        "refreshHz": 120
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          28.6,
+          74.8
+        ],
+        "pxPerDegAtDefault": 94.29,
+        "horizontalFieldDegAtDefault": 26.7,
+        "verticalFieldDegAtDefault": 16.8
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 282.9,
+        "maskSoftEdgePx": 28.3,
+        "maskFeatureCountEstimate": 16,
+        "blurRadiusPx": 235.7,
+        "blurSigmaPx": 113.2,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 750.0,
+        "targetFraction": 0.2,
+        "minFraction": 0.133,
+        "maxFraction": 0.333,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "lenovo_tab_m10_plus_g3",
+      "platform": "android",
+      "formFactor": "tablet",
+      "marketingName": "Lenovo Tab M10 Plus (3rd gen)",
+      "tier": 2,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 10.61,
+        "widthCm": 23.11,
+        "heightCm": 13.87,
+        "landscapePx": [
+          2000,
+          1200
+        ],
+        "ppi": 219.8,
+        "ppiListed": 220.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 86.55,
+        "refreshHz": 60
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          27.9,
+          73.0
+        ],
+        "pxPerDegAtDefault": 75.53,
+        "horizontalFieldDegAtDefault": 26.0,
+        "verticalFieldDegAtDefault": 15.8
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 226.6,
+        "maskSoftEdgePx": 22.7,
+        "maskFeatureCountEstimate": 14,
+        "blurRadiusPx": 188.8,
+        "blurSigmaPx": 90.6,
+        "targetFps": 30
+      },
+      "brightness": {
+        "deviceMaxNits": 400.0,
+        "targetFraction": 0.375,
+        "minFraction": 0.25,
+        "maxFraction": 0.625,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    },
+    {
+      "id": "xiaomi_pad_6",
+      "platform": "android",
+      "formFactor": "tablet",
+      "marketingName": "Xiaomi Pad 6",
+      "tier": 1,
+      "therapyAllowed": true,
+      "therapyBlockedReasons": [],
+      "physical": {
+        "diagonalInches": 11.0,
+        "widthCm": 23.69,
+        "heightCm": 14.81,
+        "landscapePx": [
+          2880,
+          1800
+        ],
+        "ppi": 308.7,
+        "ppiListed": 309.0,
+        "ppiMismatchOver3pct": false,
+        "pxPerCm": 121.55,
+        "refreshHz": 144
+      },
+      "viewing": {
+        "defaultDistanceCm": 50.0,
+        "toleranceDistanceCm": [
+          42.5,
+          57.5
+        ],
+        "allowedDistanceCm": [
+          28.6,
+          74.8
+        ],
+        "pxPerDegAtDefault": 106.08,
+        "horizontalFieldDegAtDefault": 26.7,
+        "verticalFieldDegAtDefault": 16.8
+      },
+      "renderPxAtDefault": {
+        "maskFeaturePx": 318.2,
+        "maskSoftEdgePx": 31.8,
+        "maskFeatureCountEstimate": 16,
+        "blurRadiusPx": 265.2,
+        "blurSigmaPx": 127.3,
+        "targetFps": 60
+      },
+      "brightness": {
+        "deviceMaxNits": 550.0,
+        "targetFraction": 0.273,
+        "minFraction": 0.182,
+        "maxFraction": 0.455,
+        "note": "assumes a linear brightness-to-nits mapping; F1 refines per device"
+      },
+      "notes": ""
+    }
+  ]
+}

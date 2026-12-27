@@ -1,0 +1,34 @@
+# Dart and Flutter build output
+.dart_tool/
+.packages
+build/
+pubspec.lock              # workspace lock is committed at the root only; see below
+!/pubspec.lock
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+*.xcworkspace/xcuserdata/
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/.cxx/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local secrets must never be committed
+*.env
+*.keystore
+*.p12

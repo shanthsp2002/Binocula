@@ -1,0 +1,28 @@
+{
+  "id": "f1_calibration",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Calibration",
+  "description": "Guides the parent through glasses, anaglyph crosstalk and physical screen-size calibration so therapy geometry and colour separation are correct on this device.",
+  "extensionPoints": [
+    "capabilityProvider",
+    "uiFlow",
+    "uiSlotParentSettings",
+    "eventPublish"
+  ],
+  "publishes": [
+    "CalibrationUpdated"
+  ],
+  "subscribes": [],
+  "stages": [],
+  "capabilitiesProvided": [
+    "calibrationMatrix"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": false,
+  "storesPersonalData": false,
+  "childFacing": false,
+  "storageNamespace": "f_f1_calibration",
+  "schemaVersion": 0
+}

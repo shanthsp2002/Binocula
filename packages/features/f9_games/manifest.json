@@ -1,0 +1,29 @@
+{
+  "id": "f9_games",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Games",
+  "description": "Short dichoptic mini-games that reuse the engine, with a performance-aware contrast policy, offered alongside video.",
+  "extensionPoints": [
+    "uiFlow",
+    "uiSlotSessionEnd",
+    "eventSubscribe",
+    "stageHandle"
+  ],
+  "publishes": [],
+  "subscribes": [
+    "SessionStarted",
+    "SessionEnded"
+  ],
+  "stages": [
+    "vignette"
+  ],
+  "capabilitiesProvided": [],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": false,
+  "storesPersonalData": false,
+  "childFacing": true,
+  "storageNamespace": "f_f9_games",
+  "schemaVersion": 0
+}

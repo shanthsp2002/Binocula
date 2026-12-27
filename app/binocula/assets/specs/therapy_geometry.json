@@ -1,0 +1,67 @@
+{
+  "$schema": "./therapy_geometry.schema.json",
+  "version": "1.0.0",
+  "status": "clinician-tunable defaults; mask and blur values are informed estimates from secondary descriptions of Luminopia One and CureSight and must be reviewed by an orthoptist before the Core gate",
+  "units": {
+    "angles": "degrees of visual angle",
+    "lengths": "centimetres",
+    "luminance": "candela per square metre (nits)"
+  },
+  "viewingDistanceCm": {
+    "phone": 35.0,
+    "smallTablet": 45.0,
+    "tablet": 50.0,
+    "toleranceFraction": 0.15,
+    "note": "Default when no live distance is available. F4 replaces this with a camera-measured value, smoothed over 2 seconds. Phone distance was lowered from 40 to 35 cm because a 6.1-inch screen at 40 cm subtends under 20 degrees; 35 cm is close to children's habitual handheld viewing distance but needs clinician review for accommodation load."
+  },
+  "screenRequirements": {
+    "minDiagonalInches": 5.5,
+    "minHorizontalFieldDeg": 18.0,
+    "maxHorizontalFieldDeg": 45.0,
+    "note": "Below minHorizontalFieldDeg the content is too small to hold a child's attention and mask features become too few; above max the child must scan, which breaks dichoptic fusion."
+  },
+  "mask": {
+    "coverageFraction": 0.25,
+    "featureSizeDeg": 3.0,
+    "softEdgeDeg": 0.3,
+    "rotationSeconds": 30,
+    "crossFadeSeconds": 0.5,
+    "minFeaturePx": 24,
+    "maxFeaturePx": 600,
+    "styles": ["blobs", "bars", "patches"],
+    "note": "Each eye alone is missing coverageFraction of the picture; the two eyes' masks are exact complements."
+  },
+  "fixationBlur": {
+    "radiusDeg": 2.5,
+    "sigmaDeg": 1.2,
+    "edgeFeatherDeg": 0.5,
+    "minRadiusPx": 16,
+    "note": "Applied to the fellow-eye image only, centred on the gaze estimate. Radius is sized to be larger than the expected gaze error of 2 to 4 degrees on phone cameras."
+  },
+  "contrast": {
+    "fellowEyeStartPercent": 20,
+    "fellowEyeMinPercent": 10,
+    "fellowEyeMaxPercent": 100,
+    "amblyopicEyePercent": 100,
+    "meanLuminanceWindowFrames": 30
+  },
+  "luminance": {
+    "targetNits": 150,
+    "minNits": 100,
+    "maxNits": 250,
+    "note": "Screen brightness is held so the displayed white falls inside this band; the per-device maxNits in display_profiles.json converts it to a brightness fraction."
+  },
+  "anaglyph": {
+    "defaultGlasses": "red_cyan_generic",
+    "glasses": {
+      "red_cyan_generic": { "leftFilter": "red", "rightFilter": "cyan", "crosstalkDefault": { "redIntoCyan": 0.06, "cyanIntoRed": 0.08 } },
+      "red_blue_generic": { "leftFilter": "red", "rightFilter": "blue", "crosstalkDefault": { "redIntoBlue": 0.05, "blueIntoRed": 0.10 } }
+    },
+    "maxAcceptedCrosstalk": 0.05,
+    "note": "crosstalkDefault values are placeholders until F1 measures a device-and-glasses pair; above maxAcceptedCrosstalk after calibration the app asks the parent to try the recommended glasses."
+  },
+  "frameRate": {
+    "tier1TargetFps": 60,
+    "tier2LockedFps": 30
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "f5_clinician",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Clinician Link",
+  "description": "Pairs the device with a clinician, receives signed prescriptions, syncs the dose ledger and manages follow-up schedules.",
+  "extensionPoints": [
+    "capabilityProvider",
+    "uiFlow",
+    "uiSlotParentSettings",
+    "eventPublish",
+    "eventSubscribe",
+    "dataExport",
+    "scheduler"
+  ],
+  "publishes": [
+    "PrescriptionUpdated"
+  ],
+  "subscribes": [
+    "SessionEnded",
+    "AdverseEventReported"
+  ],
+  "stages": [],
+  "capabilitiesProvided": [
+    "prescription",
+    "sync"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": true,
+  "declaresCamera": false,
+  "storesPersonalData": true,
+  "childFacing": false,
+  "storageNamespace": "f_f5_clinician",
+  "schemaVersion": 0
+}

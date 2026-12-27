@@ -1,0 +1,31 @@
+# Binocula monorepo root.
+#
+# This is a Dart pub workspace: the pure-Dart packages listed under `workspace`
+# share one dependency resolution and one `dart pub get` from this directory.
+# Flutter packages (the app, the engine and camera plugins) are NOT in the
+# workspace because resolving them needs the Flutter SDK; they are resolved on
+# their own with `flutter pub get` inside each directory (CI does this).
+#
+# Feature packages are pure Dart (they depend on binocula_kit only) and so are
+# part of the workspace; the lint in tools/lint_deps enforces that boundary.
+name: binocula_workspace
+publish_to: none
+environment:
+  sdk: ^3.6.0
+
+workspace:
+  - packages/binocula_kit
+  - packages/binocula_core
+  - packages/features/f1_calibration
+  - packages/features/f2_parent_home
+  - packages/features/f3_fun
+  - packages/features/f4_gaze
+  - packages/features/f5_clinician
+  - packages/features/f6_acuity
+  - packages/features/f7_content
+  - packages/features/f8_stereo
+  - packages/features/f9_games
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

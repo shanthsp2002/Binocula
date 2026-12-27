@@ -1,0 +1,55 @@
+# The Binocula Flutter application: the composition root.
+#
+# This is the only package that lists which features are compiled in. It
+# depends on the Core, the Kit, the engine and camera plugins and every
+# feature package. Phase 0 ships a placeholder main; Phase 1 adds the session
+# shell and the kernel wiring. Resolve with `flutter pub get` here.
+name: binocula
+description: Home dichoptic therapy for children with amblyopia.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  binocula_camera:
+    path: ../../packages/binocula_camera
+  binocula_core:
+    path: ../../packages/binocula_core
+  binocula_engine:
+    path: ../../packages/binocula_engine
+  binocula_kit:
+    path: ../../packages/binocula_kit
+  f1_calibration:
+    path: ../../packages/features/f1_calibration
+  f2_parent_home:
+    path: ../../packages/features/f2_parent_home
+  f3_fun:
+    path: ../../packages/features/f3_fun
+  f4_gaze:
+    path: ../../packages/features/f4_gaze
+  f5_clinician:
+    path: ../../packages/features/f5_clinician
+  f6_acuity:
+    path: ../../packages/features/f6_acuity
+  f7_content:
+    path: ../../packages/features/f7_content
+  f8_stereo:
+    path: ../../packages/features/f8_stereo
+  f9_games:
+    path: ../../packages/features/f9_games
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/specs/display_profiles.json
+    - assets/specs/therapy_geometry.json

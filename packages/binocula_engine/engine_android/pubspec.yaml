@@ -1,0 +1,30 @@
+# engine_android: Android implementation of the Dichoptic Engine (Kotlin, GLES3).
+# Implemented in Phase 1; see README.md. Resolve with `flutter pub get`.
+name: engine_android
+description: OpenGL ES 3 implementation of the Binocula dichoptic engine for Android.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  binocula_engine:
+    path: ../
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+flutter:
+  plugin:
+    implements: binocula_engine
+    platforms:
+      android:
+        package: app.binocula.engine
+        pluginClass: EngineAndroidPlugin
+        dartPluginClass: EngineAndroid

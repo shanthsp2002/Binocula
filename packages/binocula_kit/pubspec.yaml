@@ -1,0 +1,21 @@
+# binocula_kit: the plug-in SDK.
+#
+# Pure Dart, no Flutter, no platform code and no dependency on the Core. It
+# defines the Feature interface, the manifest, the event value types, the
+# capability and stage identifiers and the registry interfaces that features
+# program against. See Specs/kit/KIT-1.0.md for the contract.
+name: binocula_kit
+description: Plug-in contract for Binocula features (interfaces and value types only).
+version: 1.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  meta: ^1.16.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

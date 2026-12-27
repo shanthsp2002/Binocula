@@ -1,0 +1,29 @@
+# engine_ios: Apple implementation of the Dichoptic Engine (Swift, Metal).
+# Implemented in Phase 1; see README.md. Resolve with `flutter pub get`.
+name: engine_ios
+description: Metal implementation of the Binocula dichoptic engine for iPhone and iPad.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  binocula_engine:
+    path: ../
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+flutter:
+  plugin:
+    implements: binocula_engine
+    platforms:
+      ios:
+        pluginClass: EngineIosPlugin
+        dartPluginClass: EngineIos

@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.3, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 adds stored per-device display profiles.
+Version 0.4, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference.
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -247,7 +247,7 @@ abstract class DichopticEngine {
 5. **Encode:** `anaglyph` (Core): one eye to red, the other to green and blue, chosen by amblyopic eye, multiplied by F1's 3x3 crosstalk-compensation matrix (identity by default) (D7). `splitStereo` (F8): side-by-side with lens distortion parameters for cardboard viewers.
 6. **Present** to the Flutter texture at the display refresh rate, triple-buffered. On tier-2 Android devices the engine locks to 30 fps to avoid judder rather than drop frames unpredictably.
 
-**Reference and goldens.** `Specs/render/` holds the algorithm, a CPU reference in Dart (exact, slow) and 24 input and output image pairs. Both engines must match within 2 of 255 per channel on all pairs on device, 4 of 255 on emulators. This is what makes two engines behave as one and lets a reviewer trust either.
+**Reference and goldens.** `Specs/render/` holds the algorithm, a CPU reference in Python with NumPy (exact, slow, used only at build time to generate fixtures) and 24 golden cases. The Dart Core reproduces the mask generator bit-exactly against the golden masks (ADR 0004). Both engines must match within 2 of 255 per channel on all pairs on device, 4 of 255 on emulators. This is what makes two engines behave as one and lets a reviewer trust either.
 
 **Engine size discipline.** Each engine is capped at roughly 3,000 lines excluding shaders and tests. Anything that is not decode, shader chain, present or stats belongs in Dart.
 
@@ -418,7 +418,7 @@ Binocula/
   docs/                      research, design, threat model, risk register, ADRs, gate reports
   Specs/
     schemas/                 JSON Schema for every persisted or exchanged type
-    render/                  algorithm spec, Dart CPU reference, golden images
+    render/                  algorithm spec, Python CPU reference, golden images
     contrast/                ramp spec and test vectors
     kit/                     Kit contract versions and change log
     devices/                 therapy_geometry.json, devices.csv, generated display_profiles.json, schema, README
@@ -514,7 +514,7 @@ Built as a future Class II (US) and Class IIa (EU) software medical device (R1, 
 ## 14. Immediate next steps
 
 1. Confirm D1 (Flutter plus two thin native engines) and the minimum device line.
-2. Phase 0: write `Specs/` (schemas, render spec with goldens and the Dart CPU reference, ramp vectors, Kit v1.0, device tiers).
+2. Phase 0: write `Specs/` (schemas, render spec with goldens and the Python CPU reference, ramp vectors, Kit v1.0, device tiers). Done; see `docs/gates/phase0.md`.
 3. Scaffold the monorepo in section 10 with empty packages, CI and the lint.
 4. **Week-one spike:** prove the zero-copy decode-to-shader-to-Flutter-texture path at 60 fps on a Pixel 6a and an iPhone 12 before building anything else on top. If it fails on Android, the fallback is a native full-screen view (Platform View) for playback with Flutter overlays, which the design accommodates without changing any contract.
 5. Build the Core in order: Store and Security, Ledger with kill test, Geometry, Therapy Engine with ramp tests, the two engines with golden tests, Session Shell, Kernel and Kit.

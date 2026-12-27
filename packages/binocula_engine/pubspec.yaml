@@ -1,0 +1,35 @@
+# binocula_engine: the Dart interface to the native Dichoptic Engines.
+#
+# This package holds only the platform-neutral Dart API (DichopticEngine) and
+# the federated plugin wiring. The two implementations live in engine_ios
+# (Swift, Metal, AVFoundation) and engine_android (Kotlin, OpenGL ES 3,
+# Media3 ExoPlayer). Both must match the goldens in Specs/render/goldens.
+#
+# Not part of the pub workspace because it depends on the Flutter SDK; resolve
+# with `flutter pub get` in this directory.
+name: binocula_engine
+description: Dart interface and federated plugin for the Binocula dichoptic render engines.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.1.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        default_package: engine_ios
+      android:
+        default_package: engine_android

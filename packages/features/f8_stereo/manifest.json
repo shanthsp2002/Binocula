@@ -1,0 +1,26 @@
+{
+  "id": "f8_stereo",
+  "version": "0.1.0",
+  "kitRange": "^1.0.0",
+  "displayName": "Stereo Viewer",
+  "description": "Side-by-side split-stereo display mode for cardboard viewers and headsets, as an alternative to anaglyph glasses.",
+  "extensionPoints": [
+    "displayMode",
+    "capabilityProvider",
+    "uiFlow",
+    "uiSlotParentSettings"
+  ],
+  "publishes": [],
+  "subscribes": [],
+  "stages": [],
+  "capabilitiesProvided": [
+    "splitStereoEncoder"
+  ],
+  "capabilitiesRequired": [],
+  "declaresNetwork": false,
+  "declaresCamera": false,
+  "storesPersonalData": false,
+  "childFacing": true,
+  "storageNamespace": "f_f8_stereo",
+  "schemaVersion": 0
+}
