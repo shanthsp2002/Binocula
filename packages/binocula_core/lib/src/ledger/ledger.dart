@@ -38,6 +38,21 @@ final class LedgerEvent {
     required this.source,
   });
 
+  /// An event that is not written to the ledger (`AttentionSample`), with
+  /// `seq = -1` and empty hashes. Used by the Kernel so publishers get a
+  /// uniform return type.
+  LedgerEvent.unpersisted(
+    this.type,
+    Map<String, Object?> payload, {
+    required this.sessionId,
+    required this.source,
+    required this.tsWall,
+    required this.tsMono,
+  })  : seq = -1,
+        canonicalPayload = canonicalJson(payload),
+        prevHash = '',
+        hash = '';
+
   /// Ledger-wide row number starting at 1.
   final int seq;
 
