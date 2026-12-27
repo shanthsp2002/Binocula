@@ -17,6 +17,7 @@ dependencies:
   binocula_kit: ^1.0.0
   f1_calibration: ^0.1.0
   f2_parent_home: ^0.1.0
+  f3_fun: ^0.1.0
 
 dev_dependencies:
   lints: ^5.0.0

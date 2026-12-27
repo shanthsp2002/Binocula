@@ -7,6 +7,7 @@
   "extensionPoints": [
     "uiSlotSessionEnd",
     "uiSlotInSession",
+    "uiSlotHome",
     "eventSubscribe"
   ],
   "publishes": [],
@@ -17,11 +18,13 @@
   ],
   "stages": [],
   "capabilitiesProvided": [],
-  "capabilitiesRequired": [],
+  "capabilitiesRequired": [
+    "prescription"
+  ],
   "declaresNetwork": false,
   "declaresCamera": false,
   "storesPersonalData": false,
   "childFacing": true,
   "storageNamespace": "f_f3_fun",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }
