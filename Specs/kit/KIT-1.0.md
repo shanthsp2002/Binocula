@@ -117,7 +117,7 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 | `presence` | `Stream<bool> facePresent` | none: ticks have `attentive = null` |
 | `gaze` | `Stream<GazeSample>` | none |
 | `distance` | `Stream<DistanceSample>` | profile default distance |
-| `calibrationMatrix` | `Matrix3 current; Stream<Matrix3> changes` | identity |
+| `calibrationMatrix` | `Matrix3 current; Stream<Matrix3> changes; DisplayCalibration calibration` (Dart: `CalibrationMatrixProvider`) | identity |
 | `contentLibrary` | `ContentSource` | local file import |
 | `sync` | `Future<SyncResult> syncNow()` | none |
 | `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` | parent reports via Core UI |

@@ -51,17 +51,22 @@ def imports_of(path: pathlib.Path) -> list[str]:
     return IMPORT_RE.findall(path.read_text(errors="replace"))
 
 
-def declared_deps(pubspec: pathlib.Path) -> set[str]:
-    """Package names listed under dependencies: in a pubspec (cheap YAML scan)."""
+def declared_deps(pubspec: pathlib.Path, *, dev: bool = False) -> set[str]:
+    """Package names listed under dependencies: in a pubspec (cheap YAML scan).
+
+    With ``dev=True`` the dev_dependencies: section is included; test files
+    may use those, library files may not.
+    """
     deps: set[str] = set()
     section = None
+    wanted = {"dependencies", "dev_dependencies"} if dev else {"dependencies"}
     for line in pubspec.read_text().splitlines():
         if re.match(r"^(dependencies|dev_dependencies|dependency_overrides):", line):
             section = line.split(":")[0]
             continue
         if re.match(r"^\S", line):
             section = None
-        if section == "dependencies":
+        if section in wanted:
             m = re.match(r"^  ([a-z_][a-z0-9_]*):", line)
             if m:
                 deps.add(m.group(1))
@@ -94,7 +99,9 @@ def check_features(problems: list[str]) -> None:
         if manifest.get("id") != pkg.name:
             problems.append(f"{pkg.name}: manifest id {manifest.get('id')!r} does not match directory")
         allowed = declared_deps(pkg / "pubspec.yaml") | {"binocula_kit", pkg.name}
+        allowed_in_tests = declared_deps(pkg / "pubspec.yaml", dev=True) | allowed
         for path in dart_files(pkg):
+            in_tests = (pkg / "test") in path.parents
             for target in imports_of(path):
                 rel = path.relative_to(ROOT)
                 if target.startswith("package:"):
@@ -103,8 +110,9 @@ def check_features(problems: list[str]) -> None:
                         problems.append(f"{rel}: feature imports forbidden package {name}")
                     elif name.startswith("f") and (FEATURES / name).exists() and name != pkg.name:
                         problems.append(f"{rel}: feature imports another feature {name}")
-                    elif name not in allowed and name not in ("test",):
-                        problems.append(f"{rel}: imports {name} which is not in pubspec dependencies")
+                    elif name not in (allowed_in_tests if in_tests else allowed):
+                        where = "dependencies or dev_dependencies" if in_tests else "dependencies"
+                        problems.append(f"{rel}: imports {name} which is not in pubspec {where}")
             if not manifest.get("declaresNetwork", False):
                 text = path.read_text(errors="replace")
                 if NETWORK_RE.search(text):

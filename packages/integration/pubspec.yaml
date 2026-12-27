@@ -1,0 +1,22 @@
+# binocula_integration: tests that load real features into the real Kernel.
+#
+# A test-only package. Feature packages may depend only on binocula_kit and
+# the Core may not depend on features, so the place where both meet (apart
+# from the Flutter app) is here. It has no lib/ and nothing depends on it.
+name: binocula_integration
+description: Integration tests of features running inside the Core kernel.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  binocula_core: ^0.1.0
+  binocula_kit: ^1.0.0
+  f1_calibration: ^0.1.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

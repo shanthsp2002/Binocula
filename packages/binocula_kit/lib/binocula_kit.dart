@@ -10,6 +10,7 @@
 library;
 
 export 'src/capabilities.dart';
+export 'src/capability_interfaces.dart';
 export 'src/events.dart';
 export 'src/feature.dart';
 export 'src/kit_version.dart';

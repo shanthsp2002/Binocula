@@ -79,8 +79,11 @@ extension EventTypeName on EventType {
 
 /// Base type of every event on the bus.
 ///
-/// Concrete subclasses (Phase 1) are immutable value types whose [toJson]
-/// output validates against `events.schema.json#/$defs/<SchemaName>`.
+/// Concrete subclasses are immutable value types whose [toJson] output
+/// validates against `events.schema.json#/$defs/<SchemaName>`. Typed classes
+/// are added as the features that publish them are built;
+/// [CalibrationUpdatedEvent] arrived with F1. Core-only events are built by
+/// the Core directly from maps.
 abstract base class KitEvent {
   /// Creates an event of [type].
   const KitEvent(this.type);
@@ -90,4 +93,61 @@ abstract base class KitEvent {
 
   /// The payload in schema form, without the ledger envelope.
   Map<String, Object?> toJson();
+}
+
+/// `CalibrationUpdated` (`events.schema.json#/$defs/CalibrationUpdated`):
+/// F1 finished a calibration for this device and glasses.
+final class CalibrationUpdatedEvent extends KitEvent {
+  /// Creates the event.
+  const CalibrationUpdatedEvent({
+    required this.deviceId,
+    required this.glassesModel,
+    required this.crosstalkMatrix,
+    required this.measuredCrosstalk,
+    this.brightnessFraction,
+    this.screenSizeConfirmed,
+  }) : super(EventType.calibrationUpdated);
+
+  /// Parses the schema form.
+  factory CalibrationUpdatedEvent.fromJson(Map<String, Object?> j) =>
+      CalibrationUpdatedEvent(
+        deviceId: j['deviceId']! as String,
+        glassesModel: j['glassesModel']! as String,
+        crosstalkMatrix: (j['crosstalkMatrix']! as List<Object?>)
+            .map((e) => (e! as num).toDouble())
+            .toList(growable: false),
+        measuredCrosstalk: (j['measuredCrosstalk']! as num).toDouble(),
+        brightnessFraction: (j['brightnessFraction'] as num?)?.toDouble(),
+        screenSizeConfirmed: j['screenSizeConfirmed'] as bool?,
+      );
+
+  /// Device the calibration is for.
+  final String deviceId;
+
+  /// Glasses model identifier.
+  final String glassesModel;
+
+  /// Row-major 3x3 compensation matrix.
+  final List<double> crosstalkMatrix;
+
+  /// Largest leak fraction measured.
+  final double measuredCrosstalk;
+
+  /// Chosen brightness fraction, if set.
+  final double? brightnessFraction;
+
+  /// Whether the screen-size check was completed.
+  final bool? screenSizeConfirmed;
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+        'deviceId': deviceId,
+        'glassesModel': glassesModel,
+        'crosstalkMatrix': crosstalkMatrix,
+        'measuredCrosstalk': measuredCrosstalk,
+        if (brightnessFraction != null)
+          'brightnessFraction': brightnessFraction,
+        if (screenSizeConfirmed != null)
+          'screenSizeConfirmed': screenSizeConfirmed,
+      };
 }

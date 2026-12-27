@@ -307,6 +307,7 @@ Each feature inherits the generic gate (11.5) and lists its own additions.
 - **Extension points:** Parent Settings slot; provides `CalibrationMatrix` and confirms screen geometry.
 - **Method:** parent looks through each filter at pure-channel test patches and taps which patches are invisible; derive a 3x3 crosstalk-compensation matrix and brightness ceiling, stored per device plus glasses model. Confirms physical screen size (credit-card overlay check) to correct unreliable Android density reports. Sets the viewing-distance target illustration.
 - **Gate additions:** crosstalk under 5 percent on 3 reference glasses across the 6 reference devices.
+- **Status:** Dart logic built and tested; see `docs/gates/F1.md`.
 
 ### F2 Parent Home
 - **Anchors:** A4, A5, S2, C6.

@@ -24,5 +24,5 @@
   "storesPersonalData": false,
   "childFacing": false,
   "storageNamespace": "f_f1_calibration",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }
