@@ -17,7 +17,11 @@ environment:
 dependencies:
   binocula_kit: ^1.0.0
   crypto: ^3.0.6
+  image: ^4.15.1
+  json_schema: ^5.2.3
   meta: ^1.16.0
+  sqlite3: ^3.9.4
+  uuid: ^4.7.0
 
 dev_dependencies:
   lints: ^5.0.0

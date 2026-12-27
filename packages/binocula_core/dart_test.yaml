@@ -1,0 +1,8 @@
+# Test configuration for binocula_core.
+#
+# Tags:
+#   kill - spawns a second Dart process and SIGKILLs it (the ledger kill test).
+#          Slower than the rest; run with `dart test -x kill` to skip locally.
+tags:
+  kill:
+    timeout: 3m

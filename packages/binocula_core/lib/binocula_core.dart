@@ -6,11 +6,24 @@
 /// Everything else is a feature package that registers through
 /// `package:binocula_kit`.
 ///
-/// Phase 0 ships this library as a documented skeleton whose only executable
-/// code is [coreVersion]; Phase 1 fills in each module in the order given in
-/// the design document (store and security, ledger, geometry, therapy engine,
-/// engines, session shell, kernel) with each module tested against the
-/// specifications under `Specs/` before the next starts.
+/// Module map (design document section 5):
+/// - `src/common`: clocks and formatting shared by every module.
+/// - `src/store`: SQLite database, Core schema, namespaced settings.
+/// - `src/security`: key store, install keys, parent gate.
+/// - `src/ledger`: canonical JSON, hash chain, append-only dose ledger, daily summaries.
+/// - `src/geometry`: device profiles and degrees-to-pixels conversion.
+/// - `src/therapy`: prescription, contrast ramp, mask generator, session engine.
+/// - `src/kernel`: feature loading, event bus, capabilities.
 library;
 
+export 'src/common/clock.dart';
 export 'src/core_version.dart';
+export 'src/security/key_store.dart';
+export 'src/security/parent_gate.dart';
+export 'src/store/core_schema.dart';
+export 'src/store/database.dart';
+export 'src/store/settings_store.dart';
+export 'src/ledger/canonical_json.dart';
+export 'src/ledger/daily_summary.dart';
+export 'src/ledger/hash_chain.dart';
+export 'src/ledger/ledger.dart';
