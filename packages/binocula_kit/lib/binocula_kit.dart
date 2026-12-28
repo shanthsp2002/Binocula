@@ -16,6 +16,7 @@ export 'src/events.dart';
 export 'src/export.dart';
 export 'src/feature.dart';
 export 'src/kit_version.dart';
+export 'src/optics.dart';
 export 'src/scheduler.dart';
 export 'src/sensors.dart';
 export 'src/stages.dart';

@@ -121,7 +121,7 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 | `contentLibrary` | `ContentSource` | local file import |
 | `sync` | `Future<SyncResult> syncNow(); bool canSync` (Dart: `SyncProvider`) | none |
 | `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` (Dart marker: `SafetyPauseSource`) | parent reports via Core UI |
-| `acuityCheck` | `Future<AcuityResult> run()` | none |
+| `acuityCheck` | `AcuitySummary? latest; Stream<AcuitySummary> results` (Dart: `AcuityCheckProvider`; running a check is the feature's own flow) | none |
 | `splitStereoEncoder` | display mode registration | none |
 
 Exactly one provider per capability may be active; a second registration is an error that disables the later feature.

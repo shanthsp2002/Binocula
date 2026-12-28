@@ -28,7 +28,9 @@ void main() {
   test('Dart manifest equals manifest.json', () {
     final json =
         jsonDecode(manifestFile().readAsStringSync()) as Map<String, Object?>;
-    final dart = F6AcuityFeature().manifest.toJson();
+    final dart = F6AcuityFeature(newId: () => 'x', amblyopicEye: 'left')
+        .manifest
+        .toJson();
     for (final key in json.keys) {
       final a = json[key];
       final b = dart[key];

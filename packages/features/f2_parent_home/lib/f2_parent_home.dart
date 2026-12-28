@@ -20,6 +20,8 @@
 /// methods on [F2ParentHomeFeature]; they live in the app.
 library;
 
+import 'dart:async';
+
 import 'package:binocula_kit/binocula_kit.dart';
 
 import 'src/adherence.dart';
@@ -108,7 +110,7 @@ final class F2ParentHomeFeature implements Feature, SafetyPauseSource {
     registry.provide(Capability.safetyPauseSource, this);
     registry.on(EventType.sessionEnded, _onSessionEnded);
     registry.on(EventType.safetyPauseCleared, _onPauseCleared);
-    registry.on(EventType.safetyPauseRaised, (_) {});
+    registry.on(EventType.safetyPauseRaised, _onPauseRaised);
     registry.on(EventType.prescriptionUpdated, (_) {});
   }
 
@@ -117,6 +119,21 @@ final class F2ParentHomeFeature implements Feature, SafetyPauseSource {
 
   void _onSessionEnded(KitEvent e) {
     if (e is EventEnvelope) _book!.recordSessionEnded(e as EventEnvelope);
+  }
+
+  /// Records a pause another feature raised (F6's acuity alert, a
+  /// clinician's hold through F5) so the card lists it too.
+  void _onPauseRaised(KitEvent e) {
+    if (e is! EventEnvelope) return;
+    final env = e as EventEnvelope;
+    if (env.source == 'f2_parent_home') return;
+    final p = env.payload;
+    unawaited(_pauses!.save(KnownPause(
+        pauseId: p['pauseId']! as String,
+        reportId: null,
+        reason: p['reason']! as String,
+        raisedBy: p['raisedBy']! as String,
+        raisedAt: env.tsWall)));
   }
 
   void _onPauseCleared(KitEvent e) {
@@ -185,12 +202,12 @@ final class F2ParentHomeFeature implements Feature, SafetyPauseSource {
     return pauseId;
   }
 
-  /// Clears a pause the parent raised. Returns false if unknown or already
-  /// cleared. The Core applies the clear only if the pause is not
+  /// Clears a pause. Returns false if unknown, already cleared, or one only
+  /// a clinician may clear. The Core applies the clear only if the pause is not
   /// clinician-only.
   Future<bool> clearPause(String pauseId, {String? note}) async {
     final p = await _pauses!.byId(pauseId);
-    if (p == null || !p.isOpen) return false;
+    if (p == null || !p.isOpen || p.requiresClinician) return false;
     _context!.publish(SafetyPauseClearedEvent(
         pauseId: pauseId, clearedBy: 'parent', note: note));
     await _pauses!.markCleared(pauseId, _now());

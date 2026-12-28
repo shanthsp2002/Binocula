@@ -297,3 +297,83 @@ abstract interface class SyncProvider {
   /// True when paired and consented, so sync can run.
   bool get canSync;
 }
+
+/// One eye's home acuity figure, as other features may see it.
+final class EyeAcuity {
+  /// Creates a figure.
+  const EyeAcuity({required this.logMar, required this.baselineLogMar});
+
+  /// Parses [toJson].
+  factory EyeAcuity.fromJson(Map<String, Object?> j) => EyeAcuity(
+        logMar: (j['logMar'] as num?)?.toDouble(),
+        baselineLogMar: (j['baselineLogMar'] as num?)?.toDouble(),
+      );
+
+  /// Measured logMAR (0.0 is 6/6; higher is worse), or null when the child
+  /// could not do the test.
+  final double? logMar;
+
+  /// The reference value (clinic or first home check), or null.
+  final double? baselineLogMar;
+
+  /// Lines (0.1 logMAR) worse than baseline, rounded; negative is better;
+  /// null when either value is missing.
+  int? get dropLines => logMar == null || baselineLogMar == null
+      ? null
+      : ((logMar! - baselineLogMar!) / 0.1).round();
+
+  /// JSON form.
+  Map<String, Object?> toJson() => <String, Object?>{
+        'logMar': logMar,
+        'baselineLogMar': baselineLogMar,
+      };
+}
+
+/// A completed home acuity check, both eyes, monitoring only.
+final class AcuitySummary {
+  /// Creates a summary.
+  const AcuitySummary({
+    required this.date,
+    required this.left,
+    required this.right,
+    required this.testDistanceCm,
+  });
+
+  /// Parses [toJson].
+  factory AcuitySummary.fromJson(Map<String, Object?> j) => AcuitySummary(
+        date: j['date']! as String,
+        left: EyeAcuity.fromJson((j['left']! as Map).cast<String, Object?>()),
+        right: EyeAcuity.fromJson((j['right']! as Map).cast<String, Object?>()),
+        testDistanceCm: (j['testDistanceCm']! as num).toDouble(),
+      );
+
+  /// `YYYY-MM-DD`.
+  final String date;
+
+  /// Left eye.
+  final EyeAcuity left;
+
+  /// Right eye.
+  final EyeAcuity right;
+
+  /// Distance the check was run at.
+  final double testDistanceCm;
+
+  /// JSON form.
+  Map<String, Object?> toJson() => <String, Object?>{
+        'date': date,
+        'left': left.toJson(),
+        'right': right.toJson(),
+        'testDistanceCm': testDistanceCm,
+      };
+}
+
+/// The `acuityCheck` capability (F6): the latest home check and a stream
+/// of new ones. Running a check is the providing feature's own UI flow.
+abstract interface class AcuityCheckProvider {
+  /// The most recent completed check, or null.
+  AcuitySummary? get latest;
+
+  /// Each completed check as it finishes.
+  Stream<AcuitySummary> get results;
+}

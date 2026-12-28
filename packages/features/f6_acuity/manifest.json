@@ -8,9 +8,13 @@
     "uiFlow",
     "uiSlotParentSettings",
     "capabilityProvider",
-    "eventSubscribe"
+    "eventSubscribe",
+    "eventPublish"
   ],
-  "publishes": [],
+  "publishes": [
+    "AdverseEventReported",
+    "SafetyPauseRaised"
+  ],
   "subscribes": [
     "PrescriptionUpdated"
   ],
@@ -21,8 +25,8 @@
   "capabilitiesRequired": [],
   "declaresNetwork": false,
   "declaresCamera": false,
-  "storesPersonalData": false,
+  "storesPersonalData": true,
   "childFacing": true,
   "storageNamespace": "f_f6_acuity",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }

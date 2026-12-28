@@ -43,7 +43,7 @@ String pauseReasonFor(String kind) => switch (kind) {
       _ => 'other',
     };
 
-/// A pause this feature raised.
+/// A pause this feature raised, or heard another feature raise.
 final class KnownPause {
   /// Creates a record.
   const KnownPause(
@@ -51,22 +51,32 @@ final class KnownPause {
       required this.reportId,
       required this.reason,
       required this.raisedAt,
+      this.raisedBy = 'parent',
       this.clearedAt});
 
   /// Parses the stored form.
   factory KnownPause.fromJson(Map<String, Object?> j) => KnownPause(
         pauseId: j['pauseId']! as String,
-        reportId: j['reportId']! as String,
+        reportId: j['reportId'] as String?,
         reason: j['reason']! as String,
         raisedAt: j['raisedAt']! as String,
+        raisedBy: (j['raisedBy'] as String?) ?? 'parent',
         clearedAt: j['clearedAt'] as String?,
       );
 
   /// Pause id.
   final String pauseId;
 
-  /// The report that raised it.
-  final String reportId;
+  /// The report that raised it; null for a pause another feature raised
+  /// (for example F6's acuity-drop alert).
+  final String? reportId;
+
+  /// `parent`, `clinician` or `system`, as in the event.
+  final String raisedBy;
+
+  /// True when only a clinician may clear it. Mirrors the Core's rule
+  /// (`clinicianOnlyReasons`): a system-raised acuity drop.
+  bool get requiresClinician => raisedBy == 'system' && reason == 'acuityDrop';
 
   /// Reason.
   final String reason;
@@ -83,7 +93,8 @@ final class KnownPause {
   /// Stored form.
   Map<String, Object?> toJson() => <String, Object?>{
         'pauseId': pauseId,
-        'reportId': reportId,
+        if (reportId != null) 'reportId': reportId,
+        'raisedBy': raisedBy,
         'reason': reason,
         'raisedAt': raisedAt,
         if (clearedAt != null) 'clearedAt': clearedAt,

@@ -8,17 +8,17 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:binocula_kit/binocula_kit.dart' show pxPerDegAt;
+
 import 'therapy_geometry.dart';
+
+export 'package:binocula_kit/binocula_kit.dart' show pxPerDegAt;
 
 /// Degrees to radians.
 const double _deg = math.pi / 180.0;
 
 /// Centimetres per inch.
 const double inchCm = 2.54;
-
-/// `pxPerDeg = pxPerCm * 2 * d * tan(0.5 deg)`.
-double pxPerDegAt(double pxPerCm, double distanceCm) =>
-    pxPerCm * 2.0 * distanceCm * math.tan(0.5 * _deg);
 
 /// `fieldDeg = 2 * atan(L / (2 d))`.
 double fieldDegOf(double lengthCm, double distanceCm) =>
