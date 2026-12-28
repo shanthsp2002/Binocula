@@ -22,8 +22,8 @@
   "capabilitiesRequired": [],
   "declaresNetwork": false,
   "declaresCamera": false,
-  "storesPersonalData": false,
+  "storesPersonalData": true,
   "childFacing": true,
   "storageNamespace": "f_f9_games",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }

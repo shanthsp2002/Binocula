@@ -23,6 +23,7 @@ dependencies:
   f6_acuity: ^0.1.0
   f7_content: ^0.1.0
   f8_stereo: ^0.1.0
+  f9_games: ^0.1.0
 
 dev_dependencies:
   cryptography: ^2.9.0
