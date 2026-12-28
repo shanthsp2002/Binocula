@@ -35,7 +35,7 @@ dart test: binocula_shell 21, binocula_core 175, every other package green
 
 ## Found on the way
 
-- **The camera plugin contract and F4 disagree.** The Phase 0 `BinoculaCamera` gives a distance estimate and a gaze point; F4's `FaceSource` wants the interpupillary pixel distance, face centre and iris offsets with the camera intrinsics, and estimates distance itself. The plugin contract must grow those fields before F4 runs on a device; the adapter forwards presence and confidence until then.
+- **The camera plugin contract and F4 disagreed.** The Phase 0 `BinoculaCamera` gave a distance estimate and a gaze point; F4's `FaceSource` wants the interpupillary pixel distance, face centre and iris offsets with the camera intrinsics, and estimates distance itself. Fixed the same day: the plugin contract now carries exactly F4's numbers plus the intrinsics, design 5.5 says so, and the adapter is a one-to-one mapping (see `docs/gates/camera-contract.md`).
 
 ## Not done, by design or by environment
 

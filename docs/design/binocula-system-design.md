@@ -253,7 +253,7 @@ abstract class DichopticEngine {
 
 ### 5.5 Camera plugin (native, thin)
 
-Exposes to Dart at most: face present (bool), face distance estimate (cm, from interpupillary pixel distance with a per-session calibration), per-eye gaze vector or screen point with confidence, and frame timing. Never a pixel. Implementation: ML Kit Face Detection for presence and distance on both platforms; MediaPipe Face Landmarker for iris on both; ARKit `lookAtPoint` on TrueDepth iPhones and iPads when available. F4 owns calibration and smoothing in Dart.
+Exposes to Dart at most a dozen numbers per frame, exactly what F4's `FaceSource` consumes: face present with confidence, interpupillary pixel distance, face centre (normalised), iris offsets as fractions of eye size, head yaw and pitch, frame timing, and once per run the camera intrinsics (focal length in pixels, frame size). Never a pixel, and nothing from which one could be rebuilt. Distance is not estimated in the plugin: F4 computes it from the interpupillary pixel distance, the intrinsics and its age table, and owns calibration and smoothing in Dart. Implementation: ML Kit Face Detection for presence on both platforms; MediaPipe Face Landmarker for iris on both; ARKit on TrueDepth iPhones and iPads when available. The contract is `packages/binocula_camera/lib/binocula_camera.dart`; the app maps it one to one in `app/binocula/lib/src/adapters.dart`.
 
 ### 5.6 Dose Ledger (Dart, SQLite)
 

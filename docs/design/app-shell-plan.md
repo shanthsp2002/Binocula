@@ -83,7 +83,7 @@ One adapter per interface, each a few hundred lines with no decisions in it:
 | Interface (package) | Adapter | Notes |
 |---|---|---|
 | `NotificationBackend` (Core) | `flutter_local_notifications`, `workmanager` | Quiet hours and caps stay in `CoreScheduler` |
-| `FaceSource` (F4) | `binocula_camera`: ML Kit Face Detection and MediaPipe Face Landmarker on both platforms, ARKit `lookAtPoint` where available | Numbers only; frames never leave the plugin; under 15 percent of one core |
+| `FaceSource` (F4) | `binocula_camera`: ML Kit Face Detection and MediaPipe Face Landmarker on both platforms, ARKit where available; contract aligned with F4 (`docs/gates/camera-contract.md`) | Numbers only; frames never leave the plugin; distance computed by F4; under 15 percent of one core |
 | `PortalTransport` (F5) | Pinned TLS 1.3 client | The only network code besides F7's; pins reviewed at the F5 device gate |
 | `CatalogTransport`, `Downloader` (F7) | HTTPS fetch with etag; background downloads with DRM licence persistence | Verification stays in F7 |
 | `DisplayModeEncoder` (F8) | none: the engines read the `encoder` object | F8 computes it |

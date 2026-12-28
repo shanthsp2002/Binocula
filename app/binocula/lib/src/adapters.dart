@@ -62,12 +62,9 @@ final class DichopticEnginePort implements EnginePort {
   Future<void> dispose() => engine.dispose();
 }
 
-/// The camera plugin as F4's face source. The Phase 0 plugin contract
-/// gives presence, confidence and a distance estimate; F4 estimates
-/// distance itself from the interpupillary pixel distance and the
-/// intrinsics, so the plugin contract must grow those two fields before
-/// F4 can run on device (plan, workstream E, F4 row). Until then this
-/// adapter forwards presence and confidence only.
+/// The camera plugin as F4's face source: a one-to-one mapping. The plugin
+/// contract carries exactly the numbers F4 consumes and nothing else
+/// (design 5.5), so nothing is computed here.
 final class CameraFaceSource implements FaceSource {
   /// Wraps [camera].
   CameraFaceSource(this.camera);
@@ -77,18 +74,24 @@ final class CameraFaceSource implements FaceSource {
 
   @override
   Stream<FaceObservation> get observations =>
-      camera.samples.map((s) => s.facePresent
-          ? FaceObservation(
-              tMonoMs: s.timestampMs,
-              facePresent: true,
-              confidence: s.confidence,
-              faceCenterX: s.gazeX,
-              faceCenterY: s.gazeY)
-          : FaceObservation.noFace(s.timestampMs));
+      camera.samples.map((s) => FaceObservation(
+            tMonoMs: s.tMonoMs,
+            facePresent: s.facePresent,
+            confidence: s.confidence,
+            interpupillaryPx: s.interpupillaryPx,
+            faceCenterX: s.faceCenterX,
+            faceCenterY: s.faceCenterY,
+            irisOffsetX: s.irisOffsetX,
+            irisOffsetY: s.irisOffsetY,
+            headYawDeg: s.headYawDeg,
+            headPitchDeg: s.headPitchDeg,
+          ));
 
   @override
-  CameraIntrinsics get intrinsics => const CameraIntrinsics(
-      focalLengthPx: 600, frameWidthPx: 640, frameHeightPx: 480);
+  CameraIntrinsics get intrinsics => CameraIntrinsics(
+      focalLengthPx: camera.intrinsics.focalLengthPx,
+      frameWidthPx: camera.intrinsics.frameWidthPx,
+      frameHeightPx: camera.intrinsics.frameHeightPx);
 
   @override
   Future<void> start() => camera.start();
