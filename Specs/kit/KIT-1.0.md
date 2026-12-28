@@ -83,7 +83,7 @@ A feature may use only the extension points named in `manifest.extensionPoints`.
 | `dosePolicyHook` | `registry.provideAttention(stream)` | A stream of `AttentionSampleEvent` at camera rate; the Core folds it into each `SessionTick.attentive`, `facePresent`, `gazeOnScreen` and `distanceCm`. Nothing is persisted per sample. |
 | `geometryProvider` | `registry.provideDistance(stream)` | A stream of `DistanceSample` (centimetres, confidence, monotonic time); the Core smooths it over two seconds, applies it to pixels per degree and publishes `GeometryChanged` when it moves. Samples under 0.5 confidence are ignored. |
 | `contentProvider` | `registry.addContentSource(source)` | Playable items for the picker (Dart: `ContentSource` with `ContentItem`, `ContentLocator`, `AgeBand`). The Core merges every source with its local-import source and drops a disabled feature's source. |
-| `displayMode` | `registry.addDisplayMode(mode, encoder)` | A new encoder (section 7.2 of RENDER.md). |
+| `displayMode` | `registry.addDisplayMode(encoder)` | A new encoder (section 7.2 of RENDER.md). Dart: `DisplayModeEncoder` (`mode`, `encoderParams(EncoderRequest)` returning the engine's `encoder` object). Only modes the schemas name other than `anaglyph`; one provider per mode; the Core drops a disabled feature's mode and the shell falls back to `anaglyph` when no encoder is served. |
 | `scheduler` | `context.scheduler.scheduleDaily(request)`, `cancel(id)` | Daily reminders by local time. The Core refuses times inside quiet hours and requests over the daily cap (`ScheduleResult`). |
 | `capabilityProvider` | `registry.provide<Capability>(impl)` | Register an implementation of a capability. |
 | `dataExport` | `context.ledgerExport`, `context.secrets` | Read the ledger in segments (`LedgerSegment`) and the Core's daily summaries for export or sync; keep keys and tokens in platform secure storage. Every segment read is logged. |
@@ -122,7 +122,7 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 | `sync` | `Future<SyncResult> syncNow(); bool canSync` (Dart: `SyncProvider`) | none |
 | `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` (Dart marker: `SafetyPauseSource`) | parent reports via Core UI |
 | `acuityCheck` | `AcuitySummary? latest; Stream<AcuitySummary> results` (Dart: `AcuityCheckProvider`; running a check is the feature's own flow) | none |
-| `splitStereoEncoder` | display mode registration | none |
+| `splitStereoEncoder` | the `DisplayModeEncoder` for `splitStereo` (marker capability so other features can tell the mode is available) | none |
 
 Exactly one provider per capability may be active; a second registration is an error that disables the later feature.
 

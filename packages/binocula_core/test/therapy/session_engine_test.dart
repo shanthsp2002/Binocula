@@ -62,7 +62,11 @@ void main() {
   late FakeDriver driver;
   late GeometryService geometry;
 
-  SessionEngine engine({int plannedMinutes = 1, MaskPolicy? maskPolicy}) {
+  SessionEngine engine(
+      {int plannedMinutes = 1,
+      MaskPolicy? maskPolicy,
+      String displayMode = 'anaglyph',
+      EncoderParams? encoder}) {
     final rx = maskPolicy == null
         ? prescription
         : Prescription.fromJson(
@@ -92,6 +96,8 @@ void main() {
         contentId: 'local:abc',
         brightnessFraction: 0.24,
         maskSeed: 1001,
+        displayMode: displayMode,
+        encoder: encoder,
       ),
       driver: driver,
       clock: clock,
@@ -123,6 +129,31 @@ void main() {
           droppedFrames: 0));
     }
   }
+
+  test(
+      'a feature display mode needs its encoder; with one it reaches the driver',
+      () async {
+    expect(() => engine(displayMode: 'splitStereo').start(), throwsStateError);
+    final e = engine(
+        displayMode: 'splitStereo',
+        encoder:
+            const SplitStereoParams(ipdPx: 1100, lensDistortion: [0.34, 0.55]));
+    await e.start();
+    final enc = (driver.params.last['encoder']! as Map).cast<String, Object?>();
+    expect(enc['type'], 'splitStereo');
+    expect(enc['ipdPx'], 1100);
+    expect(
+        SpecSchemas.instance
+            .validate('engine_params.schema.json', driver.params.last),
+        isEmpty);
+    await e.end(EndReason.parentStopped);
+    await ledger.flush();
+    final started = ledger
+        .allEvents()
+        .where((r) => r.type == EventType.sessionStarted)
+        .single;
+    expect(started.payload['displayMode'], 'splitStereo');
+  });
 
   test('a full block: start, ticks, completion, and every row validates',
       () async {

@@ -36,6 +36,7 @@ import '../store/settings_store.dart';
 import '../therapy/prescription_store.dart';
 import 'capabilities.dart';
 import 'content_catalog.dart';
+import 'display_modes.dart';
 import 'event_bus.dart';
 import 'event_validator.dart';
 import 'feature_state.dart';
@@ -237,6 +238,9 @@ final class Kernel implements EventSink {
   /// Every registered content source merged for the picker; the Core's
   /// local-import source is added by the app as `core`.
   final ContentCatalog content = ContentCatalog();
+
+  /// Display modes: `anaglyph` from the Core plus any a feature registered.
+  final DisplayModeRegistry displayModes = DisplayModeRegistry();
 
   /// Platform secure storage behind `context.secrets` (prefixed per
   /// feature). The app passes the same store the ledger uses.
@@ -497,6 +501,7 @@ final class Kernel implements EventSink {
     unawaited(scheduler.cancelAll(lf.id));
     unawaited(sensors.removeFeature(lf.id));
     content.removeSource(lf.id);
+    displayModes.removeOwner(lf.id);
     _log.warn('feature disabled', fields: <String, Object?>{
       'feature': lf.id,
       'reason': reason.name,
@@ -606,6 +611,12 @@ final class _KernelRegistry implements FeatureRegistry {
   void addContentSource(ContentSource source) {
     _require(ExtensionPoint.contentProvider, 'extensionPoint contentProvider');
     kernel.content.addSource(m.id, source);
+  }
+
+  @override
+  void addDisplayMode(DisplayModeEncoder encoder) {
+    _require(ExtensionPoint.displayMode, 'extensionPoint displayMode');
+    kernel.displayModes.add(m.id, encoder);
   }
 }
 

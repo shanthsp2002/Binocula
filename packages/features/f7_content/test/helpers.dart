@@ -197,6 +197,9 @@ final class FakeRegistry implements FeatureRegistry {
       throw UnsupportedError('not declared');
   @override
   void addContentSource(ContentSource source) => sources.add(source);
+  @override
+  void addDisplayMode(DisplayModeEncoder encoder) =>
+      throw UnsupportedError('not declared');
 
   /// Delivers [event] to every handler of its type.
   void deliver(KitEvent event) {

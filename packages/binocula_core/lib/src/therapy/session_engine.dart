@@ -143,6 +143,7 @@ final class SessionConfig {
     required this.deviceId,
     required this.appVersion,
     this.contentId,
+    this.encoder,
     this.calibrationMatrix = AnaglyphParams.identityMatrix,
     this.brightnessFraction,
     this.meanLuminanceWindowFrames = 30,
@@ -211,6 +212,11 @@ final class SessionConfig {
 
   /// `anaglyph` or `splitStereo`.
   final String displayMode;
+
+  /// Encoder for a feature display mode (from the Kernel's display-mode
+  /// registry). Null for `anaglyph`, which the Core builds itself; a
+  /// non-anaglyph [displayMode] without one fails at [SessionEngine.start].
+  final EncoderParams? encoder;
 
   /// True when the kernel restarted an interrupted block after a crash.
   final bool resumedFromCrash;
@@ -318,6 +324,10 @@ final class SessionEngine {
   /// `SessionStarted`, and starts playback.
   Future<void> start() async {
     _requireState(SessionState.preparing);
+    if (config.displayMode != 'anaglyph' && config.encoder == null) {
+      throw StateError(
+          'display mode ${config.displayMode} needs an encoder from its feature');
+    }
     _startedAt = formatTimestamp(clock.now());
     _startedAtMono = clock.monotonicMs();
     await _rotateMask(initial: true);
@@ -619,16 +629,15 @@ final class SessionEngine {
       maskWidthPx: config.viewportWidthPx,
       maskHeightPx: config.viewportHeightPx,
       crossFade: _crossFade,
-      encoder: config.displayMode == 'splitStereo'
-          ? const SplitStereoParams(ipdPx: 1)
-          : AnaglyphParams(
-              amblyopicChannel: amblyopicChannelFor(
-                amblyopicEye: config.amblyopicEye,
-                leftFilter: config.leftFilter,
-                rightFilter: config.rightFilter,
-              ),
-              calibrationMatrix: config.calibrationMatrix,
+      encoder: config.encoder ??
+          AnaglyphParams(
+            amblyopicChannel: amblyopicChannelFor(
+              amblyopicEye: config.amblyopicEye,
+              leftFilter: config.leftFilter,
+              rightFilter: config.rightFilter,
             ),
+            calibrationMatrix: config.calibrationMatrix,
+          ),
       targetFps: config.targetFps,
       blur: blurPolicy == null
           ? null

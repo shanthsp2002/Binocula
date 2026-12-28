@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1 to F7 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary, sensor streams and context geometry, ledger export, secrets and signed prescriptions, the optics formula and acuity summaries, content items and sources).
+Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1 to F8 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary, sensor streams and context geometry, ledger export, secrets and signed prescriptions, the optics formula and acuity summaries, content items and sources, display-mode encoders).
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -347,6 +347,7 @@ Each feature inherits the generic gate (11.5) and lists its own additions.
 ### F8 Stereo Viewer Modes
 - **Anchors:** D1, S6.
 - **Phone-in-cardboard** first: `splitStereo` encoder with lens parameters for common viewers, IPD gate, no coloured glasses needed, a low-cost route to true per-eye separation. Standalone headsets (Quest, Pico, visionOS) later as separate targets sharing Specs; this is where the Unity alternative would be revisited.
+- **Status:** Dart logic built and tested; see `docs/gates/F8.md`.
 
 ### F9 Binocular Games
 - **Anchors:** D6. Flame-based, unwinnable monocularly by construction; same contrast ramp; separate efficacy plan.

@@ -7,6 +7,7 @@ library;
 
 import 'capabilities.dart';
 import 'content.dart';
+import 'display_mode.dart';
 import 'events.dart';
 import 'export.dart';
 import 'scheduler.dart';
@@ -297,4 +298,8 @@ abstract interface class FeatureRegistry {
   /// Core merges every source into one catalogue and drops a source when
   /// its feature is disabled.
   void addContentSource(ContentSource source);
+
+  /// Adds a display mode (`displayMode`). The mode must be one the schemas
+  /// name other than `anaglyph`, and only one feature may provide it.
+  void addDisplayMode(DisplayModeEncoder encoder);
 }

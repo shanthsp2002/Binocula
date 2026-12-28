@@ -46,6 +46,39 @@ final class DeviceGeometry {
     required this.updatedAt,
   });
 
+  /// The same screen inside a viewer that holds it at a fixed apparent
+  /// [distanceCm] (the lens focal distance, from feature F8). The default
+  /// distance becomes that value and the allowed range a 10 percent band
+  /// around it, because the child cannot move relative to the screen; the
+  /// flat-screen range no longer applies. Everything else is unchanged.
+  DeviceGeometry inViewer({required double distanceCm}) {
+    if (distanceCm <= 0) {
+      throw ArgumentError.value(distanceCm, 'distanceCm', 'must be positive');
+    }
+    return DeviceGeometry(
+      deviceId: deviceId,
+      platform: platform,
+      formFactor: formFactor,
+      source: source,
+      pxPerCm: pxPerCm,
+      platformReportedPxPerCm: platformReportedPxPerCm,
+      landscapePx: landscapePx,
+      widthCm: widthCm,
+      heightCm: heightCm,
+      refreshHz: refreshHz,
+      tier: tier,
+      defaultDistanceCm: distanceCm,
+      allowedDistanceCm: [distanceCm * 0.9, distanceCm * 1.1],
+      therapyAllowed: therapyAllowed,
+      therapyBlockedReasons: therapyBlockedReasons,
+      maxNits: maxNits,
+      brightnessTargetFraction: brightnessTargetFraction,
+      confirmedByUser: confirmedByUser,
+      geometryVersion: geometryVersion,
+      updatedAt: updatedAt,
+    );
+  }
+
   /// Builds the record for a known device from its profile. If
   /// [platformReportedPxPerCm] differs from the profile by more than 3
   /// percent the profile still wins (README rule 1); the caller logs it.

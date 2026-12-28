@@ -19,8 +19,8 @@
   "capabilitiesRequired": [],
   "declaresNetwork": false,
   "declaresCamera": false,
-  "storesPersonalData": false,
+  "storesPersonalData": true,
   "childFacing": true,
   "storageNamespace": "f_f8_stereo",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }

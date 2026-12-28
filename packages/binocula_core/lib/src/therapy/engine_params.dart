@@ -23,6 +23,32 @@ String amblyopicChannelFor(
 sealed class EncoderParams {
   const EncoderParams();
 
+  /// Parses an `encoder` object. Throws [FormatException] for an unknown
+  /// type or a missing field.
+  factory EncoderParams.fromJson(Map<String, Object?> j) {
+    switch (j['type']) {
+      case 'anaglyph':
+        final m = j['calibrationMatrix'];
+        return AnaglyphParams(
+          amblyopicChannel: j['amblyopicChannel']! as String,
+          calibrationMatrix: m == null
+              ? AnaglyphParams.identityMatrix
+              : (m as List).map((e) => (e as num).toDouble()).toList(),
+        );
+      case 'splitStereo':
+        final lens = j['lensDistortion'];
+        if (j['ipdPx'] is! num || lens is! List || lens.length != 2) {
+          throw const FormatException('splitStereo needs ipdPx and [k1, k2]');
+        }
+        return SplitStereoParams(
+          ipdPx: (j['ipdPx']! as num).toDouble(),
+          lensDistortion: lens.map((e) => (e as num).toDouble()).toList(),
+        );
+      default:
+        throw FormatException('unknown encoder type ${j['type']}');
+    }
+  }
+
   /// JSON form of the `encoder` object.
   Map<String, Object?> toJson();
 }

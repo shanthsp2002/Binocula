@@ -82,6 +82,9 @@ final class FakeRegistry implements FeatureRegistry {
   @override
   void addContentSource(ContentSource source) =>
       throw UnsupportedError('not declared');
+  @override
+  void addDisplayMode(DisplayModeEncoder encoder) =>
+      throw UnsupportedError('not declared');
 }
 
 /// Records published events.

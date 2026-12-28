@@ -28,7 +28,7 @@ void main() {
   test('Dart manifest equals manifest.json', () {
     final json =
         jsonDecode(manifestFile().readAsStringSync()) as Map<String, Object?>;
-    final dart = F8StereoFeature().manifest.toJson();
+    final dart = F8StereoFeature(childAgeYears: 6).manifest.toJson();
     for (final key in json.keys) {
       final a = json[key];
       final b = dart[key];
