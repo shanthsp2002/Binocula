@@ -43,7 +43,7 @@ Exit: the app boots on all six reference devices with every feature loaded and d
 
 ### B. Week-one spike and the native engines
 
-Deliverables, in order:
+The brief for the two platform teams is `docs/briefs/native-engines.md`. Deliverables, in order:
 1. **The spike** (design 14.4): decoded video frame to shader to Flutter `Texture` with zero copy at 60 fps for 30 minutes on a Pixel 6a and an iPhone 12, with Impeller on both. Fallback if Android fails: a Platform View for playback with Flutter overlays; no contract changes.
 2. **Engine iOS** (Swift, Metal, `AVPlayerItemVideoOutput`, `CVMetalTextureCache`) and **Engine Android** (Kotlin, GLES 3, Media3 ExoPlayer to an external OES texture), each about 3,000 lines excluding shaders, implementing the pipeline of design 5.4: contrast about the running mean, the uploaded RG8 mask with cross-fade, the three catalogue stages with budgets, the `anaglyph` and `splitStereo` encoders (RENDER.md sections 7.1 and 7.2; F8's `layout.dart` is the reference for 7.2).
 3. **Golden harness**: all 24 cases in `Specs/render/goldens` run on device through the Dart `binocula_engine` interface, within 2 of 255 per channel on device and 4 on emulators; the F8 cases 21 to 23 included.

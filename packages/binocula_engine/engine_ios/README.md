@@ -2,7 +2,7 @@
 
 The Apple implementation of `DichopticEngine` for iPhone and iPad: Swift, Metal and AVFoundation.
 
-Phase 1 fills this package. Its scope is deliberately capped at about 3,000 lines excluding shaders and tests (design section 5.4):
+Phase 1 fills this package; the brief is `docs/briefs/native-engines.md`. It. Its scope is deliberately capped at about 3,000 lines excluding shaders and tests (design section 5.4):
 
 1. `AVPlayer` with `AVPlayerItemVideoOutput` and a `CVMetalTextureCache` for zero-copy frame acquisition.
 2. One Metal render pass implementing `Specs/render/RENDER.md` sections 3.8 to 8, with the mask sampled from the RG8 texture uploaded by Dart.
