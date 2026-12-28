@@ -1,6 +1,6 @@
 # Threat model
 
-Version 0 (Phase 0). Updated at every gate. Scope: the app on the family's device, its local data, and the boundaries to features, engines, the camera and, later, the clinician portal.
+Version 1 (updated at the F5 gate). Updated at every gate. Scope: the app on the family's device, its local data, and the boundaries to features, engines, the camera and, later, the clinician portal.
 
 ## Assets
 
@@ -33,9 +33,23 @@ Version 0 (Phase 0). Updated at every gate. Scope: the app on the family's devic
 | Denial of service | A feature loops and freezes the session | Watchdog cancellation; feature isolation; render thread free of feature code |
 | Elevation of privilege | A feature calls an undeclared extension point | Kernel validation at register; lint in CI; undeclared use disables the feature |
 
-## Out of scope in Phase 0
+## Added at the F5 gate: the device to the clinic
 
-The clinician portal, sync transport, and any server-side processing. They enter the model at F5's gate with their own review.
+| Threat | Example | Control |
+|---|---|---|
+| Spoofing the clinician | A forged or replayed prescription raises the dose | Ed25519 signature over canonical JSON, verified by F5 against the key paired with and again by the Core `PrescriptionIntake`; unsigned or wrong-key documents are refused and audited |
+| Spoofing the device | Another device pushes rows under this pairing | Device Ed25519 key, seed in secure storage; the portal verifies every segment's signature and the install fingerprint |
+| Tampering in transit or at rest | A row edited before push | Hash chain verified by the portal all or nothing; the device flags `chainRejected` and stops; the Core's append-only triggers block edits in the first place |
+| Repudiation | Dispute over what was shared and when | Append-only audit log on the device (pairing, consent, each push and pull, each refusal); the portal keeps its own |
+| Information disclosure | Data leaves without consent; a token lands in a backup | `canSync` requires paired and consented; the token and device seed live in platform secure storage, prefixed per feature; the transport interface names every message that may cross |
+| Denial of service | Portal outage blocks therapy | Sync is asynchronous to therapy; exponential backoff; the Core's gate uses the stored prescription offline |
+| Elevation of privilege | A feature reads the ledger or secrets without declaring `dataExport`; a disabled feature keeps syncing | Kernel disables undeclared use at first access and refuses both to a disabled feature |
+
+Open for the external review: the portal's own controls, certificate pinning in the app transport, key rotation for the clinician (today a new key means a new pairing), and the handling of a lost device (unpair from the portal revokes the token; the device then drops the pairing on its next attempt).
+
+## Out of scope
+
+The portal's server-side processing and hosting, which enter with the portal project's own review.
 
 ## Open questions
 

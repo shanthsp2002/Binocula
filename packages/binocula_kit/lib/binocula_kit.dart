@@ -9,9 +9,11 @@
 /// Contract: `Specs/kit/KIT-1.0.md`. Version: [kitVersion].
 library;
 
+export 'src/canonical_json.dart';
 export 'src/capabilities.dart';
 export 'src/capability_interfaces.dart';
 export 'src/events.dart';
+export 'src/export.dart';
 export 'src/feature.dart';
 export 'src/kit_version.dart';
 export 'src/scheduler.dart';

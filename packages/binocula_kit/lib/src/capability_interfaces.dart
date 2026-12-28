@@ -250,3 +250,50 @@ abstract interface class SafetyPauseSource {
   /// Human-readable name of the source, for the ledger and Parent Settings.
   String get sourceName;
 }
+
+/// What the provider of the `prescription` capability must also offer when
+/// it is a feature (F5): the full signed prescription documents, so the
+/// Core can verify and store them. The Core calls [document] when it sees a
+/// `PrescriptionUpdated` from the feature and accepts the prescription only
+/// if its Ed25519 signature verifies against [publicKeyFor] the document's
+/// `signedBy`; requirement S7, only the clinician changes the dose.
+abstract interface class PrescriptionSource {
+  /// The full `prescription.schema.json` document with [id], or null.
+  Future<Map<String, Object?>?> document(String id);
+
+  /// The 32-byte Ed25519 public key for clinician key [keyId], or null when
+  /// the key is not one the parent paired with.
+  Future<List<int>?> publicKeyFor(String keyId);
+}
+
+/// Outcome of a sync.
+final class SyncResult {
+  /// Creates a result.
+  const SyncResult({
+    required this.ok,
+    required this.pushedRows,
+    required this.receivedItems,
+    this.error,
+  });
+
+  /// True when the round trip completed.
+  final bool ok;
+
+  /// Ledger rows the portal acknowledged.
+  final int pushedRows;
+
+  /// Items received from the portal (prescriptions, notes).
+  final int receivedItems;
+
+  /// Why it failed, when it did.
+  final String? error;
+}
+
+/// The `sync` capability.
+abstract interface class SyncProvider {
+  /// Runs one sync round trip now.
+  Future<SyncResult> syncNow();
+
+  /// True when paired and consented, so sync can run.
+  bool get canSync;
+}

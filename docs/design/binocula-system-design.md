@@ -1,6 +1,6 @@
 # Binocula System Design
 
-Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1 to F4 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary, sensor streams and context geometry).
+Version 0.6, 27 December 2026. Status: proposal for review. v0.2 moved to cross-platform phones and tablets; v0.3 added stored per-device display profiles; v0.4 records Phase 0 as complete and the Python CPU reference; v0.5 records the Dart Core as built and verified; v0.6 records F1 to F5 as built, and the Kit additions they brought (scheduler, capability lookup, event envelope, prescription summary, sensor streams and context geometry, ledger export, secrets and signed prescriptions).
 
 Target devices: **Android phones and tablets, iPhone, iPad.**
 
@@ -333,6 +333,7 @@ Each feature inherits the generic gate (11.5) and lists its own additions.
 - **Anchors:** C1, C5, C6, S1, S3, S7, R4.
 - **Design:** separate web app and API; one-time pairing code; signed ledger segments pushed, chain verified server-side; signed prescriptions and follow-ups pulled; parent consent captured and revocable.
 - **Gate additions:** external security review; threat model update; audit log.
+- **Status:** Dart logic built and tested; see `docs/gates/F5.md`.
 
 ### F6 Home Acuity Check
 - **Anchors:** C9, S1. Matched-distance symbol test with parent as proctor, clearly labelled monitoring only; 2-line drop flags F2 and F5. Uses Geometry for letter sizing on any screen.

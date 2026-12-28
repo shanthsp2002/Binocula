@@ -30,12 +30,15 @@ import 'package:binocula_kit/binocula_kit.dart';
 
 import '../common/clock.dart';
 import '../ledger/ledger.dart';
+import '../security/key_store.dart';
 import '../store/database.dart';
 import '../store/settings_store.dart';
+import '../therapy/prescription_store.dart';
 import 'capabilities.dart';
 import 'event_bus.dart';
 import 'event_validator.dart';
 import 'feature_state.dart';
+import 'ledger_exporter.dart';
 import 'scheduler.dart';
 import 'semver.dart';
 import 'sensor_hub.dart';
@@ -177,6 +180,7 @@ final class Kernel implements EventSink {
     Map<Capability, Object> coreDefaults = const <Capability, Object>{},
     StageController? stageController,
     CoreScheduler? scheduler,
+    KeyStore? keyStore,
     this.logSink = silentLogSink,
     this.maxHandlerCancellations = 3,
     this.maxHandlerThrows = 20,
@@ -186,6 +190,7 @@ final class Kernel implements EventSink {
         capabilities = CapabilityRegistry(coreDefaults),
         stageController = stageController ?? RecordingStageController(),
         scheduler = scheduler ?? CoreScheduler(RecordingNotificationBackend()),
+        keyStore = keyStore ?? InMemoryKeyStore(),
         featureStates = FeatureStateStore(database) {
     bus = EventBus(
         clock: clock,
@@ -227,6 +232,10 @@ final class Kernel implements EventSink {
   /// Attention and distance streams from features, routed into the session
   /// the shell attaches; also `context.geometry`.
   final SensorHub sensors = SensorHub();
+
+  /// Platform secure storage behind `context.secrets` (prefixed per
+  /// feature). The app passes the same store the ledger uses.
+  final KeyStore keyStore;
 
   final List<void Function(BusEvent event)> _coreListeners =
       <void Function(BusEvent event)>[];
@@ -605,6 +614,32 @@ final class _KernelContext implements FeatureContext {
 
   @override
   KitGeometry get geometry => kernel.sensors;
+
+  @override
+  LedgerExport get ledgerExport {
+    _requireContext(ExtensionPoint.dataExport, 'extensionPoint dataExport');
+    return LedgerExporter(kernel.ledger, PrescriptionStore(kernel.database),
+        kernel.clock, lf.id, KernelLogger(lf.id, kernel.logSink));
+  }
+
+  @override
+  KitSecretStore get secrets {
+    _requireContext(ExtensionPoint.dataExport, 'extensionPoint dataExport');
+    return FeatureSecretStore(kernel.keyStore, lf.id);
+  }
+
+  void _requireContext(ExtensionPoint point, String what) {
+    final m = lf.manifest!;
+    if (lf.status != FeatureStatus.enabled) {
+      throw StateError('${lf.id} is disabled; $what is not available');
+    }
+    if (!m.extensionPoints.contains(point)) {
+      final err = UndeclaredExtensionError(m.id, what);
+      kernel._disable(lf, DisableReason.undeclaredExtension, err.what,
+          error: err);
+      throw err;
+    }
+  }
 
   @override
   KitScheduler get scheduler {

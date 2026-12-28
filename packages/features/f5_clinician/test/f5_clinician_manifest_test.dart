@@ -11,6 +11,8 @@ import 'dart:io';
 import 'package:f5_clinician/f5_clinician.dart';
 import 'package:test/test.dart';
 
+import 'helpers.dart';
+
 /// Finds this package's manifest.json whether tests run from the package or
 /// from the workspace root.
 File manifestFile() {
@@ -28,7 +30,9 @@ void main() {
   test('Dart manifest equals manifest.json', () {
     final json =
         jsonDecode(manifestFile().readAsStringSync()) as Map<String, Object?>;
-    final dart = F5ClinicianFeature().manifest.toJson();
+    final dart = F5ClinicianFeature(transport: FakePortal(), childId: childId)
+        .manifest
+        .toJson();
     for (final key in json.keys) {
       final a = json[key];
       final b = dart[key];

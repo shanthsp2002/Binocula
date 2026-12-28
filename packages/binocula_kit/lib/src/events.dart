@@ -274,6 +274,36 @@ final class SafetyPauseClearedEvent extends KitEvent {
       };
 }
 
+/// `PrescriptionUpdated` (`events.schema.json#/$defs/PrescriptionUpdated`):
+/// a prescription came into force. Published by the Core for local ones
+/// and by the clinician feature (F5) for signed ones; the Core then
+/// fetches and verifies the signed document before it changes the dose.
+final class PrescriptionUpdatedEvent extends KitEvent {
+  /// Creates the event.
+  const PrescriptionUpdatedEvent({
+    required this.prescriptionId,
+    required this.source,
+    this.previousPrescriptionId,
+  }) : super(EventType.prescriptionUpdated);
+
+  /// The prescription now in force.
+  final String prescriptionId;
+
+  /// `local` or `clinician`.
+  final String source;
+
+  /// The one it replaces, if any.
+  final String? previousPrescriptionId;
+
+  @override
+  Map<String, Object?> toJson() => <String, Object?>{
+        'prescriptionId': prescriptionId,
+        'source': source,
+        if (previousPrescriptionId != null)
+          'previousPrescriptionId': previousPrescriptionId,
+      };
+}
+
 /// `AttentionSample`: what the camera pipeline saw, numbers only. Published
 /// at most once a second to the bus (the full-rate stream goes to the dose
 /// hook); never persisted.

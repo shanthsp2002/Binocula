@@ -19,7 +19,6 @@ import 'package:binocula_kit/binocula_kit.dart';
 import '../common/clock.dart';
 import '../security/key_store.dart';
 import '../store/database.dart';
-import 'canonical_json.dart';
 import 'hash_chain.dart';
 import 'json_util.dart';
 

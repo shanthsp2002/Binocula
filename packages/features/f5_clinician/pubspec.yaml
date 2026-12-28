@@ -14,7 +14,10 @@ environment:
 
 dependencies:
   binocula_kit: ^1.0.0
+  cryptography: ^2.9.0
 
 dev_dependencies:
+  crypto: ^3.0.0
+  json_schema: ^5.2.3
   lints: ^5.0.0
   test: ^1.25.0

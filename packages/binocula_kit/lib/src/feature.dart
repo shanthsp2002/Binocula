@@ -7,6 +7,7 @@ library;
 
 import 'capabilities.dart';
 import 'events.dart';
+import 'export.dart';
 import 'scheduler.dart';
 import 'sensors.dart';
 import 'stages.dart';
@@ -221,6 +222,15 @@ abstract interface class FeatureContext {
   /// Notifications and background slots. Requires [ExtensionPoint.scheduler];
   /// using it undeclared disables the feature.
   KitScheduler get scheduler;
+
+  /// Read access to the ledger for export or sync. Requires
+  /// [ExtensionPoint.dataExport]; using it undeclared disables the feature.
+  LedgerExport get ledgerExport;
+
+  /// Small secrets in platform secure storage, namespaced to this feature.
+  /// Requires [ExtensionPoint.dataExport] (the only features that hold keys
+  /// are those that send data off the device).
+  KitSecretStore get secrets;
 
   /// Degrees-to-pixels conversion for the session on screen. Available to
   /// every feature; null values while no session is playing.

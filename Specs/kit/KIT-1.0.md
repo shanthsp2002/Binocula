@@ -86,7 +86,7 @@ A feature may use only the extension points named in `manifest.extensionPoints`.
 | `displayMode` | `registry.addDisplayMode(mode, encoder)` | A new encoder (section 7.2 of RENDER.md). |
 | `scheduler` | `context.scheduler.scheduleDaily(request)`, `cancel(id)` | Daily reminders by local time. The Core refuses times inside quiet hours and requests over the daily cap (`ScheduleResult`). |
 | `capabilityProvider` | `registry.provide<Capability>(impl)` | Register an implementation of a capability. |
-| `dataExport` | `registry.addExporter(exporter)` | Contribute to the encrypted export bundle. |
+| `dataExport` | `context.ledgerExport`, `context.secrets` | Read the ledger in segments (`LedgerSegment`) and the Core's daily summaries for export or sync; keep keys and tokens in platform secure storage. Every segment read is logged. |
 
 Not available, by design: raw ledger writes, raw camera frames, other features' storage, network without `declaresNetwork`, platform channels (only `binocula_engine` and `binocula_camera` have them), and anything on the render thread.
 
@@ -113,13 +113,13 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 
 | Capability | Interface (summary) | Core default |
 |---|---|---|
-| `prescription` | `PrescriptionSummary? current; Stream<PrescriptionSummary> changes; Future<void> acknowledge(id)` (Dart: `PrescriptionProvider`; the summary carries dose and follow-up fields only) | Local prescription entered behind the parent gate |
+| `prescription` | `PrescriptionSummary? current; Stream<PrescriptionSummary> changes; Future<void> acknowledge(id)` (Dart: `PrescriptionProvider`; the summary carries dose and follow-up fields only). A feature providing it also implements `PrescriptionSource` (`document(id)`, `publicKeyFor(keyId)`): the Core fetches the full document on `PrescriptionUpdated` and stores it only if its Ed25519 signature verifies. | Local prescription entered behind the parent gate |
 | `presence` | `Stream<bool> facePresent` (Dart: `PresenceProvider`) | none: ticks have `attentive = null` |
 | `gaze` | `Stream<GazeSample> gazeSamples; double? accuracyDeg` (Dart: `GazeProvider`) | none |
 | `distance` | `Stream<DistanceSample> distanceSamples` (Dart: `DistanceProvider`) | profile default distance |
 | `calibrationMatrix` | `Matrix3 current; Stream<Matrix3> changes; DisplayCalibration calibration` (Dart: `CalibrationMatrixProvider`) | identity |
 | `contentLibrary` | `ContentSource` | local file import |
-| `sync` | `Future<SyncResult> syncNow()` | none |
+| `sync` | `Future<SyncResult> syncNow(); bool canSync` (Dart: `SyncProvider`) | none |
 | `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` (Dart marker: `SafetyPauseSource`) | parent reports via Core UI |
 | `acuityCheck` | `Future<AcuityResult> run()` | none |
 | `splitStereoEncoder` | display mode registration | none |

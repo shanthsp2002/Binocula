@@ -153,6 +153,10 @@ final class FakeContext implements FeatureContext {
   @override
   KitGeometry get geometry => throw UnsupportedError('no session');
   @override
+  LedgerExport get ledgerExport => throw UnsupportedError('not declared');
+  @override
+  KitSecretStore get secrets => throw UnsupportedError('not declared');
+  @override
   T? capability<T>(Capability capability) =>
       capability == Capability.prescription ? prescriptions as T : null;
 }
