@@ -2,7 +2,7 @@
 
 The Android implementation of `DichopticEngine`: Kotlin, OpenGL ES 3.0 and Media3 ExoPlayer.
 
-Phase 1 fills this package; the brief is `docs/briefs/native-engines.md`. It, capped at about 3,000 lines excluding shaders and tests (design section 5.4):
+Phase 1 fills this package, following the brief in `docs/briefs/native-engines.md`, capped at about 3,000 lines excluding shaders and tests (design section 5.4):
 
 1. ExoPlayer rendering to a `SurfaceTexture` bound as an external OES texture (zero copy).
 2. One GLES fragment pass implementing `Specs/render/RENDER.md` sections 3.8 to 8, with the mask sampled from the RG8 texture uploaded by Dart.
