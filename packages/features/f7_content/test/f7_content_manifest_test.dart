@@ -8,6 +8,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:binocula_kit/binocula_kit.dart';
 import 'package:f7_content/f7_content.dart';
 import 'package:test/test.dart';
 
@@ -28,7 +29,12 @@ void main() {
   test('Dart manifest equals manifest.json', () {
     final json =
         jsonDecode(manifestFile().readAsStringSync()) as Map<String, Object?>;
-    final dart = F7ContentFeature().manifest.toJson();
+    final dart = F7ContentFeature(
+      transport: _NoTransport(),
+      downloader: _NoDownloader(),
+      publisherKeys: const <String, List<int>>{},
+      childAgeYears: 5,
+    ).manifest.toJson();
     for (final key in json.keys) {
       final a = json[key];
       final b = dart[key];
@@ -40,4 +46,16 @@ void main() {
     }
     expect(dart.keys.toSet(), json.keys.toSet());
   });
+}
+
+final class _NoTransport implements CatalogTransport {
+  @override
+  Future<CatalogFetch?> fetch({String? etag}) async => null;
+}
+
+final class _NoDownloader implements Downloader {
+  @override
+  Stream<DownloadProgress> download(ContentItem item) => const Stream.empty();
+  @override
+  Future<void> delete(String path) async {}
 }

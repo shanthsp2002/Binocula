@@ -35,6 +35,7 @@ import '../store/database.dart';
 import '../store/settings_store.dart';
 import '../therapy/prescription_store.dart';
 import 'capabilities.dart';
+import 'content_catalog.dart';
 import 'event_bus.dart';
 import 'event_validator.dart';
 import 'feature_state.dart';
@@ -232,6 +233,10 @@ final class Kernel implements EventSink {
   /// Attention and distance streams from features, routed into the session
   /// the shell attaches; also `context.geometry`.
   final SensorHub sensors = SensorHub();
+
+  /// Every registered content source merged for the picker; the Core's
+  /// local-import source is added by the app as `core`.
+  final ContentCatalog content = ContentCatalog();
 
   /// Platform secure storage behind `context.secrets` (prefixed per
   /// feature). The app passes the same store the ledger uses.
@@ -438,6 +443,7 @@ final class Kernel implements EventSink {
     }
     await bus.drain();
     await sensors.dispose();
+    await content.dispose();
     await ledger.flush();
   }
 
@@ -490,6 +496,7 @@ final class Kernel implements EventSink {
     capabilities.revokeAll(lf.id, _coreDefaults);
     unawaited(scheduler.cancelAll(lf.id));
     unawaited(sensors.removeFeature(lf.id));
+    content.removeSource(lf.id);
     _log.warn('feature disabled', fields: <String, Object?>{
       'feature': lf.id,
       'reason': reason.name,
@@ -593,6 +600,12 @@ final class _KernelRegistry implements FeatureRegistry {
     _require(
         ExtensionPoint.geometryProvider, 'extensionPoint geometryProvider');
     kernel.sensors.addDistance(m.id, samples);
+  }
+
+  @override
+  void addContentSource(ContentSource source) {
+    _require(ExtensionPoint.contentProvider, 'extensionPoint contentProvider');
+    kernel.content.addSource(m.id, source);
   }
 }
 

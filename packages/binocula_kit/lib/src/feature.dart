@@ -6,6 +6,7 @@
 library;
 
 import 'capabilities.dart';
+import 'content.dart';
 import 'events.dart';
 import 'export.dart';
 import 'scheduler.dart';
@@ -291,4 +292,9 @@ abstract interface class FeatureRegistry {
   /// applies it to pixels per degree and publishes `GeometryChanged` when it
   /// moves. Requires [ExtensionPoint.geometryProvider].
   void provideDistance(Stream<DistanceSample> samples);
+
+  /// Offers playable items to the Core's picker (`contentProvider`). The
+  /// Core merges every source into one catalogue and drops a source when
+  /// its feature is disabled.
+  void addContentSource(ContentSource source);
 }

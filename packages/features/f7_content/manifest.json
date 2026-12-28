@@ -8,10 +8,15 @@
     "contentProvider",
     "uiFlow",
     "uiSlotParentSettings",
-    "capabilityProvider"
+    "capabilityProvider",
+    "eventSubscribe"
   ],
   "publishes": [],
-  "subscribes": [],
+  "subscribes": [
+    "SessionStarted",
+    "SessionTick",
+    "SessionEnded"
+  ],
   "stages": [],
   "capabilitiesProvided": [
     "contentLibrary"
@@ -19,8 +24,8 @@
   "capabilitiesRequired": [],
   "declaresNetwork": true,
   "declaresCamera": false,
-  "storesPersonalData": false,
+  "storesPersonalData": true,
   "childFacing": false,
   "storageNamespace": "f_f7_content",
-  "schemaVersion": 0
+  "schemaVersion": 1
 }

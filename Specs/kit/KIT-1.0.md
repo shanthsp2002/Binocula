@@ -82,7 +82,7 @@ A feature may use only the extension points named in `manifest.extensionPoints`.
 | `stageHandle` | `registry.stage(StageId.fixationBlur)` | A handle to enable, disable and parameterise a catalogue stage listed in `manifest.stages`. |
 | `dosePolicyHook` | `registry.provideAttention(stream)` | A stream of `AttentionSampleEvent` at camera rate; the Core folds it into each `SessionTick.attentive`, `facePresent`, `gazeOnScreen` and `distanceCm`. Nothing is persisted per sample. |
 | `geometryProvider` | `registry.provideDistance(stream)` | A stream of `DistanceSample` (centimetres, confidence, monotonic time); the Core smooths it over two seconds, applies it to pixels per degree and publishes `GeometryChanged` when it moves. Samples under 0.5 confidence are ignored. |
-| `contentProvider` | `registry.addContentSource(source)` | Playable items for the picker. |
+| `contentProvider` | `registry.addContentSource(source)` | Playable items for the picker (Dart: `ContentSource` with `ContentItem`, `ContentLocator`, `AgeBand`). The Core merges every source with its local-import source and drops a disabled feature's source. |
 | `displayMode` | `registry.addDisplayMode(mode, encoder)` | A new encoder (section 7.2 of RENDER.md). |
 | `scheduler` | `context.scheduler.scheduleDaily(request)`, `cancel(id)` | Daily reminders by local time. The Core refuses times inside quiet hours and requests over the daily cap (`ScheduleResult`). |
 | `capabilityProvider` | `registry.provide<Capability>(impl)` | Register an implementation of a capability. |
@@ -118,7 +118,7 @@ Persistence: every event except `AttentionSample` is written to the ledger (`Att
 | `gaze` | `Stream<GazeSample> gazeSamples; double? accuracyDeg` (Dart: `GazeProvider`) | none |
 | `distance` | `Stream<DistanceSample> distanceSamples` (Dart: `DistanceProvider`) | profile default distance |
 | `calibrationMatrix` | `Matrix3 current; Stream<Matrix3> changes; DisplayCalibration calibration` (Dart: `CalibrationMatrixProvider`) | identity |
-| `contentLibrary` | `ContentSource` | local file import |
+| `contentLibrary` | `Future<List<ContentItem>> pick(ContentQuery); Future<bool> isAvailableOffline(id)` on top of `ContentSource` (Dart: `ContentLibrary`) | local file import (`ContentSource` only) |
 | `sync` | `Future<SyncResult> syncNow(); bool canSync` (Dart: `SyncProvider`) | none |
 | `safetyPauseSource` | may publish `SafetyPauseRaised` / `Cleared` (Dart marker: `SafetyPauseSource`) | parent reports via Core UI |
 | `acuityCheck` | `AcuitySummary? latest; Stream<AcuitySummary> results` (Dart: `AcuityCheckProvider`; running a check is the feature's own flow) | none |

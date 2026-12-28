@@ -12,6 +12,7 @@ library;
 export 'src/canonical_json.dart';
 export 'src/capabilities.dart';
 export 'src/capability_interfaces.dart';
+export 'src/content.dart';
 export 'src/events.dart';
 export 'src/export.dart';
 export 'src/feature.dart';

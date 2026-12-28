@@ -108,6 +108,9 @@ final class FakeRegistry implements FeatureRegistry {
       attention = samples;
   @override
   void provideDistance(Stream<DistanceSample> samples) => distance = samples;
+  @override
+  void addContentSource(ContentSource source) =>
+      throw UnsupportedError('not declared');
 
   /// Delivers [event] to every handler of its type.
   void deliver(KitEvent event) {

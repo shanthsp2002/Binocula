@@ -24,6 +24,7 @@ export 'src/geometry/geometry_calculator.dart';
 export 'src/geometry/geometry_service.dart';
 export 'src/geometry/therapy_geometry.dart';
 export 'src/kernel/capabilities.dart';
+export 'src/kernel/content_catalog.dart';
 export 'src/kernel/event_bus.dart';
 export 'src/kernel/event_validator.dart';
 export 'src/kernel/feature_state.dart';
