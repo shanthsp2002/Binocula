@@ -528,3 +528,4 @@ Built as a future Class II (US) and Class IIa (EU) software medical device (R1, 
 4. **Week-one spike:** prove the zero-copy decode-to-shader-to-Flutter-texture path at 60 fps on a Pixel 6a and an iPhone 12 before building anything else on top. If it fails on Android, the fallback is a native full-screen view (Platform View) for playback with Flutter overlays, which the design accommodates without changing any contract.
 5. Build the Core in order: Store and Security, Ledger with kill test, Geometry, Therapy Engine with ramp tests, the two engines with golden tests, Session Shell, Kernel and Kit. The Dart modules (all but the engines and the shell) are done; see `docs/gates/phase1-core.md`.
 6. Run the Core gate. Only then start F1.
+7. The Dart logic of F1 to F9 is built and tested headless (see `docs/gates/F1.md` to `F9.md`). The remaining work, all of it on screens, GPUs, cameras, networks and devices, is planned in `app-shell-plan.md`.
