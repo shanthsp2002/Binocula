@@ -36,12 +36,12 @@ jobs:
       - name: Resolve workspace
         run: dart pub get
       - name: Analyze
-        run: dart analyze --fatal-infos packages/binocula_kit packages/binocula_core packages/features packages/integration
+        run: dart analyze --fatal-infos packages/binocula_kit packages/binocula_core packages/features packages/binocula_shell packages/integration
       - name: Format check
         run: dart format --output=none --set-exit-if-changed packages
       - name: Test
         run: |
-          for p in packages/binocula_kit packages/binocula_core packages/features/* packages/integration; do
+          for p in packages/binocula_kit packages/binocula_core packages/features/* packages/binocula_shell packages/integration; do
             echo "== $p"
             (cd "$p" && dart test --reporter expanded)
           done

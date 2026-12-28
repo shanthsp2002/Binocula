@@ -434,6 +434,7 @@ Binocula/
   packages/
     binocula_core/           kernel, therapy engine, geometry, ledger, store, security, scheduler, session shell
     binocula_kit/            plug-in SDK
+    binocula_shell/          Flutter-free composition root: bootstrap, feature list, day planning, session coordination
     binocula_engine/         Dart interface, platform interface, golden test harness
       engine_ios/            Swift, Metal, AVFoundation
       engine_android/        Kotlin, GLES3, Media3 ExoPlayer

@@ -16,6 +16,8 @@ Everything that can be built and tested without Flutter or a device is built and
 | `CoreScheduler` behind `NotificationBackend` | The notification and background-work plugins |
 | Every feature's flows, stores, gates and events behind small interfaces (`FaceSource`, `PortalTransport`, `CatalogTransport`, `Downloader`, `DisplayModeEncoder`, `ContentSource`) | Thin platform adapters for each interface and the screens over each flow |
 
+**Progress.** The Flutter-free part of workstreams A, B.4 and C is built and tested as `packages/binocula_shell`; see `docs/gates/shell-dart.md`. The Flutter wrapper and stub adapters are in `app/binocula`.
+
 ## 1. Principles for the shell
 
 1. **The Core and the features do not change.** The shell binds to the APIs the gate reports list. Where a screen needs something the logic does not expose, the fix is a small, tested addition to the package, never logic in a widget.

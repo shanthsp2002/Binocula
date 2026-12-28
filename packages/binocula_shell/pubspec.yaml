@@ -1,0 +1,35 @@
+# binocula_shell: the Flutter-free part of the app's composition root
+# (docs/design/app-shell-plan.md, workstreams A, B.4 and C).
+#
+# Everything the app does that is not a widget or a platform plugin lives
+# here so that it can be tested headless against the Core and the features:
+# booting the Kernel, choosing the device geometry, building the feature
+# list, planning a day's blocks and contrast, driving a session through the
+# engine port, and handling interruptions. The Flutter app (app/binocula)
+# implements the ports in lib/src/ports.dart and draws the screens.
+name: binocula_shell
+description: Flutter-free composition root for the Binocula app, bootstrap, day planning and session coordination.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  binocula_core: ^0.1.0
+  binocula_kit: ^1.0.0
+  f1_calibration: ^0.1.0
+  f2_parent_home: ^0.1.0
+  f3_fun: ^0.1.0
+  f4_gaze: ^0.1.0
+  f5_clinician: ^0.1.0
+  f6_acuity: ^0.1.0
+  f7_content: ^0.1.0
+  f8_stereo: ^0.1.0
+  f9_games: ^0.1.0
+
+dev_dependencies:
+  json_schema: ^5.2.3
+  lints: ^5.0.0
+  test: ^1.25.0

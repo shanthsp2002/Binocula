@@ -22,6 +22,8 @@ dependencies:
     path: ../../packages/binocula_engine
   binocula_kit:
     path: ../../packages/binocula_kit
+  binocula_shell:
+    path: ../../packages/binocula_shell
   f1_calibration:
     path: ../../packages/features/f1_calibration
   f2_parent_home:

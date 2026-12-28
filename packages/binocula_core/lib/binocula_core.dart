@@ -47,6 +47,7 @@ export 'src/store/core_schema.dart';
 export 'src/store/database.dart';
 export 'src/store/settings_store.dart';
 export 'src/therapy/contrast_ramp.dart';
+export 'src/therapy/contrast_state_store.dart';
 export 'src/therapy/engine_params.dart';
 export 'src/therapy/mask_generator.dart';
 export 'src/therapy/prescription.dart';

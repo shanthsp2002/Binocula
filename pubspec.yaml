@@ -25,6 +25,7 @@ workspace:
   - packages/features/f7_content
   - packages/features/f8_stereo
   - packages/features/f9_games
+  - packages/binocula_shell
   - packages/integration
 
 dev_dependencies:
