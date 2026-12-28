@@ -2,7 +2,8 @@
 #
 # Exposes to Dart only numbers: face present, confidence, interpupillary
 # pixel distance, face centre, iris offsets, head pose, frame timing and the
-# camera intrinsics. Never a pixel; distance is F4's to compute. Implemented in Phase 5
+# camera intrinsics. Never a pixel; distance is F4's to compute. The brief
+# for the platform implementations is docs/briefs/camera-plugin.md. Implemented in Phase 5
 # (feature F4) on ML Kit Face Detection and MediaPipe Face Landmarker, with
 # ARKit on TrueDepth devices. Resolve with `flutter pub get`.
 name: binocula_camera
