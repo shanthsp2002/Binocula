@@ -9,5 +9,6 @@ Phase 1 fills this package, following the brief in `docs/briefs/native-engines.m
 3. The optional stages `fixationBlur` (half-resolution separable Gaussian), `vignette` and `colorMatrix`, timed with `GL_EXT_disjoint_timer_query` where available and a CPU fallback estimate otherwise.
 4. Presentation into the Flutter texture registry; locked 30 fps on tier-2 devices.
 5. Per-second statistics and error reporting through the method and event channels defined in `binocula_engine`.
+6. The test-only hooks `DichopticEngineTestHooks` (`loadStill`, `debugCaptureFrame`) for the golden harness in `binocula_engine/lib/golden_harness.dart`, compiled out of release builds.
 
 Exit criteria: every case in `Specs/render/goldens/manifest.json` with `android` in `engines` renders within 2/255 per channel on the three Android reference devices; GPU time under 6 ms (tier 1) and 12 ms (tier 2) per frame.

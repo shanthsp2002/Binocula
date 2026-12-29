@@ -133,3 +133,37 @@ abstract interface class DichopticEngine {
   /// Releases the decoder, textures and threads.
   Future<void> dispose();
 }
+
+/// One presented frame read back for a test (never used in production).
+final class CapturedFrame {
+  /// Creates a captured frame.
+  const CapturedFrame(
+      {required this.widthPx, required this.heightPx, required this.rgba});
+
+  /// Width in pixels.
+  final int widthPx;
+
+  /// Height in pixels.
+  final int heightPx;
+
+  /// Interleaved 8-bit RGBA, row-major from the top-left, `widthPx *
+  /// heightPx * 4` bytes, in the frame's presented orientation.
+  final List<int> rgba;
+}
+
+/// Test-only hooks for the golden harness (`docs/briefs/native-engines.md`
+/// section 7). A platform engine implements this in addition to
+/// [DichopticEngine]; the shell never calls these methods and production
+/// builds may compile them out. Everything in `golden_harness.dart` is
+/// written against this interface.
+abstract interface class DichopticEngineTestHooks {
+  /// Loads a single still image in place of video content: every presented
+  /// frame is this picture until [DichopticEngine.load] or
+  /// [DichopticEngine.dispose]. The image is decoded by the engine and
+  /// treated exactly like a decoded video frame (8-bit sRGB values).
+  Future<void> loadStill(List<int> pngBytes);
+
+  /// Renders one frame with the current parameters and reads it back. The
+  /// only place pixels ever cross to Dart, and it exists for the goldens.
+  Future<CapturedFrame> debugCaptureFrame();
+}

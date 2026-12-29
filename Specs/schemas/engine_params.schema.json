@@ -38,7 +38,7 @@
           "required": ["type", "ipdPx", "lensDistortion"],
           "properties": {
             "type": { "const": "splitStereo" },
-            "ipdPx": { "type": "number", "exclusiveMinimum": 0 },
+            "ipdPx": { "type": "number", "minimum": 0, "description": "Outward shift of each half's image centre is ipdPx / 2; 0 means no shift (golden case 23)." },
             "lensDistortion": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "Brown-Conrady k1, k2." }
           },
           "additionalProperties": false

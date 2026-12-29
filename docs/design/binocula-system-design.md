@@ -228,15 +228,23 @@ Loads the device's profile from `Specs/devices/display_profiles.json` (bundled w
 **Dart interface** (`binocula_engine`):
 
 ```dart
-abstract class DichopticEngine {
-  Future<int> createTextureId();                               // Flutter Texture widget target
+abstract interface class DichopticEngine {
+  Future<int> createTexture({required int widthPx, required int heightPx}); // Flutter Texture widget target
   Future<void> load(ContentSource source);                     // local file, HLS url (DRM later)
   Future<void> play(); pause(); seek(Duration);
-  void setParams(EngineParams p);                             // contrast, mask policy, pxPerDeg, amblyopic eye, encoder, calibration matrix
-  void setStage(StageId id, {required bool enabled, StageParams? params});
-  Stream<EngineEvent> get events;                              // frame stats, stage dropped, errors, position
+  Future<int> uploadMask(List<int> rg8Bytes, {required int widthPx, required int heightPx});
+  void setParams(Map<String, Object?> paramsJson);            // the whole engine_params set, stages included
+  Stream<EngineEvent> get events;                              // frame stats, stage dropped, failures, ended
+  Future<void> dispose();
+}
+
+abstract interface class DichopticEngineTestHooks {           // goldens only; compiled out of release
+  Future<void> loadStill(List<int> pngBytes);
+  Future<CapturedFrame> debugCaptureFrame();
 }
 ```
+
+The interface as built is `packages/binocula_engine/lib/binocula_engine.dart`; stages are part of the parameter set rather than a separate call, folded in by the shell's render driver. The Dart half of the golden harness is `golden_harness.dart` in the same package.
 
 **Pipeline (identical on both platforms):**
 

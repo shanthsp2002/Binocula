@@ -1,0 +1,19 @@
+{
+  "amblyopicEye": "left",
+  "fellowContrast": 0.5,
+  "meanLuminanceWindowFrames": 1,
+  "mask": {
+    "textureId": 1,
+    "previousTextureId": null,
+    "widthPx": 320,
+    "heightPx": 180,
+    "crossFade": 1.0
+  },
+  "encoder": {
+    "type": "splitStereo",
+    "ipdPx": 0,
+    "lensDistortion": [0.15, 0.02]
+  },
+  "stages": {},
+  "targetFps": 60
+}

@@ -59,3 +59,5 @@ jobs:
             echo "== $d"
             (cd "$d" && flutter pub get && flutter analyze --no-fatal-infos)
           done
+      - name: Test the engine golden harness mapping
+        run: (cd packages/binocula_engine && flutter test --reporter expanded)
