@@ -6,10 +6,12 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
-import 'package:binocula_camera/binocula_camera.dart';
+import 'package:binocula_camera/binocula_camera.dart' as cam;
 import 'package:binocula_core/binocula_core.dart';
 import 'package:binocula_engine/binocula_engine.dart' as eng;
+import 'package:binocula_kit/binocula_kit.dart' show ContentItem;
 import 'package:binocula_shell/binocula_shell.dart';
 import 'package:f4_gaze/f4_gaze.dart';
 import 'package:f5_clinician/f5_clinician.dart';
@@ -18,11 +20,14 @@ import 'package:f7_content/f7_content.dart';
 /// `DichopticEngine` as the shell's engine port: a one-to-one mapping of
 /// calls and events (plan, B.4).
 final class DichopticEnginePort implements EnginePort {
-  /// Wraps [engine].
-  DichopticEnginePort(this.engine);
+  /// Wraps [engine], whose output texture is [textureId].
+  DichopticEnginePort(this.engine, {required this.textureId});
 
   /// The native engine.
   final eng.DichopticEngine engine;
+
+  @override
+  final int textureId;
 
   @override
   Future<void> load(ContentRef content) => engine.load(switch (content) {
@@ -70,7 +75,7 @@ final class CameraFaceSource implements FaceSource {
   CameraFaceSource(this.camera);
 
   /// The native camera.
-  final BinoculaCamera camera;
+  final cam.BinoculaCamera camera;
 
   @override
   Stream<FaceObservation> get observations =>
@@ -180,8 +185,23 @@ FeaturePorts buildFeaturePorts() => FeaturePorts(
       reducedMotion: () => false,
     );
 
+/// Creates the native engine for a block: the plugin instance, its output
+/// texture at the viewport size, and the port over it. Open: the federated
+/// plugin instance (plan, workstream B).
+Future<EnginePort> platformEngineFactory(
+    {required int viewportWidthPx, required int viewportHeightPx}) async {
+  final eng.DichopticEngine engine = platformEngine();
+  final textureId = await engine.createTexture(
+      widthPx: viewportWidthPx, heightPx: viewportHeightPx);
+  return DichopticEnginePort(engine, textureId: textureId);
+}
+
+/// The native engine plugin instance. Open: the federated plugin.
+eng.DichopticEngine platformEngine() =>
+    throw UnimplementedError('engine plugin instance');
+
 /// The platform camera plugin instance. Open: the federated plugin.
-BinoculaCamera platformCamera() =>
+cam.BinoculaCamera platformCamera() =>
     throw UnimplementedError('camera plugin instance');
 
 /// This device as the platform reports it. Open: model to profile-id
@@ -196,5 +216,36 @@ Future<String> databasePath() async =>
 /// The SQLCipher key from secure storage. Open.
 Future<String?> databaseKey() async => null;
 
-/// UUID v4 for ids. Open: `uuid` package.
-String newUuid() => throw UnimplementedError('uuid');
+/// Picks a video file through the system file picker and returns its path
+/// and running time, or null if the parent cancelled. Open: `file_picker`
+/// and a duration probe (plan, workstream D).
+Future<PickedVideo?> pickVideo() async =>
+    throw UnimplementedError('file picker adapter');
+
+/// A video the parent chose to import.
+final class PickedVideo {
+  /// Creates a picked video.
+  const PickedVideo(
+      {required this.path, required this.title, required this.durationMs});
+
+  /// Absolute file path.
+  final String path;
+
+  /// Title to show, from the file name.
+  final String title;
+
+  /// Running time.
+  final int durationMs;
+}
+
+final math.Random _uuidRandom = math.Random.secure();
+
+/// UUID v4 for ids, from the platform's secure random source.
+String newUuid() {
+  final b = List<int>.generate(16, (_) => _uuidRandom.nextInt(256));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  final h = b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
+  return '${h.substring(0, 8)}-${h.substring(8, 12)}-${h.substring(12, 16)}-'
+      '${h.substring(16, 20)}-${h.substring(20)}';
+}

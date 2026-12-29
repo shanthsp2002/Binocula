@@ -117,6 +117,9 @@ final class BlockHandle {
   /// The session id in the ledger.
   final String sessionId;
 
+  // ignore: close_sinks, closed with the phases when the block ends
+  final StreamController<void> _ticks = StreamController<void>.broadcast();
+
   final StreamController<BlockPhase> _phases =
       StreamController<BlockPhase>.broadcast();
   BlockPhase _phase = BlockPhase.starting;
@@ -129,6 +132,10 @@ final class BlockHandle {
 
   /// Phase changes.
   Stream<BlockPhase> get phases => _phases.stream;
+
+  /// Fires once per engine statistics sample while playing, after the
+  /// Core has ticked: the moment [progress] and [elapsedSeconds] change.
+  Stream<void> get ticks => _ticks.stream;
 
   /// Why paused, while [phase] is paused.
   PauseCause? get pauseCause => _pauseCause;
@@ -226,6 +233,7 @@ final class BlockHandle {
     _set(BlockPhase.ended);
     await _coordinator._release(this);
     await _phases.close();
+    await _ticks.close();
   }
 
   void _set(BlockPhase p) {
@@ -236,10 +244,12 @@ final class BlockHandle {
   Future<void> _onStats(EngineStatsSample s) async {
     if (_phase != BlockPhase.playing) return;
     await engine.tick(s);
+    if (!_ticks.isClosed) _ticks.add(null);
     if (engine.state == SessionState.ended) {
       _set(BlockPhase.ended);
       await _coordinator._release(this);
       await _phases.close();
+      await _ticks.close();
       return;
     }
     await engine.checkDistance();
@@ -250,6 +260,7 @@ final class BlockHandle {
       _set(BlockPhase.ended);
       await _coordinator._release(this);
       await _phases.close();
+      await _ticks.close();
     }
   }
 

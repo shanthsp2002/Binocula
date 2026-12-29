@@ -16,7 +16,7 @@ Everything that can be built and tested without Flutter or a device is built and
 | `CoreScheduler` behind `NotificationBackend` | The notification and background-work plugins |
 | Every feature's flows, stores, gates and events behind small interfaces (`FaceSource`, `PortalTransport`, `CatalogTransport`, `Downloader`, `DisplayModeEncoder`, `ContentSource`) | Thin platform adapters for each interface and the screens over each flow |
 
-**Progress.** The Flutter-free part of workstreams A, B.4 and C is built and tested as `packages/binocula_shell`; see `docs/gates/shell-dart.md`. The Flutter wrapper and stub adapters are in `app/binocula`.
+**Progress.** The Flutter-free part of workstreams A, B.4 and C is built and tested as `packages/binocula_shell`; see `docs/gates/shell-dart.md`. The Flutter wrapper and stub adapters are in `app/binocula`. The first screens of C and D (child set-up, PIN, start, picker, pre-flight, session, finish, parent home, local prescription, library, features) are in `app/binocula/lib/src/ui` over screen models in `binocula_shell/lib/src/flows`, with widget tests over a real in-memory runtime; see `docs/gates/shell-ui.md`.
 
 ## 1. Principles for the shell
 
@@ -195,6 +195,9 @@ Each constructor argument above already exists on the feature; the shell only su
 | Companion animation | Rive; Lottie | Rive for state-driven poses; Lottie acceptable for stickers |
 | Stage controller ownership | engine plugin; shell | engine plugin implements `StageController` directly, so dropped stages are reported where they happen |
 | Schema validation in release | strict; permissive | strict in `dev` and `pilot`, permissive in `release` after the suites prove the shapes |
+| Screen logic placement | in widgets; in the shell package | every rule a screen applies (draft validation, PIN flow, pre-flight list, start blockers, content fit, local prescription bounds) is a Flutter-free model in `binocula_shell/lib/src/flows`, tested there; widgets only draw and route |
+| Material library | `flutter/material.dart`; `material_ui` | `material_ui` (the package Flutter 3.50 moved Material to); the app depends on it directly and imports nothing from `flutter/material.dart` |
+| App dependency resolution | publish the workspace packages; path overrides | `dependency_overrides` in the app's `pubspec.yaml` for every workspace package, because features name `binocula_kit` by version and the app sits outside the Dart workspace |
 
 ## 6. Risks specific to the shell
 

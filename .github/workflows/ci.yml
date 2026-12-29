@@ -61,3 +61,5 @@ jobs:
           done
       - name: Test the engine golden harness mapping
         run: (cd packages/binocula_engine && flutter test --reporter expanded)
+      - name: Test the app's screens
+        run: (cd app/binocula && flutter test --reporter expanded)

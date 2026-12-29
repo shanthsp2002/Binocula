@@ -6,8 +6,7 @@
 /// headless. This file does only what needs Flutter or a platform: it
 /// reads the bundled specification assets, describes the device, builds
 /// the platform adapters in `lib/src/adapters.dart`, boots the shell and
-/// hands the runtime to the screens. Until the screens exist it shows the
-/// Kernel's state of each feature.
+/// hands the runtime to the screens in `lib/src/ui`.
 library;
 
 import 'dart:convert';
@@ -15,22 +14,25 @@ import 'dart:convert';
 import 'package:binocula_core/binocula_core.dart';
 import 'package:binocula_shell/binocula_shell.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'src/adapters.dart';
+import 'src/services.dart';
+import 'src/ui/root.dart';
 
 /// Starts the app.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final runtime = await bootRuntime();
-  runApp(BinoculaApp(runtime: runtime));
+  final services = await bootServices();
+  runApp(BinoculaApp(services: services));
 }
 
-/// Boots the Core with the platform adapters. The database lives in the
-/// application support directory and is keyed from secure storage; both
-/// paths are platform work the adapters file names as open.
-Future<AppRuntime> bootRuntime() async {
+/// Boots the Core with the platform adapters and wraps it in the services
+/// the screens use. The database lives in the application support
+/// directory and is keyed from secure storage; both paths are platform
+/// work the adapters file names as open.
+Future<AppServices> bootServices() async {
   final specs = await loadSpecAssets();
   final runtime = await Bootstrap.start(BootstrapConfig(
     databasePath: await databasePath(),
@@ -43,10 +45,20 @@ Future<AppRuntime> bootRuntime() async {
     validation: validationModeForBuild(),
     logSink: debugLogSink,
   ));
+  final ports = buildFeaturePorts();
+  FeatureSet? features;
   if (runtime.child != null) {
-    await FeatureSet.build(runtime, buildFeaturePorts()).loadInto(runtime);
+    features = FeatureSet.build(runtime, ports);
+    await features.loadInto(runtime);
   }
-  return runtime;
+  return AppServices(
+    runtime: runtime,
+    engineFactory: platformEngineFactory,
+    ports: ports,
+    newId: newUuid,
+    pickVideo: pickVideo,
+    features: features,
+  );
 }
 
 /// Reads the schemas and device tables that `tools/sync_app_assets.py`
@@ -78,41 +90,4 @@ ValidationMode validationModeForBuild() =>
 void debugLogSink(
     String level, String tag, String message, Map<String, Object?>? fields) {
   debugPrint('[$level] $tag: $message ${fields ?? ''}');
-}
-
-/// The app. The parent, child and session screens of the plan's
-/// workstreams C, D and F mount here; until then the root shows what the
-/// Kernel loaded.
-class BinoculaApp extends StatelessWidget {
-  /// Creates the app over a booted [runtime].
-  const BinoculaApp({required this.runtime, super.key});
-
-  /// The booted Core.
-  final AppRuntime runtime;
-
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'Binocula',
-        home: Scaffold(
-          appBar: AppBar(title: const Text('Binocula')),
-          body: ListView(
-            children: [
-              ListTile(
-                title: const Text('Device'),
-                subtitle: Text(
-                    '${runtime.deviceGeometry.deviceId}, ${runtime.deviceGeometry.source.name}, therapy ${runtime.deviceGeometry.therapyAllowed ? 'allowed' : 'blocked'}'),
-              ),
-              ListTile(
-                title: const Text('Child'),
-                subtitle: Text(runtime.child?.nickname ?? 'none yet'),
-              ),
-              for (final f in runtime.kernel.features)
-                ListTile(
-                  title: Text(f.manifest?.displayName ?? f.id),
-                  subtitle: Text(f.status.name),
-                ),
-            ],
-          ),
-        ),
-      );
 }

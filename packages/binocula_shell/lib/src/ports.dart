@@ -98,6 +98,10 @@ final class EngineEndedReport extends EngineReport {
 /// The dichoptic engine as the shell needs it: a subset of
 /// `DichopticEngine` that the app adapts in a few lines. One per session.
 abstract interface class EnginePort {
+  /// The Flutter texture the engine presents into, for a `Texture` widget.
+  /// Fixed for the port's lifetime.
+  int get textureId;
+
   /// Loads [content]; resolves when the first frame is decodable.
   Future<void> load(ContentRef content);
 

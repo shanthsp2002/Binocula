@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:binocula_core/binocula_core.dart';
 import 'package:binocula_kit/binocula_kit.dart';
 import 'package:binocula_shell/binocula_shell.dart';
+import 'package:binocula_shell/testing.dart';
 import 'package:f4_gaze/f4_gaze.dart';
 import 'package:f5_clinician/f5_clinician.dart';
 import 'package:f7_content/f7_content.dart';
@@ -101,65 +102,11 @@ BootstrapConfig testConfig(
       validation: validation,
     );
 
-/// An engine the test drives by hand.
-final class FakeEngine implements EnginePort {
-  final List<String> calls = <String>[];
-  final List<Map<String, Object?>> params = <Map<String, Object?>>[];
-  ContentRef? loaded;
-  int nextTexture = 1;
-  bool disposed = false;
-  // ignore: close_sinks, closed in dispose
-  final StreamController<EngineReport> _reports =
-      StreamController<EngineReport>.broadcast(sync: true);
-
-  @override
-  Future<void> load(ContentRef content) async {
-    loaded = content;
-    calls.add('load');
-  }
-
-  @override
-  Future<int> uploadMask(List<int> rg8,
-      {required int widthPx, required int heightPx}) async {
-    calls.add('mask');
-    return nextTexture++;
-  }
-
-  @override
-  void setParams(Map<String, Object?> paramsJson) => params.add(paramsJson);
-
-  @override
-  Future<void> play() async => calls.add('play');
-
-  @override
-  Future<void> pause() async => calls.add('pause');
-
-  @override
-  Stream<EngineReport> get reports => _reports.stream;
-
-  @override
-  Future<void> dispose() async {
-    disposed = true;
-    await _reports.close();
-  }
-
-  /// Emits [r] to the driver.
-  void report(EngineReport r) => _reports.add(r);
-
-  /// One second of playback at [positionMs].
-  Future<void> second(int positionMs) async {
-    report(EngineStatsReport(
-        positionMs: positionMs, frameTimeP95Ms: 12.0, droppedFrames: 0));
-    await settle();
-  }
-}
+/// The shared fake engine under its old test name.
+typedef FakeEngine = FakeEnginePort;
 
 /// Lets queued futures settle.
-Future<void> settle() async {
-  for (var i = 0; i < 20; i++) {
-    await Future<void>.delayed(Duration.zero);
-  }
-}
+Future<void> settle() => settleFutures();
 
 /// A camera that never sees anyone.
 final class NoCamera implements FaceSource {

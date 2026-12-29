@@ -1,6 +1,6 @@
 # Shell gate report: the Dart composition root
 
-Date: 28 December 2026. Outcome: **the Flutter-free part of the composition root is built and tested against the real Core and all nine features; the Flutter wrapper is written but cannot be analysed here; the platform adapters are stubs.**
+Date: 28 December 2026. Outcome: **the Flutter-free part of the composition root is built and tested against the real Core and all nine features; the Flutter wrapper was written blind and later analysed and tested (see `shell-ui.md`); the platform adapters are stubs.**
 
 This is the first deliverable of `docs/design/app-shell-plan.md` (workstreams A, B.4 and the logic of C). It is not a feature and has no flag; it is the glue the plan's section 4 sketched, now real.
 
@@ -14,7 +14,7 @@ This is the first deliverable of `docs/design/app-shell-plan.md` (workstreams A,
 | Feature list | `lib/src/feature_set.dart` | same |
 | Day planning | `lib/src/day_planner.dart` | `test/day_planner_test.dart`: no prescription, first day initial contrast decided once, qualifying yesterday steps up and ledgers `ContrastChanged` with dose shortening the block, a symptom steps down, a changed policy holds, open pause and a finished day stop a start |
 | Session coordination | `lib/src/session_coordinator.dart` | `test/session_coordinator_test.dart`: a full block through the real `SessionEngine` with the engine's statistics ticking dose, F9's vignette reaching the engine through the Kernel's controller and a drop ledgered, completion releasing everything, background within the window resuming and beyond it closing, a call holding the block, child pause and stop, content ending asking for more, non-fatal and fatal failures, refusal before any engine when the plan forbids a start; every event schema-valid and the ledger verifying |
-| Flutter wrapper | `app/binocula/lib/main.dart`, `lib/src/adapters.dart` | not analysable here (no Flutter SDK); the `flutter` CI job will |
+| Flutter wrapper | `app/binocula/lib/main.dart`, `lib/src/adapters.dart` | analysed and exercised by the widget tests once Flutter was installed; see `shell-ui.md` |
 
 ## Checks run at the gate
 
@@ -40,5 +40,5 @@ dart test: binocula_shell 21, binocula_core 175, every other package green
 ## Not done, by design or by environment
 
 - **Platform adapters**: secure storage, notifications, pinned portal client, catalogue HTTPS, downloads, device description, database path, UUIDs. Each is a stub that says so.
-- **Screens** of workstreams C, D and F.
+- **Screens** of workstreams C, D and F: the first set of C and D followed in `shell-ui.md`; F's feature views remain.
 - **Engines, spike, device gates**: as the plan.

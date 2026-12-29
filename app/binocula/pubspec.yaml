@@ -44,11 +44,42 @@ dependencies:
     path: ../../packages/features/f9_games
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   lints: ^5.0.0
+
+# The features declare `binocula_kit: ^1.0.0` as a hosted dependency so that
+# the Kit boundary stays a versioned contract (KIT-1.0.md). Inside the
+# monorepo the workspace resolves it to the path; this package is outside the
+# workspace (Flutter), so the same resolution is written out here for every workspace package.
+dependency_overrides:
+  binocula_core:
+    path: ../../packages/binocula_core
+  binocula_kit:
+    path: ../../packages/binocula_kit
+  binocula_shell:
+    path: ../../packages/binocula_shell
+  f1_calibration:
+    path: ../../packages/features/f1_calibration
+  f2_parent_home:
+    path: ../../packages/features/f2_parent_home
+  f3_fun:
+    path: ../../packages/features/f3_fun
+  f4_gaze:
+    path: ../../packages/features/f4_gaze
+  f5_clinician:
+    path: ../../packages/features/f5_clinician
+  f6_acuity:
+    path: ../../packages/features/f6_acuity
+  f7_content:
+    path: ../../packages/features/f7_content
+  f8_stereo:
+    path: ../../packages/features/f8_stereo
+  f9_games:
+    path: ../../packages/features/f9_games
 
 flutter:
   uses-material-design: true

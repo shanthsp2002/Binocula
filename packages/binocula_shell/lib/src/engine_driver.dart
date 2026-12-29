@@ -101,7 +101,14 @@ final class EngineRenderDriver implements RenderDriver, StageController {
   Set<StageId> get dropped => Set.unmodifiable(_dropped);
 
   /// Stops listening; the engine itself is disposed by the coordinator.
-  Future<void> close() => _sub.cancel();
+  ///
+  /// The subscription's cancel future is not awaited: a broadcast stream
+  /// hands back a future completed in the root zone, and awaiting one of
+  /// those from a zone with a fake clock (widget tests) only resumes when
+  /// the real event loop turns, which stalls the block's release.
+  Future<void> close() async {
+    unawaited(_sub.cancel());
+  }
 
   void _push() {
     final base = _base;
