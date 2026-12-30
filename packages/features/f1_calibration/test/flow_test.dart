@@ -96,6 +96,27 @@ void main() {
     expect(f.step, CalibrationStep.verifyRedFilterGreen);
   });
 
+  test('leaks too large for a matrix keep the identity and still continue', () {
+    final f = newFlow()..chooseGlasses('red_cyan_standard');
+    // Near-faintest patches visible through both filters: each leak reads
+    // as total, a product above one, which no subtraction can undo.
+    f.submitPatch(1);
+    f.submitPatch(1);
+    f.submitPatch(1);
+    expect(f.uncompensable, isTrue);
+    expect(f.glassesUnsuitable, isTrue);
+    expect(f.matrix, identityMatrix3);
+    expect(f.step, CalibrationStep.verifyRedFilterGreen);
+    expect(f.patchColors().first, [0.0, patchLevels.first, 0.0],
+        reason: 'verification shows raw patches');
+    f.skipVerification();
+    f.submitBrightness(null);
+    f.submitScreenOutline(160.0 * cardWidthCm);
+    f.acknowledgeDistance();
+    expect(f.result!.measuredCrosstalk, 1.0);
+    expect(f.result!.crosstalkMatrix, identityMatrix3);
+  });
+
   test('brightness is clamped and the screen check corrects a wrong density',
       () {
     final f = newFlow(platformPxPerCm: 200.0)

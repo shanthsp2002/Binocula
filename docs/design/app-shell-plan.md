@@ -16,7 +16,7 @@ Everything that can be built and tested without Flutter or a device is built and
 | `CoreScheduler` behind `NotificationBackend` | The notification and background-work plugins |
 | Every feature's flows, stores, gates and events behind small interfaces (`FaceSource`, `PortalTransport`, `CatalogTransport`, `Downloader`, `DisplayModeEncoder`, `ContentSource`) | Thin platform adapters for each interface and the screens over each flow |
 
-**Progress.** The Flutter-free part of workstreams A, B.4 and C is built and tested as `packages/binocula_shell`; see `docs/gates/shell-dart.md`. The Flutter wrapper and stub adapters are in `app/binocula`. The first screens of C and D (child set-up, PIN, start, picker, pre-flight, session, finish, parent home, local prescription, library, features) are in `app/binocula/lib/src/ui` over screen models in `binocula_shell/lib/src/flows`, with widget tests over a real in-memory runtime; see `docs/gates/shell-ui.md`.
+**Progress.** The Flutter-free part of workstreams A, B.4 and C is built and tested as `packages/binocula_shell`; see `docs/gates/shell-dart.md`. The Flutter wrapper and stub adapters are in `app/binocula`. The first screens of C and D (child set-up, PIN, start, picker, pre-flight, session, finish, parent home, local prescription, library, features) are in `app/binocula/lib/src/ui` over screen models in `binocula_shell/lib/src/flows`, with widget tests over a real in-memory runtime; see `docs/gates/shell-ui.md`. F1's view (workstream F) followed: the calibration card and wizard, with the screen check feeding the Core's geometry.
 
 ## 1. Principles for the shell
 
@@ -95,7 +95,7 @@ Exit: each adapter has a contract test against its interface's fake, and the lin
 ### F. Child-facing feature views
 
 All thin views over flows that already exist and are tested:
-- F1: the wizard rendering `patchColors()`, the draggable card outline, the distance illustration; applying `measuredPxPerCm` to `DeviceGeometry` with `confirmedByUser`.
+- F1: **done** (`shell-ui.md`): the wizard rendering `patchColors()`, the draggable card outline, the distance illustration; `measuredPxPerCm` applied to `DeviceGeometry` with `confirmedByUser` for unknown devices.
 - F3: the companion overlay (static poses under Reduce Motion, 2 ms frame budget, no touch interception), the sticker reveal with spoken label, the Home sticker book; companion artwork and 24 stickers as assets.
 - F4: the butterfly calibration animation; the privacy indicator while the camera runs.
 - F6: LEA shapes and HOTV glyphs drawn to standard proportions from `OptotypeSpec`, the matching card, the distance guide (ruler, or F4's distance when available), the parent-proctored flow.

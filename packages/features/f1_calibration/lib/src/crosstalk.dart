@@ -121,6 +121,11 @@ final class CrosstalkMeasurement {
   bool get unsuitable =>
       intoRedEye > unsuitableLeak || redThroughOther > unsuitableLeak;
 
+  /// True if a compensation matrix exists: the product of the two eyes'
+  /// leaks must stay below one, or the subtraction feeds back on itself.
+  /// Glasses that fail this are always [unsuitable].
+  bool get compensable => 1 - intoRedEye * redThroughOther > 0;
+
   /// What the red-filter eye perceives of display output [rgb].
   double perceivedByRedEye(List<double> rgb) =>
       rgb[0] + greenThroughRed * rgb[1] + blueThroughRed * rgb[2];
@@ -135,7 +140,7 @@ final class CrosstalkMeasurement {
     final a = intoRedEye;
     final c = redThroughOther;
     final denominator = 1 - a * c;
-    if (denominator <= 0) {
+    if (!compensable) {
       throw StateError('leaks too large to compensate: $a, $c');
     }
     final s = 1 / denominator;

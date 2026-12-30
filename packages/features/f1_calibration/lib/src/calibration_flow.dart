@@ -159,6 +159,10 @@ final class CalibrationFlow {
   /// warn and offer other glasses, but may continue.
   bool get glassesUnsuitable => _measurement?.unsuitable ?? false;
 
+  /// True if the first-pass leaks were too large for any matrix; the
+  /// record then carries the identity and the glasses must be changed.
+  bool get uncompensable => _measurement != null && !_measurement!.compensable;
+
   /// Patch information for a patch step, else null.
   PatchStepInfo? get patchInfo {
     final g = _glasses;
@@ -227,7 +231,13 @@ final class CalibrationFlow {
           blueThroughRed: leakFromThreshold(_blueThroughRed),
           redThroughOther: leakFromThreshold(_redThroughOther),
         );
-        _matrix = _measurement!.compensationMatrix();
+        // Leaks too large for a matrix leave the identity in place: the
+        // verification steps then show the raw patches, [glassesUnsuitable]
+        // is true, and the record's `measuredCrosstalk` says how bad it is.
+        // The parent is told to change glasses; the flow never throws here.
+        _matrix = _measurement!.compensable
+            ? _measurement!.compensationMatrix()
+            : identityMatrix3;
         _step = CalibrationStep.verifyRedFilterGreen;
       case CalibrationStep.verifyRedFilterGreen:
         _vGreen = i;

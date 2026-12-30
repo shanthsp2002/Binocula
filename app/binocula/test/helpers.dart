@@ -60,6 +60,17 @@ const DeviceDescription iphone12 = DeviceDescription(
   tier: 1,
 );
 
+/// A phone no profile knows, so the Core computes its geometry and F1's
+/// screen check can confirm or correct it.
+const DeviceDescription unknownPhone = DeviceDescription(
+  platform: 'android',
+  modelId: 'acme_z1',
+  formFactor: 'phone',
+  landscapePx: [2400, 1080],
+  pxPerCm: 160.0,
+  refreshHz: 90,
+);
+
 /// Reminders go nowhere.
 final class NoNotifications implements NotificationBackend {
   @override
@@ -98,13 +109,15 @@ final class Harness {
   /// opened under [WidgetTester.runAsync] so its own timers (the ledger's
   /// auto-flush) are real, not fake-time ones the test would have to pump.
   static Future<Harness> boot(WidgetTester tester,
-      {DateTime? wall, PickedVideo? video}) async {
+      {DateTime? wall,
+      PickedVideo? video,
+      DeviceDescription device = iphone12}) async {
     final clock = FakeClock(wall: wall ?? DateTime.utc(2027, 1, 12, 15));
     final runtime =
         (await tester.runAsync(() => Bootstrap.start(BootstrapConfig(
               databasePath: ':memory:',
               specs: loadSpecs(),
-              device: iphone12,
+              device: device,
               keyStore: InMemoryKeyStore(),
               clock: clock,
               notifications: NoNotifications(),

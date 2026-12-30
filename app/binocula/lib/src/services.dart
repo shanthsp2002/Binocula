@@ -7,6 +7,8 @@ library;
 import 'package:binocula_core/binocula_core.dart';
 import 'package:binocula_kit/binocula_kit.dart';
 import 'package:binocula_shell/binocula_shell.dart';
+import 'package:f1_calibration/f1_calibration.dart'
+    show CalibrationFlow, F1CalibrationFeature;
 
 import 'adapters.dart' show PickedVideo;
 
@@ -112,6 +114,43 @@ final class AppServices {
   /// Blocks the parent must clear and other words for the parent screen.
   Future<StartState> startState() async =>
       StartState.fromPlan(await planToday());
+
+  /// F1 when it is loaded and enabled, else null.
+  F1CalibrationFeature? get _f1 {
+    final f = _features?.f1;
+    return f != null && featureOn('f1_calibration') ? f : null;
+  }
+
+  /// What the settings card says about this device's calibration, or null
+  /// when F1 is off.
+  CalibrationStatus? calibrationStatus() {
+    final cal = _f1?.provider?.calibration;
+    return cal == null ? null : CalibrationStatus(cal);
+  }
+
+  /// Starts F1's wizard with this device's geometry. Throws [StateError]
+  /// when F1 is off.
+  CalibrationFlow startCalibration() {
+    final f1 = _f1;
+    if (f1 == null) throw StateError('calibration is not enabled');
+    final i = calibrationInputsFor(runtime.deviceGeometry);
+    return f1.startCalibration(
+        platformPxPerCm: i.platformPxPerCm,
+        defaultBrightnessFraction: i.defaultBrightnessFraction,
+        targetDistanceCm: i.targetDistanceCm);
+  }
+
+  /// Stores a finished wizard through F1 (record, capability, event) and,
+  /// when the screen check changes what the Core knows about this device,
+  /// confirms the new geometry.
+  Future<DisplayCalibration> completeCalibration(CalibrationFlow flow) async {
+    final f1 = _f1;
+    if (f1 == null) throw StateError('calibration is not enabled');
+    final result = await f1.complete(flow);
+    final geometry = geometryAfterCalibration(runtime, flow.screenCheck!);
+    if (geometry != null) runtime.confirmGeometry(geometry);
+    return result;
+  }
 }
 
 /// The catalogue age band a child of [ageYears] belongs to.

@@ -11,6 +11,7 @@ export 'src/bootstrap.dart';
 export 'src/day_planner.dart';
 export 'src/engine_driver.dart';
 export 'src/feature_set.dart';
+export 'src/flows/calibration_setup.dart';
 export 'src/flows/child_setup.dart';
 export 'src/flows/content_choice.dart';
 export 'src/flows/local_prescription.dart';
